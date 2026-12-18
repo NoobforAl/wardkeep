@@ -85,7 +85,7 @@ jobs:
           workspaces: ${{ matrix.crate }}
           cache-on-failure: true
       # Prebuilt binaries: compiling cargo-deny from source took two minutes of every run.
-      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+      - uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
         with:
           tool: cargo-llvm-cov,cargo-deny@0.20.2
       - run: cargo fmt --check
