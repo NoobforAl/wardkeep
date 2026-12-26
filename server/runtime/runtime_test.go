@@ -5,60 +5,36 @@ package runtime
 import (
 	"encoding/base64"
 	"io"
-	"math/rand/v2"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"strconv"
-	"sync"
 	"testing"
 	"time"
 
 	"github.com/NoobforAl/wardkeep/core/engine"
 	"github.com/NoobforAl/wardkeep/core/importer"
 	"github.com/NoobforAl/wardkeep/core/singbox"
+	"github.com/NoobforAl/wardkeep/internal/testport"
 	"github.com/NoobforAl/wardkeep/server/serverconf"
 	"github.com/NoobforAl/wardkeep/server/store"
 )
 
-// takenPorts are the ports handed out so far, so that no two servers of a test get the same one.
-var takenPorts sync.Map
-
 func freeTCP(t *testing.T) int {
 	t.Helper()
-	return freeBoth(t)
+	return testport.Free(t)
 }
 
 func freeUDP(t *testing.T) int {
 	t.Helper()
-	return freeBoth(t)
+	return testport.Free(t)
 }
 
-// freeBoth returns a port free for both TCP and UDP. It stays below the ports the system gives to outgoing
-// connections (from 32768 on Linux, 49152 on Windows): one of those can be taken by any connection between this check
-// and the start of the server.
+// freeBoth returns a port for a server that uses TCP and UDP (Shadowsocks).
 func freeBoth(t *testing.T) int {
 	t.Helper()
-	for range 200 {
-		port := 20000 + rand.IntN(12000)
-		if _, taken := takenPorts.LoadOrStore(port, true); taken {
-			continue
-		}
-		addr := net.JoinHostPort("0.0.0.0", strconv.Itoa(port))
-		l, err := net.Listen("tcp", addr)
-		if err != nil {
-			continue
-		}
-		c, err := net.ListenPacket("udp", addr)
-		l.Close()
-		if err == nil {
-			c.Close()
-			return port
-		}
-	}
-	t.Fatal("no free port")
-	return 0
+	return testport.Free(t)
 }
 
 // setup initializes a server on localhost with every protocol and one user.

@@ -19,6 +19,7 @@ import (
 	"github.com/NoobforAl/wardkeep/core/links"
 	"github.com/NoobforAl/wardkeep/core/profile"
 	"github.com/NoobforAl/wardkeep/core/protocols"
+	"github.com/NoobforAl/wardkeep/internal/testport"
 	"github.com/NoobforAl/wardkeep/server/store"
 )
 
@@ -86,12 +87,7 @@ func (t *fakeTun) Close() error {
 
 func freeUDP(t *testing.T) int {
 	t.Helper()
-	c, err := net.ListenPacket("udp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer c.Close()
-	return c.LocalAddr().(*net.UDPAddr).Port
+	return testport.Free(t)
 }
 
 // fakeTunOpener makes the server use a fake TUN device for the test.

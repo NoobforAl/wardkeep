@@ -29,6 +29,7 @@ import (
 	"github.com/NoobforAl/wardkeep/core/importer"
 	"github.com/NoobforAl/wardkeep/core/profile"
 	"github.com/NoobforAl/wardkeep/core/singbox"
+	"github.com/NoobforAl/wardkeep/internal/testport"
 )
 
 type testPKI struct {
@@ -135,12 +136,7 @@ func lanIPv4(t *testing.T) string {
 
 func freeUDPPort(t *testing.T) int {
 	t.Helper()
-	c, err := net.ListenPacket("udp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer c.Close()
-	return c.LocalAddr().(*net.UDPAddr).Port
+	return testport.Free(t)
 }
 
 // TestEndToEndOpenVPN imports .ovpn files and sends HTTP requests through a

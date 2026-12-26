@@ -198,6 +198,11 @@ func TestUserAccountingAndQuota(t *testing.T) {
 func snapUser(t *testing.T, dir string) stats.User {
 	t.Helper()
 	snap, err := stats.Read(dir)
+	// Windows refuses to open the file for the moment the server replaces it.
+	for i := 0; err != nil && i < 20; i++ {
+		time.Sleep(25 * time.Millisecond)
+		snap, err = stats.Read(dir)
+	}
 	if err != nil || snap.Users["alice"] == nil {
 		t.Fatalf("no stats for alice: %v", err)
 	}

@@ -17,6 +17,7 @@ import (
 
 	"github.com/NoobforAl/wardkeep/core/dnscrypt"
 	"github.com/NoobforAl/wardkeep/core/protocols"
+	"github.com/NoobforAl/wardkeep/internal/testport"
 	"github.com/NoobforAl/wardkeep/server/store"
 )
 
@@ -59,21 +60,7 @@ func fakeUpstream(t *testing.T) (addr string, queries *atomic.Int64) {
 
 func freePort(t *testing.T) int {
 	t.Helper()
-	for range 50 {
-		l, err := net.Listen("tcp", "127.0.0.1:0")
-		if err != nil {
-			t.Fatal(err)
-		}
-		port := l.Addr().(*net.TCPAddr).Port
-		pc, err := net.ListenPacket("udp", "127.0.0.1:"+strconv.Itoa(port))
-		l.Close()
-		if err == nil {
-			pc.Close()
-			return port
-		}
-	}
-	t.Fatal("no free port")
-	return 0
+	return testport.Free(t)
 }
 
 type logCollector struct {
