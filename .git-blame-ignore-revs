@@ -1,0 +1,5 @@
+# Commits that only change formatting. GitHub leaves them out of blame; locally:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# App: dart format at 120 columns
+4e3b6bf5c816abae3af5404cd690a8ac1821724c
