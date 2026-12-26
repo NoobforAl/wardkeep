@@ -290,8 +290,10 @@ func TestDNSCryptResolverNeverListensOnEveryInterface(t *testing.T) {
 	id, _ := store.NewDNSCrypt("x")
 	_, err := Start("dnscrypt", Config{
 		Port: freePort(t),
-		Env: protocols.Env{DNSCrypt: protocols.DNSCrypt{ProviderName: id.ProviderName, PublicKey: id.PublicKey, PrivateKey: id.PrivateKey,
-			Listen: "127.0.0.1", Allow: []string{"0.0.0.0/0"}}},
+		Env: protocols.Env{DNSCrypt: protocols.DNSCrypt{
+			ProviderName: id.ProviderName, PublicKey: id.PublicKey, PrivateKey: id.PrivateKey,
+			Listen: "127.0.0.1", Allow: []string{"0.0.0.0/0"},
+		}},
 	})
 	if err == nil {
 		t.Error("an allow range of every address was accepted")

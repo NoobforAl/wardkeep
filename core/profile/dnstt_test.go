@@ -8,8 +8,10 @@ import (
 const dnsttKey = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
 
 func dnsttProfile(mutate func(*Profile)) *Profile {
-	p := &Profile{Name: "d", Protocol: DNSTT, Server: "t.example.com", Port: 53, Username: "u", Password: "p",
-		DNSTT: &DNSTTOpts{Domain: "t.example.com", PubKey: dnsttKey, Resolvers: []string{"udp://1.1.1.1:53", "https://dns.google/dns-query"}}}
+	p := &Profile{
+		Name: "d", Protocol: DNSTT, Server: "t.example.com", Port: 53, Username: "u", Password: "p",
+		DNSTT: &DNSTTOpts{Domain: "t.example.com", PubKey: dnsttKey, Resolvers: []string{"udp://1.1.1.1:53", "https://dns.google/dns-query"}},
+	}
 	if mutate != nil {
 		mutate(p)
 	}
@@ -69,8 +71,10 @@ func TestDNSTTEditor(t *testing.T) {
 		t.Error("the tunnel is listed by its domain; it has no server and port fields")
 	}
 
-	p, err := FromValues(DNSTT, map[string]string{"dnstt.domain": "t.example.com", "dnstt.pubkey": dnsttKey,
-		"dnstt.resolvers": "udp://1.1.1.1:53, https://dns.google/dns-query"})
+	p, err := FromValues(DNSTT, map[string]string{
+		"dnstt.domain": "t.example.com", "dnstt.pubkey": dnsttKey,
+		"dnstt.resolvers": "udp://1.1.1.1:53, https://dns.google/dns-query",
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

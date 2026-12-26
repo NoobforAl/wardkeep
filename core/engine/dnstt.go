@@ -2,7 +2,7 @@ package engine
 
 import (
 	"context"
-	"fmt"
+	"errors"
 	"net"
 	"sync/atomic"
 
@@ -37,7 +37,7 @@ func (r *dnsttRun) stop() {
 func dnsttConfig(p *profile.Profile) (dnstt.Config, error) {
 	opts := p.DNSTT
 	if opts == nil {
-		return dnstt.Config{}, fmt.Errorf("the profile has no DNS tunnel settings")
+		return dnstt.Config{}, errors.New("the profile has no DNS tunnel settings")
 	}
 	return dnstt.Config{Domain: opts.Domain, PubKey: opts.PubKey, Resolvers: opts.Resolvers}, nil
 }
@@ -142,12 +142,12 @@ func (e *Engine) bindDNSTTLocked(instance *box.Box) {
 }
 
 // DNSTTStatus describes the DNS tunnel of the running tunnel; ok is false when none runs.
-func (e *Engine) DNSTTStatus() (resolver string, lastErr error, ok bool) {
+func (e *Engine) DNSTTStatus() (resolver string, ok bool, lastErr error) {
 	e.mu.Lock()
 	run := e.dnsttRun
 	e.mu.Unlock()
 	if run == nil {
-		return "", nil, false
+		return "", false, nil
 	}
-	return run.proc.Active(), run.proc.Err(), true
+	return run.proc.Active(), true, run.proc.Err()
 }

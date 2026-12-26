@@ -9,6 +9,7 @@ import (
 	"crypto/x509/pkix"
 	"encoding/base64"
 	"encoding/pem"
+	"errors"
 	"fmt"
 	"math/big"
 	"net"
@@ -70,7 +71,7 @@ func Init(stateStore *Store, opts InitOptions) (*State, error) {
 		return nil, fmt.Errorf("already initialized in %s", stateStore.Dir)
 	}
 	if opts.PublicHost == "" {
-		return nil, fmt.Errorf("public host (IP or domain) is required")
+		return nil, errors.New("public host (IP or domain) is required")
 	}
 	if opts.Name == "" {
 		opts.Name = "Wardkeep"

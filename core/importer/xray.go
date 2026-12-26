@@ -2,6 +2,7 @@ package importer
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"strconv"
@@ -85,7 +86,7 @@ func ImportSIP008(text string) (*Result, error) {
 		res.Profiles = append(res.Profiles, prof)
 	}
 	if len(res.Profiles) == 0 {
-		return res, fmt.Errorf("no valid servers in the SIP008 list")
+		return res, errors.New("no valid servers in the SIP008 list")
 	}
 	return res, nil
 }
@@ -248,8 +249,10 @@ func ImportXray(text string) (*Result, error) {
 		case "vmess":
 			for _, v := range settings.VNext {
 				for _, u := range v.Users {
-					add(&profile.Profile{Protocol: profile.VMess, Server: v.Address, Port: v.Port, UUID: u.ID,
-						AlterID: u.AlterID, Method: firstNonEmpty(u.Security, "auto")}, ob)
+					add(&profile.Profile{
+						Protocol: profile.VMess, Server: v.Address, Port: v.Port, UUID: u.ID,
+						AlterID: u.AlterID, Method: firstNonEmpty(u.Security, "auto"),
+					}, ob)
 				}
 			}
 		case "trojan":
@@ -258,8 +261,10 @@ func ImportXray(text string) (*Result, error) {
 			}
 		case "shadowsocks":
 			for _, sv := range settings.Servers {
-				add(&profile.Profile{Protocol: profile.Shadowsocks, Server: sv.Address, Port: sv.Port,
-					Method: sv.Method, Password: sv.Password}, ob)
+				add(&profile.Profile{
+					Protocol: profile.Shadowsocks, Server: sv.Address, Port: sv.Port,
+					Method: sv.Method, Password: sv.Password,
+				}, ob)
 			}
 		case "wireguard":
 			for _, peer := range settings.Peers {
@@ -275,7 +280,7 @@ func ImportXray(text string) (*Result, error) {
 		if len(res.Errors) > 0 {
 			return res, fmt.Errorf("no valid outbounds: %s", res.Errors[0])
 		}
-		return res, fmt.Errorf("no usable outbounds in the Xray config")
+		return res, errors.New("no usable outbounds in the Xray config")
 	}
 	return res, nil
 }

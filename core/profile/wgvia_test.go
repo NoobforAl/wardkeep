@@ -7,8 +7,10 @@ import (
 
 func TestWireGuardVia(t *testing.T) {
 	wg := func(proto, via string) *Profile {
-		return &Profile{Name: "w", Protocol: proto, Server: "203.0.113.5", Port: 51820,
-			WireGuard: &WG{PrivateKey: "k", PeerPublicKey: "p", Address: []string{"10.8.0.2/32"}, Via: via}}
+		return &Profile{
+			Name: "w", Protocol: proto, Server: "203.0.113.5", Port: 51820,
+			WireGuard: &WG{PrivateKey: "k", PeerPublicKey: "p", Address: []string{"10.8.0.2/32"}, Via: via},
+		}
 	}
 	for name, tc := range map[string]struct {
 		p    *Profile
@@ -45,8 +47,10 @@ func TestWireGuardViaEditor(t *testing.T) {
 		t.Error("AmneziaWG runs on its own engine and cannot go through a proxy")
 	}
 
-	p, err := FromValues(WireGuard, map[string]string{"server": "203.0.113.5", "private_key": "k", "peer_public_key": "p",
-		"address": "10.8.0.2/32", "wireguard.via": "trojan://pw@proxy.example.com:443#p"})
+	p, err := FromValues(WireGuard, map[string]string{
+		"server": "203.0.113.5", "private_key": "k", "peer_public_key": "p",
+		"address": "10.8.0.2/32", "wireguard.via": "trojan://pw@proxy.example.com:443#p",
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

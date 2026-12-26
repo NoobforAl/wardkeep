@@ -2,6 +2,7 @@ package store
 
 import (
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -45,7 +46,7 @@ func (d DNSTT) Valid() error {
 		return fmt.Errorf("the DNS tunnel's private key is not %d hex digits", noise.KeyLen*2)
 	}
 	if d.PublicKey != noise.EncodeKey(noise.PubkeyFromPrivkey(priv)) {
-		return fmt.Errorf("the DNS tunnel's public key does not belong to its private key")
+		return errors.New("the DNS tunnel's public key does not belong to its private key")
 	}
 	if d.UpstreamPort < 1 || d.UpstreamPort > 65535 {
 		return fmt.Errorf("the DNS tunnel's upstream port %d is out of range", d.UpstreamPort)

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	goruntime "runtime"
@@ -61,10 +62,10 @@ func (f *installFlags) run(plan install.Plan, runner install.Runner) error {
 		return nil
 	}
 	if goruntime.GOOS != "linux" {
-		return fmt.Errorf("installing as a service is supported on Linux only (add --dry-run to see the steps)")
+		return errors.New("installing as a service is supported on Linux only (add --dry-run to see the steps)")
 	}
 	if os.Geteuid() != 0 {
-		return fmt.Errorf("run this as root (sudo wardkeep-server ...), or add --dry-run to see the steps")
+		return errors.New("run this as root (sudo wardkeep-server ...), or add --dry-run to see the steps")
 	}
 	if err := install.Execute(plan, runner, os.Stdout); err != nil {
 		return err

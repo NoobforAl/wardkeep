@@ -131,6 +131,17 @@ jobs:
           go install golang.org/x/vuln/cmd/govulncheck@latest
           govulncheck -tags "$TAGS" ./...
 
+  # The shell and Python scripts (shellcheck and pipx are on the runner; settings in ruff.toml).
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: git ls-files -z '*.sh' ':!third_party' | xargs -0 shellcheck -S warning
+      - run: pipx run ruff==0.17.7 check .
+
   flutter:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -148,6 +159,7 @@ jobs:
           cache: true
       # pubspec.lock is the truth: a pubspec.yaml that disagrees with it fails here, not on somebody's machine.
       - run: flutter pub get --enforce-lockfile
+      - run: bash ../scripts/dart-format.sh --check
       - run: flutter analyze
       - run: flutter test --coverage
       # Coverage report for https://app.codecov.io/gh/NoobforAl/wardkeep (secret CODECOV_TOKEN). A failed upload

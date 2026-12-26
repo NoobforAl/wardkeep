@@ -1,0 +1,30 @@
+# What every editor should do on save; the formatters (`make fix`) decide the rest.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{go,mod}]
+indent_style = tab
+
+[{Makefile,*.mk}]
+indent_style = tab
+
+[*.{rs,py,kt,kts,ps1,toml}]
+indent_size = 4
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.md]
+trim_trailing_whitespace = false
+
+[third_party/**]
+indent_style = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset

@@ -154,8 +154,8 @@ impl Writer {
     }
 
     #[cfg(test)]
-    pub(crate) fn from_sender(sender: mpsc::Sender<Message>) -> Writer {
-        Writer { sender }
+    pub(crate) fn from_sender(sender: mpsc::Sender<Message>) -> Self {
+        Self { sender }
     }
 }
 
@@ -191,8 +191,8 @@ impl Tasks {
     }
 
     #[cfg(test)]
-    pub(crate) fn none() -> Tasks {
-        Tasks {
+    pub(crate) fn none() -> Self {
+        Self {
             joins: std::sync::Mutex::new(Vec::new()),
         }
     }

@@ -19,15 +19,21 @@ func TestTLSExtrasValidation(t *testing.T) {
 		"ech in DNS":       {trojan(&TLS{Enabled: true, ECH: &ECH{Enabled: true}}), ""},
 		"ech with config":  {trojan(&TLS{Enabled: true, ECH: &ECH{Enabled: true, Config: testECH}}), ""},
 		"ech switched off": {trojan(&TLS{Enabled: true, ECH: &ECH{Config: "junk"}}), ""},
-		"fragment and reality": {&Profile{Name: "v", Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u",
-			TLS: &TLS{Enabled: true, Fragment: true, Reality: &Reality{PublicKey: "k"}}}, ""},
-		"ech and reality": {&Profile{Name: "v", Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u",
-			TLS: &TLS{Enabled: true, ECH: &ECH{Enabled: true}, Reality: &Reality{PublicKey: "k"}}}, "cannot be used with Reality"},
+		"fragment and reality": {&Profile{
+			Name: "v", Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u",
+			TLS: &TLS{Enabled: true, Fragment: true, Reality: &Reality{PublicKey: "k"}},
+		}, ""},
+		"ech and reality": {&Profile{
+			Name: "v", Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u",
+			TLS: &TLS{Enabled: true, ECH: &ECH{Enabled: true}, Reality: &Reality{PublicKey: "k"}},
+		}, "cannot be used with Reality"},
 		"fragment without tls": {trojan(&TLS{Fragment: true}), "needs TLS"},
 		"ech without tls":      {trojan(&TLS{ECH: &ECH{Enabled: true}}), "ECH needs TLS"},
 		"bad ech config":       {trojan(&TLS{Enabled: true, ECH: &ECH{Enabled: true, Config: "AEX+DQBB"}}), "ECH CONFIGS"},
-		"quic protocol": {&Profile{Name: "h", Protocol: Hysteria2, Server: "a.example", Port: 443, Password: "pw",
-			TLS: &TLS{Enabled: true, Fragment: true}}, "not available for hysteria2"},
+		"quic protocol": {&Profile{
+			Name: "h", Protocol: Hysteria2, Server: "a.example", Port: 443, Password: "pw",
+			TLS: &TLS{Enabled: true, Fragment: true},
+		}, "not available for hysteria2"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			err := tc.p.Validate()
@@ -42,8 +48,10 @@ func TestTLSExtrasValidation(t *testing.T) {
 }
 
 func TestTLSExtrasEditor(t *testing.T) {
-	p, err := FromValues(AnyTLS, map[string]string{"server": "a.example", "password": "pw",
-		"tls.fragment": "true", "tls.record_fragment": "true", "tls.ech": "true", "tls.ech_config": testECH, "tls.ech_query_name": "public.example"})
+	p, err := FromValues(AnyTLS, map[string]string{
+		"server": "a.example", "password": "pw",
+		"tls.fragment": "true", "tls.record_fragment": "true", "tls.ech": "true", "tls.ech_config": testECH, "tls.ech_query_name": "public.example",
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

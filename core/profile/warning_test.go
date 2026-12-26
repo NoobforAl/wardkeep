@@ -37,8 +37,10 @@ func TestFormsCarryWarnings(t *testing.T) {
 }
 
 func TestWarningsForProfile(t *testing.T) {
-	clean := &Profile{Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u",
-		TLS: &TLS{Enabled: true, Reality: &Reality{PublicKey: "k"}}}
+	clean := &Profile{
+		Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u",
+		TLS: &TLS{Enabled: true, Reality: &Reality{PublicKey: "k"}},
+	}
 	if ws := WarningsFor(clean); len(ws) != 0 {
 		t.Errorf("a VLESS+Reality profile should have no warnings, got %v", ws)
 	}
@@ -115,8 +117,10 @@ func TestInsecureFieldHasAWarning(t *testing.T) {
 }
 
 func TestWarningTextsAreSet(t *testing.T) {
-	for _, w := range []Warning{wInsecure, wNoTLS, wVMess, wSSPlain, wHysteria1, wDPI, wSSH, wDNSTTSlow, wDNSTTOpen,
-		wMux, wFragment, wECH, wWGChain, wUnsignedSub, wSSHKey, wOVPNCheck, wNoCrypt} {
+	for _, w := range []Warning{
+		wInsecure, wNoTLS, wVMess, wSSPlain, wHysteria1, wDPI, wSSH, wDNSTTSlow, wDNSTTOpen,
+		wMux, wFragment, wECH, wWGChain, wUnsignedSub, wSSHKey, wOVPNCheck, wNoCrypt,
+	} {
 		if w.Code == "" || w.Text == "" || (w.Level != WarnRisk && w.Level != WarnInfo) {
 			t.Errorf("incomplete warning %+v", w)
 		}

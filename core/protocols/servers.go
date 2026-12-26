@@ -17,8 +17,20 @@ func init() {
 	// The order is the display and failover order: Reality first (needs no
 	// certificate and looks like a real site), UDP protocols last.
 	for _, p := range []Protocol{
-		vlessReality{}, shadowsocks{}, trojan{}, hysteria2{}, tuic{}, anyTLS{}, shadowTLS{}, naive{}, amneziawg{}, wireguard{},
-		openvpn{udp: true}, openvpn{}, dnsttServer{}, dnscryptService{},
+		vlessReality{},
+		shadowsocks{},
+		trojan{},
+		hysteria2{},
+		tuic{},
+		anyTLS{},
+		shadowTLS{},
+		naive{},
+		amneziawg{},
+		wireguard{},
+		openvpn{udp: true},
+		openvpn{},
+		dnsttServer{},
+		dnscryptService{},
 	} {
 		register(p)
 	}
@@ -45,8 +57,10 @@ func (vlessReality) Spec() Spec {
 		Key: "vless-reality", Name: "VLESS + Reality", Label: "VLESS-Reality", Profile: profile.VLESS,
 		Description: "Looks like a visit to a real website; needs no certificate. The best default.",
 		Transport:   "tcp", DefaultPort: 443, ShareLink: true,
-		Options: []Option{{Key: "reality-site", Label: "Site to imitate", Kind: "string", Default: "www.microsoft.com:443",
-			Help: "A real HTTPS site; unauthenticated visitors see its certificate."}},
+		Options: []Option{{
+			Key: "reality-site", Label: "Site to imitate", Kind: "string", Default: "www.microsoft.com:443",
+			Help: "A real HTTPS site; unauthenticated visitors see its certificate.",
+		}},
 	}
 }
 
@@ -75,8 +89,10 @@ func (v vlessReality) Profile(env Env, port int, acct Account) (*profile.Profile
 	return &profile.Profile{
 		Name: profileName(env, v.Spec()), Protocol: profile.VLESS, Server: env.Host, Port: port,
 		UUID: acct.UUID, Flow: "xtls-rprx-vision",
-		TLS: &profile.TLS{Enabled: true, ServerName: sni, Fingerprint: "chrome",
-			Reality: &profile.Reality{PublicKey: env.Reality.PublicKey, ShortID: env.Reality.ShortID}},
+		TLS: &profile.TLS{
+			Enabled: true, ServerName: sni, Fingerprint: "chrome",
+			Reality: &profile.Reality{PublicKey: env.Reality.PublicKey, ShortID: env.Reality.ShortID},
+		},
 	}, nil
 }
 

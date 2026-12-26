@@ -303,15 +303,15 @@ func splitHostPort(addr string) (host string, port int, ok bool) {
 	if _, err := netip.ParseAddr(addr); err == nil {
 		return addr, 0, true // a bare IP (v4, or v6 without brackets)
 	}
-	if i := strings.LastIndex(addr, ":"); i >= 0 {
-		if strings.Contains(addr[:i], ":") {
+	if before, after, ok := strings.CutLast(addr, ":"); ok {
+		if strings.Contains(before, ":") {
 			return "", 0, false
 		}
-		p, err := strconv.Atoi(addr[i+1:])
+		p, err := strconv.Atoi(after)
 		if err != nil || p <= 0 || p > 65535 {
 			return "", 0, false
 		}
-		return addr[:i], p, true
+		return before, p, true
 	}
 	return addr, 0, true
 }

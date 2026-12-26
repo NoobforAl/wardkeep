@@ -13,7 +13,7 @@ use crate::server::{self, Server};
 use crate::socks::Credentials;
 
 /// Parsed command line.
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Eq)]
 pub struct Args {
     /// Holds `identity.key` (created on the first start).
     pub data_dir: PathBuf,
@@ -123,7 +123,7 @@ mod tests {
     use super::*;
 
     fn args(argv: &[&str]) -> Result<Args, String> {
-        parse(argv.iter().map(|arg| arg.to_string()), |_| None)
+        parse(argv.iter().map(ToString::to_string), |_| None)
     }
 
     const BASE: [&str; 6] = [
@@ -142,7 +142,7 @@ mod tests {
             .iter()
             .map(|(key, value)| (key.to_string(), value.to_string()))
             .collect();
-        parse(argv.iter().map(|arg| arg.to_string()), move |key| {
+        parse(argv.iter().map(ToString::to_string), move |key| {
             env.iter()
                 .find(|(name, _)| name == key)
                 .map(|(_, value)| value.clone())

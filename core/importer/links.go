@@ -2,6 +2,7 @@ package importer
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/url"
 	"slices"
@@ -19,7 +20,7 @@ func parseURL(link string) (*url.URL, string, int, error) {
 	}
 	host := uri.Hostname()
 	if host == "" {
-		return nil, "", 0, fmt.Errorf("missing server address")
+		return nil, "", 0, errors.New("missing server address")
 	}
 	port, err := strconv.Atoi(uri.Port())
 	if err != nil {
@@ -216,7 +217,7 @@ func parseVMess(link string) (*profile.Profile, error) {
 	body := strings.TrimPrefix(link[strings.Index(link, "://")+3:], "/")
 	decoded, ok := decodeBase64(body)
 	if !ok {
-		return nil, fmt.Errorf("vmess: body is not base64")
+		return nil, errors.New("vmess: body is not base64")
 	}
 	var v map[string]any
 	if err := json.Unmarshal([]byte(decoded), &v); err != nil {
@@ -277,7 +278,7 @@ func parseShadowsocks(link string) (*profile.Profile, error) {
 	if !strings.Contains(rest, "@") {
 		decoded, ok := decodeBase64(rest)
 		if !ok {
-			return nil, fmt.Errorf("ss: invalid legacy link")
+			return nil, errors.New("ss: invalid legacy link")
 		}
 		rest = decoded
 	}
@@ -288,7 +289,7 @@ func parseShadowsocks(link string) (*profile.Profile, error) {
 	host := uri.Hostname()
 	port, err := strconv.Atoi(uri.Port())
 	if err != nil || host == "" {
-		return nil, fmt.Errorf("ss: invalid server address")
+		return nil, errors.New("ss: invalid server address")
 	}
 	var method, password string
 	if pw, ok := uri.User.Password(); ok {
@@ -296,7 +297,7 @@ func parseShadowsocks(link string) (*profile.Profile, error) {
 	} else if decoded, ok := decodeBase64(uri.User.Username()); ok {
 		method, password, _ = strings.Cut(decoded, ":")
 	} else {
-		return nil, fmt.Errorf("ss: invalid user info")
+		return nil, errors.New("ss: invalid user info")
 	}
 	prof := &profile.Profile{
 		Name:     name,

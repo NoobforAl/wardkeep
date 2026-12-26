@@ -281,8 +281,12 @@ func appendRecord(buf []byte, rec *Record) []byte {
 	buf = appendField(buf, "source", rec.Source)
 	buf = appendField(buf, "msg", rec.Msg)
 	for _, field := range [...]struct{ key, value string }{
-		{"target", rec.Target}, {"op", rec.Op}, {"conn", rec.Conn}, {"user", rec.User},
-		{"code", rec.Code}, {"err", rec.Err},
+		{"target", rec.Target},
+		{"op", rec.Op},
+		{"conn", rec.Conn},
+		{"user", rec.User},
+		{"code", rec.Code},
+		{"err", rec.Err},
 	} {
 		if field.value != "" {
 			buf = appendField(buf, field.key, field.value)

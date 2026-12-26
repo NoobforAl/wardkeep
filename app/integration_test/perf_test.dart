@@ -5,12 +5,12 @@ import 'dart:isolate';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:vm_service/vm_service_io.dart';
 import 'package:wardkeep/engine/mock_engine.dart';
 import 'package:wardkeep/main.dart';
 import 'package:wardkeep/state/providers.dart';
 import 'package:wardkeep/state/store.dart';
 import 'package:wardkeep/ui/widgets/earth_globe.dart';
-import 'package:vm_service/vm_service_io.dart';
 
 /// Frame times of the real app. Run it in profile mode (debug mode is several times slower and says
 /// nothing about the app), from app/:

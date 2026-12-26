@@ -8,9 +8,13 @@ import (
 )
 
 func TestTLSExtrasOutbound(t *testing.T) {
-	p := &profile.Profile{Protocol: profile.Trojan, Server: "a.example", Port: 443, Password: "pw",
-		TLS: &profile.TLS{Enabled: true, Fragment: true, RecordFragment: true,
-			ECH: &profile.ECH{Enabled: true, Config: "-----BEGIN ECH CONFIGS-----\r\nAEX+DQBB\r\n-----END ECH CONFIGS-----", QueryServerName: "public.example"}}}
+	p := &profile.Profile{
+		Protocol: profile.Trojan, Server: "a.example", Port: 443, Password: "pw",
+		TLS: &profile.TLS{
+			Enabled: true, Fragment: true, RecordFragment: true,
+			ECH: &profile.ECH{Enabled: true, Config: "-----BEGIN ECH CONFIGS-----\r\nAEX+DQBB\r\n-----END ECH CONFIGS-----", QueryServerName: "public.example"},
+		},
+	}
 	out, _, _, err := Outbound(p, "t")
 	if err != nil {
 		t.Fatal(err)
@@ -25,8 +29,10 @@ func TestTLSExtrasOutbound(t *testing.T) {
 		t.Errorf("ech = %v", ech)
 	}
 
-	plain := &profile.Profile{Protocol: profile.Trojan, Server: "a.example", Port: 443, Password: "pw",
-		TLS: &profile.TLS{Enabled: true, ECH: &profile.ECH{Config: "junk"}}}
+	plain := &profile.Profile{
+		Protocol: profile.Trojan, Server: "a.example", Port: 443, Password: "pw",
+		TLS: &profile.TLS{Enabled: true, ECH: &profile.ECH{Config: "junk"}},
+	}
 	out, _, _, err = Outbound(plain, "t")
 	if err != nil {
 		t.Fatal(err)

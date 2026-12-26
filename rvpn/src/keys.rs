@@ -27,8 +27,8 @@ pub enum IdentityError {
 impl std::fmt::Display for IdentityError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            IdentityError::Corrupt => f.write_str("the identity key file is not a valid key"),
-            IdentityError::Io(kind) => {
+            Self::Corrupt => f.write_str("the identity key file is not a valid key"),
+            Self::Io(kind) => {
                 write!(f, "the identity key file could not be used ({kind:?})")
             }
         }
@@ -148,7 +148,7 @@ pub(crate) mod tests {
     pub(crate) struct TempDir(pub PathBuf);
 
     impl TempDir {
-        pub(crate) fn new(name: &str) -> TempDir {
+        pub(crate) fn new(name: &str) -> Self {
             let unique = format!(
                 "wardkeep-rvpn-{name}-{}-{:?}",
                 std::process::id(),
@@ -159,7 +159,7 @@ pub(crate) mod tests {
             );
             let path = std::env::temp_dir().join(unique);
             fs::create_dir_all(&path).unwrap();
-            TempDir(path)
+            Self(path)
         }
     }
 

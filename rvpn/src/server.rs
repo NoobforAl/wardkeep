@@ -5,7 +5,7 @@
 //! clear, and there is no fallback to `ws://`.
 
 /// Where the tunnel connects. Every host shares the port, the path and the bundle.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Server {
     /// The primary host first, then the `--alt` hosts, in the order given. IPv6 literals without brackets.
     pub hosts: Vec<String>,

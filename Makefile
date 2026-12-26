@@ -36,14 +36,18 @@ test:
 vet:
 	go vet -tags "$(TAGS)" ./...
 
-# Linters for all three languages (configs: .golangci.yml, tor/ and rvpn/ Cargo.toml [lints] and deny.toml,
-# app/analysis_options.yaml). Needs golangci-lint v2, govulncheck and cargo-deny on PATH.
+# The shell and Python scripts: shellcheck (warnings and errors) and ruff (ruff.toml).
+SCRIPT_LINT = git ls-files -z '*.sh' ':!third_party' | xargs -0 shellcheck -S warning && ruff check .
+
+# Linters for all languages (configs: .golangci.yml, tor/ and rvpn/ Cargo.toml [lints] and deny.toml,
+# app/analysis_options.yaml, ruff.toml). Needs golangci-lint v2, govulncheck, cargo-deny, shellcheck and ruff on PATH.
 lint:
 	golangci-lint run --build-tags "$(TAGS)" ./...
 	govulncheck -tags "$(TAGS)" ./...
 	cd tor && cargo clippy --all-targets -- -D warnings && cargo deny check
 	cd rvpn && cargo clippy --all-targets -- -D warnings && cargo deny check
 	$(FLUTTER_SH); cd app && "$$FLUTTER" analyze
+	$(SCRIPT_LINT)
 
 tor:
 	cd tor && cargo test
@@ -143,13 +147,14 @@ clean:
 	rm -rf app/android/.gradle app/android/.kotlin app/android/app/libs app/android/app/src/main/jniLibs
 	go clean -cache -testcache
 
-# Formats and fixes what tools can: Go (gofmt, go fix, go vet), Dart (dart fix, analyze), Rust (cargo fmt).
-# Dart's formatter is left out on purpose: it would rewrite every file in a different style.
+# Formats and fixes what tools can: Go (go fix, then gofumpt and import groups through golangci-lint fmt, go vet),
+# Dart (dart fix, dart format at 120 columns, analyze), Rust (cargo fmt).
 fix:
-	gofmt -s -w $(GO_FILES)
 	go fix -tags "$(TAGS)" ./...
+	gofmt -s -w $(GO_FILES)
+	golangci-lint fmt ./...
 	go vet -tags "$(TAGS)" ./...
-	$(FLUTTER_SH); cd app && "$$FLUTTER" pub get >/dev/null && "$$(dirname "$$FLUTTER")/dart$(BAT)" fix --apply && "$$FLUTTER" analyze --no-fatal-infos
+	$(FLUTTER_SH); cd app && "$$FLUTTER" pub get >/dev/null && "$$(dirname "$$FLUTTER")/dart$(BAT)" fix --apply && $(BASH) ../scripts/dart-format.sh && "$$FLUTTER" analyze --no-fatal-infos
 	-cd tor && cargo fmt
 	-cd rvpn && cargo fmt
 
@@ -173,7 +178,8 @@ deploy:
 	  echo "== Rust: $$c"; \
 	  (cd $$c && cargo fmt --check && cargo test && cargo clippy --all-targets -- -D warnings && cargo deny check) || exit 1; \
 	done
-	@echo "== Flutter"; $(FLUTTER_SH); cd app && "$$FLUTTER" pub get --enforce-lockfile >/dev/null && "$$FLUTTER" analyze && "$$FLUTTER" test
+	@echo "== Scripts"; $(SCRIPT_LINT)
+	@echo "== Flutter"; $(FLUTTER_SH); cd app && "$$FLUTTER" pub get --enforce-lockfile >/dev/null && $(BASH) ../scripts/dart-format.sh --check && "$$FLUTTER" analyze && "$$FLUTTER" test
 	@echo "== Licenses"; python scripts/gen-notices.py --check
 	@echo "== All checks passed."; if [ -n "$$(git status --porcelain)" ]; then echo "(note: the working tree has uncommitted changes; CI checks what you commit)"; fi
 

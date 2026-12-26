@@ -5,6 +5,7 @@
 package tui
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -345,7 +346,7 @@ func (m *model) openAddForm() tea.Cmd {
 			return nil
 		}
 		if n, err := strconv.ParseFloat(s, 64); err != nil || n < 0 {
-			return fmt.Errorf("enter a number, or leave empty")
+			return errors.New("enter a number, or leave empty")
 		}
 		return nil
 	}
@@ -353,7 +354,7 @@ func (m *model) openAddForm() tea.Cmd {
 		huh.NewInput().Title("Name").Description("letters, digits, . _ -").Value(&m.newUser.Name).
 			Validate(func(s string) error {
 				if s == "" {
-					return fmt.Errorf("a name is required")
+					return errors.New("a name is required")
 				}
 				return nil
 			}),
@@ -581,7 +582,7 @@ func (m *model) updateServer(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "l":
 		m.ask("API listen address (e.g. 127.0.0.1 or 0.0.0.0)", m.api.Listen, func(m *model, value string) error {
 			if value == "" {
-				return fmt.Errorf("an address is required")
+				return errors.New("an address is required")
 			}
 			m.do("API address updated", func() error { _, err := m.mgr.SetAPI(manager.APIPatch{Listen: &value}); return err })
 			return nil

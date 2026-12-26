@@ -116,8 +116,10 @@ func TestEndToEndWireGuardThroughProxy(t *testing.T) {
 
 	fetch := func(t *testing.T, via string) error {
 		t.Helper()
-		p := &profile.Profile{Name: "wg", Protocol: profile.WireGuard, Server: "198.51.100.7", Port: 51820,
-			WireGuard: &profile.WG{PrivateKey: cliPriv, PeerPublicKey: srvPub, Address: []string{"10.9.0.2/32"}, Via: via}}
+		p := &profile.Profile{
+			Name: "wg", Protocol: profile.WireGuard, Server: "198.51.100.7", Port: 51820,
+			WireGuard: &profile.WG{PrivateKey: cliPriv, PeerPublicKey: srvPub, Address: []string{"10.9.0.2/32"}, Via: via},
+		}
 		if err := p.Validate(); err != nil {
 			t.Fatal(err)
 		}

@@ -294,7 +294,6 @@ def main():
         check("... and by its mesh address", by_ip == "hello from wk-b", "(%r)" % by_ip)
 
         # 4. the stock client reaches our core
-        a_addr = ((st or {}).get("self") or {}).get("addresses", [None])[0]
         r = dx(B, "tailscale ping --c 3 --timeout 5s wk-a", check=False, timeout=60)
         check("the stock client pings core A", r.returncode == 0 and "pong" in r.stdout, "(%s)" % (r.stdout.strip().splitlines() or [""])[-1])
 

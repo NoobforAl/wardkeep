@@ -13,9 +13,8 @@ import (
 	"github.com/NoobforAl/wardkeep/server/store"
 )
 
-// send feeds key presses to the model and returns the last command.
-func send(m *model, ks ...string) tea.Cmd {
-	var cmd tea.Cmd
+// send feeds key presses to the model.
+func send(m *model, ks ...string) {
 	for _, k := range ks {
 		var msg tea.KeyMsg
 		switch k {
@@ -36,9 +35,8 @@ func send(m *model, ks ...string) tea.Cmd {
 		default:
 			msg = tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(k)}
 		}
-		_, cmd = m.Update(msg)
+		m.Update(msg)
 	}
-	return cmd
 }
 
 // tempDir is t.TempDir with a cleanup that retries: on Windows a virus

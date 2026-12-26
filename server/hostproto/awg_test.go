@@ -97,9 +97,9 @@ func freeUDP(t *testing.T) int {
 // fakeTunOpener makes the server use a fake TUN device for the test.
 func fakeTunOpener(t *testing.T) {
 	t.Helper()
-	real := openTUN
+	opener := openTUN
 	openTUN = func(string, int) (tun.Device, error) { return newFakeTun(true), nil }
-	t.Cleanup(func() { openTUN = real })
+	t.Cleanup(func() { openTUN = opener })
 }
 
 // awgFixture is a started AmneziaWG server and the pieces to build clients.

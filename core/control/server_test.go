@@ -200,8 +200,10 @@ func TestProfileEditorMethods(t *testing.T) {
 	}
 
 	var p profile.Profile
-	err = c.Call(t.Context(), "build_profile", BuildProfileParams{Protocol: profile.Trojan,
-		Values: map[string]string{"server": "vpn.example.com", "password": "pw", "name": "mine"}}, &p)
+	err = c.Call(t.Context(), "build_profile", BuildProfileParams{
+		Protocol: profile.Trojan,
+		Values:   map[string]string{"server": "vpn.example.com", "password": "pw", "name": "mine"},
+	}, &p)
 	if err != nil || p.Name != "mine" || p.Port != 443 || p.ID == "" {
 		t.Fatalf("build: %v %+v", err, p)
 	}

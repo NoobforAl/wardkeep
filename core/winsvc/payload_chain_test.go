@@ -48,8 +48,10 @@ func TestWritersOfAncestor(t *testing.T) {
 		want    []string
 	}{
 		{"drive root: users may add folders", sidSystem, []aceEntry{
-			{SID: sidSystem, Mask: genericAll}, {SID: sidAdministrators, Mask: genericAll},
-			{SID: usersSID, Mask: addSubfolder}, {SID: usersSID, Mask: addFile},
+			{SID: sidSystem, Mask: genericAll},
+			{SID: sidAdministrators, Mask: genericAll},
+			{SID: usersSID, Mask: addSubfolder},
+			{SID: usersSID, Mask: addFile},
 			{SID: usersSID, Mask: genericAll, Flags: aceInheritOnly},
 		}, nil},
 		{"users can delete children", sidSystem, []aceEntry{{SID: usersSID, Mask: fileDeleteChild}}, []string{usersSID}},

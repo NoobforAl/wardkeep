@@ -61,8 +61,10 @@ func TestJSONImportFailuresSayWhereAndWhat(t *testing.T) {
 		name, text, code string
 		args             map[string]string
 	}{
-		{"syntax", "{\n  \"outbounds\": [\n    {\"type\": \"vless\" x}\n  ]\n}", CodeImportJSONSyntax,
-			map[string]string{"line": "3", "column": "22", "found": "'x'"}},
+		{
+			"syntax", "{\n  \"outbounds\": [\n    {\"type\": \"vless\" x}\n  ]\n}", CodeImportJSONSyntax,
+			map[string]string{"line": "3", "column": "22", "found": "'x'"},
+		},
 		{"cut off", `{"outbounds": [`, CodeImportJSONEnd, map[string]string{"line": "1", "column": "16"}},
 		{"no server", `{"outbounds":[{"protocol":"freedom"}]}`, CodeImportJSONNoServer, map[string]string{"found": "outbounds: freedom"}},
 		{"empty list", `[]`, CodeImportJSONNoServer, map[string]string{"found": ""}},

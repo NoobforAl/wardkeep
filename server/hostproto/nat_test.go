@@ -55,8 +55,10 @@ func TestEnableNATWithNftables(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(rules)
-	for _, want := range []string{"table ip omnitun_hosts", "masquerade", "hook forward", "hook postrouting",
-		"ct state established,related ip daddr { 10.10.10.0/24, 10.9.0.0/24 } accept"} {
+	for _, want := range []string{
+		"table ip omnitun_hosts", "masquerade", "hook forward", "hook postrouting",
+		"ct state established,related ip daddr { 10.10.10.0/24, 10.9.0.0/24 } accept",
+	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("rules lack %q:\n%s", want, text)
 		}

@@ -8,8 +8,10 @@ import (
 )
 
 func wgVia(via string) *profile.Profile {
-	return &profile.Profile{Name: "w", Protocol: profile.WireGuard, Server: "203.0.113.5", Port: 51820,
-		WireGuard: &profile.WG{PrivateKey: "k", PeerPublicKey: "p", Address: []string{"10.8.0.2/32"}, Via: via}}
+	return &profile.Profile{
+		Name: "w", Protocol: profile.WireGuard, Server: "203.0.113.5", Port: 51820,
+		WireGuard: &profile.WG{PrivateKey: "k", PeerPublicKey: "p", Address: []string{"10.8.0.2/32"}, Via: via},
+	}
 }
 
 func TestWireGuardThroughProxyOutbound(t *testing.T) {

@@ -47,14 +47,14 @@ pub enum Level {
 
 impl Level {
     /// The level named `name` (`trace` `debug` `info` `warn` `error` `fatal`).
-    pub fn parse(name: &str) -> Option<Level> {
+    pub fn parse(name: &str) -> Option<Self> {
         match name {
-            "trace" => Some(Level::Trace),
-            "debug" => Some(Level::Debug),
-            "info" => Some(Level::Info),
-            "warn" => Some(Level::Warn),
-            "error" => Some(Level::Error),
-            "fatal" => Some(Level::Fatal),
+            "trace" => Some(Self::Trace),
+            "debug" => Some(Self::Debug),
+            "info" => Some(Self::Info),
+            "warn" => Some(Self::Warn),
+            "error" => Some(Self::Error),
+            "fatal" => Some(Self::Fatal),
             _ => None,
         }
     }
@@ -62,37 +62,37 @@ impl Level {
     /// The name written in the `level` key.
     pub fn name(self) -> &'static str {
         match self {
-            Level::Trace => "trace",
-            Level::Debug => "debug",
-            Level::Info => "info",
-            Level::Warn => "warn",
-            Level::Error => "error",
-            Level::Fatal => "fatal",
+            Self::Trace => "trace",
+            Self::Debug => "debug",
+            Self::Info => "info",
+            Self::Warn => "warn",
+            Self::Error => "error",
+            Self::Fatal => "fatal",
         }
     }
 
     /// The level of a `tracing` event.
-    pub fn from_tracing(level: &tracing::Level) -> Level {
+    pub fn from_tracing(level: &tracing::Level) -> Self {
         match *level {
-            tracing::Level::TRACE => Level::Trace,
-            tracing::Level::DEBUG => Level::Debug,
-            tracing::Level::INFO => Level::Info,
-            tracing::Level::WARN => Level::Warn,
-            tracing::Level::ERROR => Level::Error,
+            tracing::Level::TRACE => Self::Trace,
+            tracing::Level::DEBUG => Self::Debug,
+            tracing::Level::INFO => Self::Info,
+            tracing::Level::WARN => Self::Warn,
+            tracing::Level::ERROR => Self::Error,
         }
     }
 
     /// The `EnvFilter` directives for this level (`RUST_LOG` replaces them when it is set).
     pub fn filter_directives(self) -> String {
         let (everything, noisy) = match self {
-            Level::Trace => ("trace", None),
-            Level::Debug => ("debug", Some("info")),
-            Level::Info => ("info", Some("warn")),
-            Level::Warn => ("warn", None),
-            Level::Error => ("error", None),
+            Self::Trace => ("trace", None),
+            Self::Debug => ("debug", Some("info")),
+            Self::Info => ("info", Some("warn")),
+            Self::Warn => ("warn", None),
+            Self::Error => ("error", None),
 
             // Panics are written by the panic hook, not through `tracing`.
-            Level::Fatal => ("off", None),
+            Self::Fatal => ("off", None),
         };
 
         let mut directives = everything.to_string();
@@ -107,7 +107,7 @@ impl Level {
 }
 
 /// One log record.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Record {
     pub level: Level,
 
@@ -128,8 +128,8 @@ pub struct Record {
 
 impl Record {
     /// A record with only a level and a message.
-    pub fn new(level: Level, msg: impl Into<String>) -> Record {
-        Record {
+    pub fn new(level: Level, msg: impl Into<String>) -> Self {
+        Self {
             level,
             target: None,
             msg: msg.into(),
@@ -140,7 +140,7 @@ impl Record {
     }
 
     /// The record with one more field.
-    pub fn with(mut self, key: &str, value: impl Into<Value>) -> Record {
+    pub fn with(mut self, key: &str, value: impl Into<Value>) -> Self {
         self.fields.push((key.to_string(), value.into()));
         self
     }
@@ -322,8 +322,8 @@ pub struct JsonLayer {
 
 impl JsonLayer {
     /// The layer for the chosen level.
-    pub fn new(level: Level) -> JsonLayer {
-        JsonLayer {
+    pub fn new(level: Level) -> Self {
+        Self {
             with_caller: level <= Level::Debug,
         }
     }

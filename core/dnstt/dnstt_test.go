@@ -121,7 +121,7 @@ func TestTunnelCarriesConnections(t *testing.T) {
 	}
 	// Several connections at once, each its own stream.
 	done := make(chan struct{}, 4)
-	for _, msg := range []string{"one", "two two", "three three three", "four four four four"} {
+	for _, msg := range []string{"one", "two", "three ", "four "} {
 		go func() {
 			echoThrough(t, p.Addr, msg)
 			done <- struct{}{}

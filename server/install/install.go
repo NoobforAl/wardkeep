@@ -122,8 +122,10 @@ func firewallSteps(kind string, ports []Port, remove bool) []Step {
 			if remove {
 				steps = append(steps, Step{Description: "close " + portArg(port), Command: []string{"ufw", "delete", "allow", portArg(port)}, IgnoreError: true})
 			} else {
-				steps = append(steps, Step{Description: "open " + portArg(port) + " (" + port.Purpose + ")",
-					Command: []string{"ufw", "allow", portArg(port), "comment", firewallRuleComment + ": " + port.Purpose}})
+				steps = append(steps, Step{
+					Description: "open " + portArg(port) + " (" + port.Purpose + ")",
+					Command:     []string{"ufw", "allow", portArg(port), "comment", firewallRuleComment + ": " + port.Purpose},
+				})
 			}
 		case "firewalld":
 			verb := "--add-port=" + portArg(port)

@@ -18,8 +18,10 @@ import (
 	"gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/transports/base"
 )
 
-var initOnce sync.Once
-var initErr error
+var (
+	initOnce sync.Once
+	initErr  error
+)
 
 // Supported are the pluggable transports the core can run.
 var Supported = []string{"obfs4", "webtunnel", "snowflake"}

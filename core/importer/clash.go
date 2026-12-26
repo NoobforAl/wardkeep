@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -113,7 +114,7 @@ func ImportClash(text string) (*Result, error) {
 		if len(res.Errors) > 0 {
 			return res, fmt.Errorf("no usable proxies: %s", res.Errors[0])
 		}
-		return nil, fmt.Errorf("clash config has no proxies")
+		return nil, errors.New("clash config has no proxies")
 	}
 	return res, nil
 }
@@ -288,8 +289,10 @@ func clashToProfile(cp clashProxy) (*profile.Profile, error) {
 	}
 	dropUnusableTLSExtras(prof)
 	if sm := cp.sub("smux"); sm.boolean("enabled") {
-		attachMux(prof, &profile.Mux{Protocol: firstNonEmpty(sm.str("protocol"), "smux"), MaxConnections: sm.num("max-connections"),
-			MinStreams: sm.num("min-streams"), MaxStreams: sm.num("max-streams"), Padding: sm.boolean("padding")})
+		attachMux(prof, &profile.Mux{
+			Protocol: firstNonEmpty(sm.str("protocol"), "smux"), MaxConnections: sm.num("max-connections"),
+			MinStreams: sm.num("min-streams"), MaxStreams: sm.num("max-streams"), Padding: sm.boolean("padding"),
+		})
 	}
 	return prof, nil
 }

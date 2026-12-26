@@ -4,6 +4,7 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"net/netip"
 	"regexp"
@@ -72,14 +73,14 @@ func NewDNSCrypt(name string) (DNSCrypt, error) {
 func (d DNSCrypt) Valid() error {
 	priv, err := hex.DecodeString(d.PrivateKey)
 	if err != nil || len(priv) != ed25519.PrivateKeySize {
-		return fmt.Errorf("the DNSCrypt private key is not 64 bytes of hex")
+		return errors.New("the DNSCrypt private key is not 64 bytes of hex")
 	}
 	pub, err := hex.DecodeString(d.PublicKey)
 	if err != nil || len(pub) != ed25519.PublicKeySize {
-		return fmt.Errorf("the DNSCrypt public key is not 32 bytes of hex")
+		return errors.New("the DNSCrypt public key is not 32 bytes of hex")
 	}
 	if !ed25519.PublicKey(pub).Equal(ed25519.PrivateKey(priv).Public()) {
-		return fmt.Errorf("the DNSCrypt public key does not belong to the private key")
+		return errors.New("the DNSCrypt public key does not belong to the private key")
 	}
 	if !strings.HasPrefix(d.ProviderName, dnsCryptPrefix) || len(d.ProviderName) == len(dnsCryptPrefix) {
 		return fmt.Errorf("the DNSCrypt provider name must start with %s", dnsCryptPrefix)
@@ -119,7 +120,7 @@ func (st *State) RotateDNSCryptKey() error {
 }
 
 // ErrDNSCryptListen is why the resolver cannot be switched on yet.
-var ErrDNSCryptListen = fmt.Errorf("the DNSCrypt resolver needs the address to listen on first: wardkeep-server dnscrypt listen <ip> " +
+var ErrDNSCryptListen = errors.New("the DNSCrypt resolver needs the address to listen on first: wardkeep-server dnscrypt listen <ip> " +
 	"(a VPN tunnel address such as 10.30.0.1 for WireGuard users, or 127.0.0.1); it never listens on all interfaces")
 
 // ParseDNSCryptListen checks the listen address: one specific IP, not a wildcard.

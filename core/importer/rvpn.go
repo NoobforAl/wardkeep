@@ -29,21 +29,21 @@ const rvpnLinkVersion = "1"
 func parseRVPN(link string) (*profile.Profile, error) {
 	u, err := url.Parse(link)
 	if err != nil {
-		return nil, fmt.Errorf("rvpn: not a link")
+		return nil, errors.New("rvpn: not a link")
 	}
 	if u.User != nil {
-		return nil, fmt.Errorf("rvpn: a link has no user name or password")
+		return nil, errors.New("rvpn: a link has no user name or password")
 	}
 	q := u.Query()
 	if v := q.Get("v"); v != rvpnLinkVersion {
 		if v == "" {
-			return nil, fmt.Errorf("rvpn: the link has no format version (v=1)")
+			return nil, errors.New("rvpn: the link has no format version (v=1)")
 		}
 		return nil, fmt.Errorf("rvpn: link format version %q is newer than this app; update the app", v)
 	}
 	host := u.Hostname()
 	if host == "" {
-		return nil, fmt.Errorf("rvpn: the link has no server")
+		return nil, errors.New("rvpn: the link has no server")
 	}
 	port := 443
 	if p := u.Port(); p != "" {
@@ -54,7 +54,7 @@ func parseRVPN(link string) (*profile.Profile, error) {
 	}
 	path := u.EscapedPath()
 	if path == "" || path == "/" {
-		return nil, fmt.Errorf("rvpn: the link has no path (the server's secret WebSocket path)")
+		return nil, errors.New("rvpn: the link has no path (the server's secret WebSocket path)")
 	}
 	opts := &profile.RVPNOpts{Path: path}
 	for _, k := range profile.RVPNKeys {
@@ -95,7 +95,7 @@ func parseRVPN(link string) (*profile.Profile, error) {
 func rvpnKey(raw string, size int) (string, error) {
 	b, err := base64.RawURLEncoding.DecodeString(strings.TrimRight(raw, "="))
 	if err != nil {
-		return "", fmt.Errorf("not base64url")
+		return "", errors.New("not base64url")
 	}
 	if len(b) != size {
 		return "", fmt.Errorf("%d bytes, want %d", len(b), size)
@@ -134,7 +134,7 @@ func importRVPNPair(text string) (res *Result, ok bool, err error) {
 	}
 	u, err := url.Parse(server)
 	if err != nil || u.Hostname() == "" {
-		return nil, true, fmt.Errorf("rvpn: the server address is not a wss:// URL")
+		return nil, true, errors.New("rvpn: the server address is not a wss:// URL")
 	}
 	port := 443
 	if p := u.Port(); p != "" {

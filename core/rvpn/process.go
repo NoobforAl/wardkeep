@@ -259,8 +259,10 @@ func Start(cfg Config) (*Process, error) {
 			sc := bufio.NewScanner(stderr)
 			for sc.Scan() {
 				if cfg.OnLog != nil && strings.TrimSpace(sc.Text()) != "" {
-					cfg.OnLog(logrec.Record{Time: time.Now(), Level: logrec.LevelError, Source: logrec.SourceRVPN,
-						Msg: logrec.Scrub(strings.TrimSpace(sc.Text()))})
+					cfg.OnLog(logrec.Record{
+						Time: time.Now(), Level: logrec.LevelError, Source: logrec.SourceRVPN,
+						Msg: logrec.Scrub(strings.TrimSpace(sc.Text())),
+					})
 				}
 			}
 		}()

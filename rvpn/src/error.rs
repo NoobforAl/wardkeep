@@ -24,16 +24,16 @@ pub enum Code {
 impl Code {
     pub fn name(self) -> &'static str {
         match self {
-            Code::Network => "network",
-            Code::Tls => "tls",
-            Code::Upgrade => "upgrade",
-            Code::Handshake => "handshake",
+            Self::Network => "network",
+            Self::Tls => "tls",
+            Self::Upgrade => "upgrade",
+            Self::Handshake => "handshake",
         }
     }
 }
 
 /// One failed connect attempt.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ConnectError {
     pub code: Code,
 
@@ -45,45 +45,45 @@ pub struct ConnectError {
 }
 
 impl ConnectError {
-    pub fn new(code: Code, message: &'static str, detail: impl Into<String>) -> ConnectError {
-        ConnectError {
+    pub fn new(code: Code, message: &'static str, detail: impl Into<String>) -> Self {
+        Self {
             code,
             message,
             detail: detail.into(),
         }
     }
 
-    pub fn network(detail: impl Into<String>) -> ConnectError {
-        ConnectError::new(
+    pub fn network(detail: impl Into<String>) -> Self {
+        Self::new(
             Code::Network,
             "The server could not be reached (DNS, TCP or a timeout).",
             detail,
         )
     }
 
-    pub fn tls(detail: impl Into<String>) -> ConnectError {
-        ConnectError::new(
+    pub fn tls(detail: impl Into<String>) -> Self {
+        Self::new(
             Code::Tls,
             "The TLS connection to the server failed (certificate or TLS error).",
             detail,
         )
     }
 
-    pub fn upgrade(detail: impl Into<String>) -> ConnectError {
-        ConnectError::new(
+    pub fn upgrade(detail: impl Into<String>) -> Self {
+        Self::new(
             Code::Upgrade,
             "The server did not accept the WebSocket upgrade; the path may be wrong.",
             detail,
         )
     }
 
-    pub fn handshake(message: &'static str, detail: impl Into<String>) -> ConnectError {
-        ConnectError::new(Code::Handshake, message, detail)
+    pub fn handshake(message: &'static str, detail: impl Into<String>) -> Self {
+        Self::new(Code::Handshake, message, detail)
     }
 
     /// Of the errors of one round over every host, the one to report: the furthest any host got (a host
     /// that answered the handshake says more than one that could not be reached).
-    pub fn worst(errors: Vec<ConnectError>) -> Option<ConnectError> {
+    pub fn worst(errors: Vec<Self>) -> Option<Self> {
         errors.into_iter().max_by_key(|err| err.code)
     }
 }

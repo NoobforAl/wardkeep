@@ -53,10 +53,12 @@ type ProtocolForm struct {
 
 // ------------------------------------------------------------- accessors
 
-type strPtr func(p *Profile, create bool) *string
-type intPtr func(p *Profile, create bool) *int
-type boolPtr func(p *Profile, create bool) *bool
-type listPtr func(p *Profile, create bool) *[]string
+type (
+	strPtr  func(p *Profile, create bool) *string
+	intPtr  func(p *Profile, create bool) *int
+	boolPtr func(p *Profile, create bool) *bool
+	listPtr func(p *Profile, create bool) *[]string
+)
 
 func (f Field) with(opts ...func(*Field)) Field {
 	for _, o := range opts {
@@ -416,7 +418,7 @@ func torOf(profile *Profile, create bool) *TorOpts {
 }
 
 // amnezia is an AmneziaWG parameter stored in a map.
-func amnezia(key, label string, opts ...func(*Field)) Field {
+func amnezia(key, label string) Field {
 	k := strings.TrimPrefix(key, "amnezia.")
 	return Field{
 		Key: key, Label: label, Kind: FieldText, Advanced: true,
@@ -441,7 +443,7 @@ func amnezia(key, label string, opts ...func(*Field)) Field {
 			wgOpts.Amnezia[k] = value
 			return nil
 		},
-	}.with(opts...)
+	}
 }
 
 // security is the transport security of TLS-capable protocols: none, tls or
@@ -683,16 +685,20 @@ func wireguardFields(amneziaToo bool) []Field {
 func protocolFields(protocol string) ([]Field, bool) {
 	switch protocol {
 	case VLESS:
-		fs := []Field{uuid(),
-			text("flow", "Flow", func(p *Profile, _ bool) *string { return &p.Flow }, choices("", "xtls-rprx-vision"), advanced)}
+		fs := []Field{
+			uuid(),
+			text("flow", "Flow", func(p *Profile, _ bool) *string { return &p.Flow }, choices("", "xtls-rprx-vision"), advanced),
+		}
 		fs = append(fs, tlsFields(true, true)...)
 		fs = append(fs, tlsExtraFields()...)
 		fs = append(fs, transportFields()...)
 		return append(fs, muxFields()...), true
 	case VMess:
-		fs := []Field{uuid(),
+		fs := []Field{
+			uuid(),
 			text("method", "Encryption", func(p *Profile, _ bool) *string { return &p.Method }, choices("auto", "aes-128-gcm", "chacha20-poly1305", "none", "zero"), def("auto")),
-			number("alter_id", "Alter id", func(p *Profile, _ bool) *int { return &p.AlterID }, advanced)}
+			number("alter_id", "Alter id", func(p *Profile, _ bool) *int { return &p.AlterID }, advanced),
+		}
 		fs = append(fs, tlsFields(true, false)...)
 		fs = append(fs, tlsExtraFields()...)
 		fs = append(fs, transportFields()...)
@@ -712,7 +718,8 @@ func protocolFields(protocol string) ([]Field, bool) {
 		}
 		return append(fs, muxFields()...), true
 	case Hysteria2, Hysteria:
-		fs := []Field{password(required),
+		fs := []Field{
+			password(required),
 			text("hysteria.obfs", "Obfuscation", hy2Str(func(h *Hy2) *string { return &h.Obfs }), advanced,
 				help("salamander for Hysteria 2; the obfuscation password for Hysteria 1")),
 			secret("hysteria.obfs_password", "Obfuscation password", hy2Str(func(h *Hy2) *string { return &h.ObfsPassword }), advanced),
@@ -721,7 +728,8 @@ func protocolFields(protocol string) ([]Field, bool) {
 		}
 		return append(fs, tlsFields(false, false)...), true
 	case TUIC:
-		fs := []Field{uuid(), password(),
+		fs := []Field{
+			uuid(), password(),
 			text("tuic.congestion_control", "Congestion control", tuicStr(func(t *TUICOpts) *string { return &t.CongestionControl }),
 				choices("", "bbr", "cubic", "new_reno"), advanced),
 			text("tuic.udp_relay_mode", "UDP relay mode", tuicStr(func(t *TUICOpts) *string { return &t.UDPRelayMode }),
@@ -731,7 +739,8 @@ func protocolFields(protocol string) ([]Field, bool) {
 	case AnyTLS:
 		return append(append([]Field{password(required)}, tlsFields(false, false)...), tlsExtraFields()...), true
 	case Naive:
-		fs := []Field{username(required), password(required),
+		fs := []Field{
+			username(required), password(required),
 			toggle("naive.quic", "Use HTTP/3 (QUIC)", func(profile *Profile, c bool) *bool {
 				if profile.Naive == nil {
 					if !c {
@@ -740,10 +749,12 @@ func protocolFields(protocol string) ([]Field, bool) {
 					profile.Naive = &NaiveOpts{}
 				}
 				return &profile.Naive.QUIC
-			}, advanced)}
+			}, advanced),
+		}
 		return append(fs, tlsFields(false, false)...), true
 	case SSH:
-		return []Field{username(required), password(),
+		return []Field{
+			username(required), password(),
 			pem("ssh.private_key", "Private key (PEM)", sshStr(func(o *SSHOpts) *string { return &o.PrivateKey })),
 			secret("ssh.private_key_passphrase", "Key passphrase", sshStr(func(o *SSHOpts) *string { return &o.PrivateKeyPassphrase }), advanced),
 			list("ssh.host_key", "Host keys", func(p *Profile, c bool) *[]string {
@@ -813,10 +824,23 @@ func protocolFields(protocol string) ([]Field, bool) {
 
 // formLabels name the protocols in the order an app lists them.
 var formLabels = []struct{ protocol, label string }{
-	{VLESS, "VLESS"}, {VMess, "VMess"}, {Trojan, "Trojan"}, {Shadowsocks, "Shadowsocks"},
-	{Hysteria2, "Hysteria 2"}, {Hysteria, "Hysteria"}, {TUIC, "TUIC"}, {AnyTLS, "AnyTLS"}, {Naive, "NaiveProxy"},
-	{WireGuard, "WireGuard"}, {AmneziaWG, "AmneziaWG"}, {OpenVPN, "OpenVPN"},
-	{SSH, "SSH"}, {Tor, "Tor"}, {DNSTT, "DNS tunnel"}, {RVPN, "rVPN"}, {Tailscale, "Tailscale / Headscale"},
+	{VLESS, "VLESS"},
+	{VMess, "VMess"},
+	{Trojan, "Trojan"},
+	{Shadowsocks, "Shadowsocks"},
+	{Hysteria2, "Hysteria 2"},
+	{Hysteria, "Hysteria"},
+	{TUIC, "TUIC"},
+	{AnyTLS, "AnyTLS"},
+	{Naive, "NaiveProxy"},
+	{WireGuard, "WireGuard"},
+	{AmneziaWG, "AmneziaWG"},
+	{OpenVPN, "OpenVPN"},
+	{SSH, "SSH"},
+	{Tor, "Tor"},
+	{DNSTT, "DNS tunnel"},
+	{RVPN, "rVPN"},
+	{Tailscale, "Tailscale / Headscale"},
 }
 
 // defaultPorts are the ports a new profile starts with.

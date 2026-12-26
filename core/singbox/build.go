@@ -232,7 +232,7 @@ func Build(profiles []*profile.Profile, opts Options) (obj, []error, error) {
 		tags = append(tags, prof.ID)
 	}
 	if len(tags) == 0 {
-		return nil, skipped, fmt.Errorf("no usable profiles")
+		return nil, skipped, errors.New("no usable profiles")
 	}
 	if opts.Selected != TagAuto && !slices.Contains(tags, opts.Selected) {
 		return nil, skipped, fmt.Errorf("selected profile %q is not available", opts.Selected)
@@ -601,7 +601,7 @@ func convertProfile(prof *profile.Profile, tag string) (out obj, isEndpoint bool
 				tls["certificate"] = prof.TLS.Certificate
 			}
 			if prof.TLS.Insecure && prof.TLS.Certificate == "" {
-				return nil, false, nil, fmt.Errorf("naive can't skip certificate checks; pin the server certificate instead")
+				return nil, false, nil, errors.New("naive can't skip certificate checks; pin the server certificate instead")
 			}
 		}
 		base["tls"] = tls
@@ -671,7 +671,7 @@ func shadowTLSOutbound(prof *profile.Profile, tag string) (obj, error) {
 		version = n
 	}
 	if opts["host"] == "" {
-		return nil, fmt.Errorf("shadow-tls: missing host")
+		return nil, errors.New("shadow-tls: missing host")
 	}
 	tls := obj{"enabled": true, "server_name": opts["host"], "utls": obj{"enabled": true, "fingerprint": "chrome"}}
 	if opts["insecure"] == "1" || opts["insecure"] == "true" {
@@ -680,7 +680,7 @@ func shadowTLSOutbound(prof *profile.Profile, tag string) (obj, error) {
 	out := obj{"type": "shadowtls", "tag": tag, "server": prof.Server, "server_port": prof.Port, "version": version, "tls": tls}
 	if version > 1 {
 		if opts["password"] == "" {
-			return nil, fmt.Errorf("shadow-tls: missing password")
+			return nil, errors.New("shadow-tls: missing password")
 		}
 		out["password"] = opts["password"]
 	}
@@ -747,7 +747,7 @@ func wireguardEndpoint(prof *profile.Profile, tag string) (obj, []obj, error) {
 func openvpnEndpoint(prof *profile.Profile) (obj, error) {
 	opts := prof.OpenVPN
 	if opts == nil {
-		return nil, fmt.Errorf("missing OpenVPN settings")
+		return nil, errors.New("missing OpenVPN settings")
 	}
 	if opts.NeedsAuth && (prof.Username == "" || prof.Password == "") {
 		return nil, profile.ErrNeedsCredentials
@@ -1004,7 +1004,7 @@ func tcpOnlyHelper(profiles []*profile.Profile, selected string) bool {
 func helperOutbound(helper HelperSocks, tag string) (obj, error) {
 	host, port, err := net.SplitHostPort(helper.Addr)
 	if err != nil || helper.Addr == "" {
-		return nil, fmt.Errorf("the tunnel is not running")
+		return nil, errors.New("the tunnel is not running")
 	}
 	n, err := strconv.Atoi(port)
 	if err != nil {
@@ -1019,7 +1019,7 @@ func helperOutbound(helper HelperSocks, tag string) (obj, error) {
 
 func torOutbound(socks HelperSocks, tag string) (obj, error) {
 	if socks.Addr == "" {
-		return nil, fmt.Errorf("Tor is not running")
+		return nil, errors.New("Tor is not running")
 	}
 	return helperOutbound(socks, tag)
 }

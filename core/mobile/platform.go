@@ -183,7 +183,7 @@ func (w *platformWrapper) NetworkInterfaces() ([]adapter.NetworkInterface, error
 	if err := json.Unmarshal([]byte(raw), &list); err != nil {
 		return nil, err
 	}
-	var defaultIndex = -1
+	defaultIndex := -1
 	var expensive, constrained bool
 	if mon := w.monitor; mon != nil {
 		mon.mu.Lock()
@@ -292,10 +292,13 @@ func (w *platformWrapper) StartNeighborMonitor(adapter.NeighborUpdateListener) e
 }
 func (w *platformWrapper) CloseNeighborMonitor(adapter.NeighborUpdateListener) error { return nil }
 func (w *platformWrapper) UsePlatformShell() bool                                    { return false }
-func (w *platformWrapper) CheckPlatformShell() error                                 { return errUnsupported }
+
+func (w *platformWrapper) CheckPlatformShell() error { return errUnsupported }
+
 func (w *platformWrapper) OpenShellSession(*adapter.PlatformUser, string, []string, string, int32, int32) (adapter.ShellSession, error) {
 	return nil, errUnsupported
 }
+
 func (w *platformWrapper) LookupUser(string) (*adapter.PlatformUser, error) {
 	return nil, errUnsupported
 }

@@ -188,12 +188,12 @@ func TestImportClashNewTypes(t *testing.T) {
 	if err != nil || len(res.Profiles) != 4 {
 		t.Fatalf("err=%v profiles=%d errors=%v", err, len(res.Profiles), res.Errors)
 	}
-	hy, any, ssh, stls := res.Profiles[0], res.Profiles[1], res.Profiles[2], res.Profiles[3]
+	hy, anyTLS, ssh, stls := res.Profiles[0], res.Profiles[1], res.Profiles[2], res.Profiles[3]
 	if hy.Protocol != profile.Hysteria || hy.Password != "pw" || hy.Hysteria2.UpMbps != 20 || hy.Hysteria2.DownMbps != 80 || hy.Hysteria2.Obfs != "ob" || !hy.TLS.Insecure {
 		t.Fatalf("hysteria: %+v %+v", hy, hy.Hysteria2)
 	}
-	if any.Protocol != profile.AnyTLS || any.TLS.ServerName != "a.example.com" {
-		t.Fatalf("anytls: %+v", any)
+	if anyTLS.Protocol != profile.AnyTLS || anyTLS.TLS.ServerName != "a.example.com" {
+		t.Fatalf("anytls: %+v", anyTLS)
 	}
 	if ssh.Protocol != profile.SSH || ssh.Username != "u" || ssh.SSH == nil || len(ssh.SSH.HostKey) != 1 {
 		t.Fatalf("ssh: %+v", ssh)

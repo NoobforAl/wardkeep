@@ -108,3 +108,21 @@ linter:
     deprecated_consistency: true
     invalid_case_patterns: true
     prefer_void_to_null: true
+    # Imports in one order: dart:, package:, relative.
+    directives_ordering: true
+    # const where it can be: the widget is built once and never rebuilt.
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_const_declarations: true
+    # No raw string or ignore without a use.
+    unnecessary_raw_strings: true
+    unnecessary_ignore: true
+    # A public function says its types; a const class has no per-instance constant fields.
+    type_annotate_public_apis: true
+    avoid_field_initializers_in_const_classes: true
+
+# `make fix` formats with this; `make deploy` and CI check it (scripts/dart-format.sh leaves the generated
+# localizations out). Trailing commas stay where they were written: they decide how an argument list is split.
+formatter:
+  page_width: 120
+  trailing_commas: preserve

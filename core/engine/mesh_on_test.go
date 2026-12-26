@@ -24,8 +24,10 @@ func TestMeshProfileStartsATailscaleNode(t *testing.T) {
 	if !singbox.MeshBuilt {
 		t.Fatal("built with the tag but MeshBuilt is false")
 	}
-	mesh := &profile.Profile{Name: "Lab", Protocol: profile.Tailscale, Password: "tskey-auth-kABC-secret",
-		Tailscale: &profile.TailscaleOpts{ControlURL: "http://127.0.0.1:" + itoa(freePort(t)), Hostname: "wk-test"}}
+	mesh := &profile.Profile{
+		Name: "Lab", Protocol: profile.Tailscale, Password: "tskey-auth-kABC-secret",
+		Tailscale: &profile.TailscaleOpts{ControlURL: "http://127.0.0.1:" + itoa(freePort(t)), Hostname: "wk-test"},
+	}
 	mesh.EnsureID()
 	other := &profile.Profile{Name: "x", Protocol: profile.Trojan, Server: "203.0.113.7", Port: 443, Password: "pw"}
 	other.EnsureID()

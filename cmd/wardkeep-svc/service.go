@@ -86,9 +86,8 @@ func serve(logger *logrec.Logger, layout winsvc.Layout, stop <-chan struct{}) er
 }
 
 // runCleanup removes what a crashed run left (core/winsvc has the list).
-func runCleanup(logger *logrec.Logger) winsvc.Report {
-	rep := winsvc.RunCleanup(winsvc.CleanupSteps(singbox.WindowsTunName))
-	for _, svc := range rep {
+func runCleanup(logger *logrec.Logger) {
+	for _, svc := range winsvc.RunCleanup(winsvc.CleanupSteps(singbox.WindowsTunName)) {
 		switch {
 		case svc.Err != nil:
 			logger.Errorf("cleanup: %s failed: %v", svc.Name, svc.Err)
@@ -96,5 +95,4 @@ func runCleanup(logger *logrec.Logger) winsvc.Report {
 			logger.Printf("cleanup: %s: %s", svc.Name, svc.Done)
 		}
 	}
-	return rep
 }

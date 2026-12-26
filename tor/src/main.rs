@@ -278,8 +278,10 @@ async fn run(args: args::Args) -> anyhow::Result<()> {
                 let mut event =
                     json!({"event": "bootstrap", "percent": percent, "status": status.to_string()});
 
-                if let Some(blocked) = status.blocked() {
-                    event["blocked"] = json!(blocked.to_string());
+                if let Some(blocked) = status.blocked()
+                    && let Some(fields) = event.as_object_mut()
+                {
+                    fields.insert("blocked".into(), json!(blocked.to_string()));
                 }
 
                 emit(&event);

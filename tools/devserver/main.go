@@ -1,5 +1,5 @@
 // Command devserver runs a local Shadowsocks server for manual testing, e.g.
-// with a phone over USB:  adb reverse tcp:8388 tcp:8388  then import
+// with a phone over USB:  adb reverse tcp:8388 then import
 // ss://aes-128-gcm:wardkeep-dev@127.0.0.1:8388#dev  on the phone.
 package main
 

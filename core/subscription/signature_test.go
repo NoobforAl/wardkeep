@@ -129,8 +129,10 @@ func TestSignedSubscription(t *testing.T) {
 		srv := signedServer(t, priv, nil, "/sub/abc?token=alice", nil)
 		pool := srv.Client().Transport.(*http.Transport).TLSClientConfig.RootCAs
 		ask := func(token string) error {
-			_, err := Fetch(t.Context(), Request{URL: srv.URL + "/sub/abc", PublicKey: pub,
-				Auth: Auth{Type: AuthQuery, QueryKey: "token", Token: token}}, pool)
+			_, err := Fetch(t.Context(), Request{
+				URL: srv.URL + "/sub/abc", PublicKey: pub,
+				Auth: Auth{Type: AuthQuery, QueryKey: "token", Token: token},
+			}, pool)
 			return err
 		}
 		if err := ask("alice"); err != nil {

@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"errors"
 	"fmt"
 	"net/url"
 	"strconv"
@@ -145,7 +146,7 @@ func parseDNSTT(link string) (*profile.Profile, error) {
 	}
 	domain := uri.Hostname()
 	if domain == "" {
-		return nil, fmt.Errorf("missing tunnel domain")
+		return nil, errors.New("missing tunnel domain")
 	}
 	key, _ := url.PathUnescape(uri.User.Username())
 	query := uri.Query()

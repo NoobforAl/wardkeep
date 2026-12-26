@@ -104,15 +104,19 @@ func TestEndToEndDNSTT(t *testing.T) {
 	web := startWeb(t)
 	resolver, key := startDNSTTServer(t, zone)
 
-	good := &profile.Profile{Name: "dns", Protocol: profile.DNSTT, Server: zone, Port: 53, Username: "u", Password: "p",
-		DNSTT: &profile.DNSTTOpts{Domain: zone, PubKey: key, Resolvers: []string{"udp://127.0.0.1:9", resolver}}}
+	good := &profile.Profile{
+		Name: "dns", Protocol: profile.DNSTT, Server: zone, Port: 53, Username: "u", Password: "p",
+		DNSTT: &profile.DNSTTOpts{Domain: zone, PubKey: key, Resolvers: []string{"udp://127.0.0.1:9", resolver}},
+	}
 	if err := fetchViaDNSTT(t, good, web, 30*time.Second); err != nil {
 		t.Fatalf("through the DNS tunnel: %v", err)
 	}
 
 	// The upstream's login is checked: the wrong password gets nowhere.
-	bad := &profile.Profile{Name: "dns", Protocol: profile.DNSTT, Server: zone, Port: 53, Username: "u", Password: "wrong",
-		DNSTT: &profile.DNSTTOpts{Domain: zone, PubKey: key, Resolvers: []string{resolver}}}
+	bad := &profile.Profile{
+		Name: "dns", Protocol: profile.DNSTT, Server: zone, Port: 53, Username: "u", Password: "wrong",
+		DNSTT: &profile.DNSTTOpts{Domain: zone, PubKey: key, Resolvers: []string{resolver}},
+	}
 	if err := fetchViaDNSTT(t, bad, web, 10*time.Second); err == nil {
 		t.Fatal("a wrong login should not reach the web server")
 	}
@@ -123,11 +127,15 @@ func TestDNSTTProfileRunsOnlyWhenSelected(t *testing.T) {
 	const zone = "t.example.com"
 	web := startWeb(t)
 	resolver, key := startDNSTTServer(t, zone)
-	tunnel := &profile.Profile{Name: "dns", Protocol: profile.DNSTT, Server: zone, Port: 53, Username: "u", Password: "p",
-		DNSTT: &profile.DNSTTOpts{Domain: zone, PubKey: key, Resolvers: []string{resolver}}}
+	tunnel := &profile.Profile{
+		Name: "dns", Protocol: profile.DNSTT, Server: zone, Port: 53, Username: "u", Password: "p",
+		DNSTT: &profile.DNSTTOpts{Domain: zone, PubKey: key, Resolvers: []string{resolver}},
+	}
 	ssPort := freePort(t)
-	startServer(t, map[string]any{"type": "shadowsocks", "listen": "127.0.0.1", "listen_port": ssPort,
-		"method": "aes-128-gcm", "password": "test-pass", "network": "tcp"})
+	startServer(t, map[string]any{
+		"type": "shadowsocks", "listen": "127.0.0.1", "listen_port": ssPort,
+		"method": "aes-128-gcm", "password": "test-pass", "network": "tcp",
+	})
 	ss := &profile.Profile{Name: "ss", Protocol: profile.Shadowsocks, Server: "127.0.0.1", Port: ssPort, Method: "aes-128-gcm", Password: "test-pass"}
 	for _, p := range []*profile.Profile{tunnel, ss} {
 		p.EnsureID()
@@ -139,7 +147,7 @@ func TestDNSTTProfileRunsOnlyWhenSelected(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { e.Stop() })
-	if _, _, ok := e.DNSTTStatus(); ok {
+	if _, ok, _ := e.DNSTTStatus(); ok {
 		t.Fatal("no DNS tunnel should run while another profile is selected")
 	}
 	if st := e.State(); len(st.Skipped) != 0 {
@@ -159,7 +167,7 @@ func TestDNSTTProfileRunsOnlyWhenSelected(t *testing.T) {
 	}
 	deadline := time.Now().Add(20 * time.Second)
 	for {
-		if res, _, ok := e.DNSTTStatus(); ok && res != "" {
+		if res, ok, _ := e.DNSTTStatus(); ok && res != "" {
 			if !strings.HasPrefix(res, "udp://127.0.0.1:") {
 				t.Fatalf("resolver = %q", res)
 			}
@@ -175,7 +183,7 @@ func TestDNSTTProfileRunsOnlyWhenSelected(t *testing.T) {
 	if err := e.Select(ss.ID); err != nil {
 		t.Fatal(err)
 	}
-	if _, _, ok := e.DNSTTStatus(); ok {
+	if _, ok, _ := e.DNSTTStatus(); ok {
 		t.Fatal("the DNS tunnel should stop when another profile is selected")
 	}
 }

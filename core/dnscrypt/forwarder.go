@@ -450,8 +450,8 @@ const (
 	cacheNegTTL = 30 * time.Second
 )
 
-func newAnswerCache(max int) *answerCache {
-	return &answerCache{max: max, order: list.New(), items: map[string]*list.Element{}}
+func newAnswerCache(size int) *answerCache {
+	return &answerCache{max: size, order: list.New(), items: map[string]*list.Element{}}
 }
 
 func cacheKey(q *dns.Msg) string {
@@ -471,30 +471,30 @@ func ttlOf(msg *dns.Msg) time.Duration {
 	if msg.Truncated || (msg.Rcode != dns.RcodeSuccess && msg.Rcode != dns.RcodeNameError) {
 		return 0
 	}
-	min := uint32(0)
+	lowest := uint32(0)
 	seen := false
 	for _, section := range [][]dns.RR{msg.Answer, msg.Ns} {
 		for _, rr := range section {
 			if rr.Header().Rrtype == dns.TypeOPT {
 				continue
 			}
-			if t := rr.Header().Ttl; !seen || t < min {
-				min, seen = t, true
+			if t := rr.Header().Ttl; !seen || t < lowest {
+				lowest, seen = t, true
 			}
 		}
 	}
-	ttl := time.Duration(min) * time.Second
+	ttl := time.Duration(lowest) * time.Second
 	if !seen || len(msg.Answer) == 0 {
 		ttl = cacheNegTTL
-		if seen && time.Duration(min)*time.Second < ttl {
-			ttl = time.Duration(min) * time.Second
+		if seen && time.Duration(lowest)*time.Second < ttl {
+			ttl = time.Duration(lowest) * time.Second
 		}
 	}
 	if ttl > cacheMaxTTL {
 		ttl = cacheMaxTTL
 	}
 	if ttl < cacheMinTTL {
-		if min == 0 && seen {
+		if lowest == 0 && seen {
 			return 0 // the resolver said do not cache
 		}
 		ttl = cacheMinTTL

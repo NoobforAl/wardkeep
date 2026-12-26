@@ -3,6 +3,7 @@ package tor
 import (
 	"context"
 	"errors"
+	"io"
 	"net"
 	"time"
 )
@@ -43,7 +44,7 @@ func CheckCircuit(ctx context.Context, socksAddr, user, pass string) error {
 		return err
 	}
 	reply := make([]byte, 10)
-	if _, err := readFull(conn, reply); err != nil {
+	if _, err := io.ReadFull(conn, reply); err != nil {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
@@ -65,7 +66,7 @@ func logIn(conn net.Conn, user, pass string) error {
 		return err
 	}
 	answer := make([]byte, 2)
-	if _, err := readFull(conn, answer); err != nil {
+	if _, err := io.ReadFull(conn, answer); err != nil {
 		return err
 	}
 	if answer[1] != method {
@@ -83,23 +84,11 @@ func logIn(conn net.Conn, user, pass string) error {
 	if _, err := conn.Write(msg); err != nil {
 		return err
 	}
-	if _, err := readFull(conn, answer); err != nil {
+	if _, err := io.ReadFull(conn, answer); err != nil {
 		return err
 	}
 	if answer[1] != 0 {
 		return errors.New("the Tor port refused the login")
 	}
 	return nil
-}
-
-func readFull(c net.Conn, b []byte) (int, error) {
-	n := 0
-	for n < len(b) {
-		m, err := c.Read(b[n:])
-		n += m
-		if err != nil {
-			return n, err
-		}
-	}
-	return n, nil
 }

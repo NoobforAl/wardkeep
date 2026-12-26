@@ -95,7 +95,7 @@ func stampServer(raw, forwarder string) (obj, []netip.Addr, error) {
 	addr := st.HostAddr() // the stamp's IP when it has one, else the host name
 	host, _, err := net.SplitHostPort(addr)
 	if err != nil || host == "" {
-		return nil, nil, fmt.Errorf("the stamp has no usable address")
+		return nil, nil, errors.New("the stamp has no usable address")
 	}
 	server["server"] = host
 	if len(st.IPs()) == 0 && len(st.Bootstrap) > 0 {

@@ -469,8 +469,13 @@ func (rec Record) Text() string {
 func (rec Record) Fields() []string {
 	var fields []string
 	for _, field := range [...]struct{ key, value string }{
-		{"target", rec.Target}, {"op", rec.Op}, {"conn", rec.Conn}, {"user", rec.User},
-		{"code", rec.Code}, {"err", rec.Err}, {"caller", rec.Caller},
+		{"target", rec.Target},
+		{"op", rec.Op},
+		{"conn", rec.Conn},
+		{"user", rec.User},
+		{"code", rec.Code},
+		{"err", rec.Err},
+		{"caller", rec.Caller},
 	} {
 		if field.value != "" {
 			fields = append(fields, field.key+"="+field.value)

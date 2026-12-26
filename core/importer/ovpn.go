@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -103,7 +104,7 @@ func ParseOVPN(text string) (*profile.Profile, error) {
 			defaultProto = arg(1)
 		case "dev":
 			if strings.HasPrefix(arg(1), "tap") {
-				return nil, fmt.Errorf("TAP (layer 2) OpenVPN configs are not supported, only TUN")
+				return nil, errors.New("TAP (layer 2) OpenVPN configs are not supported, only TUN")
 			}
 		case "remote-random":
 			opts.RemoteRandom = true
@@ -150,7 +151,7 @@ func ParseOVPN(text string) (*profile.Profile, error) {
 				return nil, fmt.Errorf("%s refers to the file %q; use a single-file .ovpn with certificates inline", dir, arg(1))
 			}
 		case "secret":
-			return nil, fmt.Errorf("static-key OpenVPN configs are not supported")
+			return nil, errors.New("static-key OpenVPN configs are not supported")
 		case "http-proxy", "socks-proxy":
 			unsupported = append(unsupported, dir)
 		}
@@ -159,16 +160,16 @@ func ParseOVPN(text string) (*profile.Profile, error) {
 		return nil, fmt.Errorf("unsupported OpenVPN options: %s", strings.Join(unsupported, ", "))
 	}
 	if len(remotes) == 0 {
-		return nil, fmt.Errorf("no remote server")
+		return nil, errors.New("no remote server")
 	}
 	if opts.CA == "" {
-		return nil, fmt.Errorf("no <ca> certificate")
+		return nil, errors.New("no <ca> certificate")
 	}
 	if (opts.Cert == "") != (opts.Key == "") {
-		return nil, fmt.Errorf("client certificate and key must both be present")
+		return nil, errors.New("client certificate and key must both be present")
 	}
 	if opts.Cert == "" && !opts.NeedsAuth && prof.Username == "" {
-		return nil, fmt.Errorf("no client certificate and no auth-user-pass")
+		return nil, errors.New("no client certificate and no auth-user-pass")
 	}
 	if prof.Username != "" {
 		opts.NeedsAuth = true // inline credentials were given

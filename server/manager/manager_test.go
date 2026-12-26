@@ -228,15 +228,19 @@ func TestInitChoosesProtocolsAndRejectsPortClashes(t *testing.T) {
 	if _, err := m.Init(InitOptions{PublicHost: "example.com", Enabled: []string{"nope"}}); !errors.Is(err, ErrInvalid) {
 		t.Fatalf("unknown protocol: %v", err)
 	}
-	if _, err := m.Init(InitOptions{PublicHost: "example.com", Enabled: []string{store.Trojan, store.AnyTLS},
-		Ports: map[string]int{store.AnyTLS: 8443}}); !errors.Is(err, ErrConflict) {
+	if _, err := m.Init(InitOptions{
+		PublicHost: "example.com", Enabled: []string{store.Trojan, store.AnyTLS},
+		Ports: map[string]int{store.AnyTLS: 8443},
+	}); !errors.Is(err, ErrConflict) {
 		t.Fatalf("two TCP protocols on one port: %v", err)
 	}
 	if m.Store.Exists() {
 		t.Fatal("a rejected init left a server behind")
 	}
-	info, err := m.Init(InitOptions{PublicHost: "example.com", Enabled: []string{store.VLESSReality, store.Trojan},
-		Ports: map[string]int{store.Trojan: 9443}})
+	info, err := m.Init(InitOptions{
+		PublicHost: "example.com", Enabled: []string{store.VLESSReality, store.Trojan},
+		Ports: map[string]int{store.Trojan: 9443},
+	})
 	if err != nil || info.Protocols != 2 {
 		t.Fatalf("init = %+v err = %v", info, err)
 	}

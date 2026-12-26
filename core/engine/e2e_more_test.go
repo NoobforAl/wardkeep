@@ -7,6 +7,7 @@ import (
 	"crypto/rand"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -133,7 +134,7 @@ func startSSHServer(t *testing.T, user, password string) (port int, hostKey stri
 		if c.User() == user && string(pw) == password {
 			return nil, nil
 		}
-		return nil, fmt.Errorf("denied")
+		return nil, errors.New("denied")
 	}}
 	cfg.AddHostKey(signer)
 	ln, err := net.Listen("tcp", "127.0.0.1:0")

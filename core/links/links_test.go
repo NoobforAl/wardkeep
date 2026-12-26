@@ -71,10 +71,12 @@ func TestExportRoundTrip(t *testing.T) {
 			var p *profile.Profile
 			var err error
 			if name == "vmess" {
-				p = &profile.Profile{Name: "vm", Protocol: profile.VMess, Server: "example.com", Port: 443, UUID: uuid, Method: "auto",
+				p = &profile.Profile{
+					Name: "vm", Protocol: profile.VMess, Server: "example.com", Port: 443, UUID: uuid, Method: "auto",
 					TLS:       &profile.TLS{Enabled: true, ServerName: "example.com", Fragment: true, ECH: &profile.ECH{Enabled: true, Config: "-----BEGIN ECH CONFIGS-----\nAEX+DQBB\n-----END ECH CONFIGS-----"}},
 					Transport: &profile.Transport{Type: "ws", Path: "/p", Host: "example.com"},
-					Multiplex: &profile.Mux{Protocol: "yamux", Padding: true, MaxConnections: 4, MinStreams: 8}}
+					Multiplex: &profile.Mux{Protocol: "yamux", Padding: true, MaxConnections: 4, MinStreams: 8},
+				}
 			} else if p, err = importer.ParseLink(link); err != nil {
 				t.Fatalf("parse %q: %v", link, err)
 			}

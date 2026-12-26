@@ -69,9 +69,9 @@ pub enum SendError {
 impl std::fmt::Display for SendError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
-            SendError::Encode => "a frame could not be encoded",
-            SendError::Encrypt => "a frame could not be encrypted",
-            SendError::Closed => "the tunnel is closed",
+            Self::Encode => "a frame could not be encoded",
+            Self::Encrypt => "a frame could not be encrypted",
+            Self::Closed => "the tunnel is closed",
         })
     }
 }
@@ -170,7 +170,7 @@ impl Tunnel {
         ws: WebSocketStream<S>,
         identity: &Arc<IdentityKey>,
         bundle: &X3DHPublicBundle,
-    ) -> Result<Arc<Tunnel>, ConnectError>
+    ) -> Result<Arc<Self>, ConnectError>
     where
         S: AsyncRead + AsyncWrite + Unpin + Send + 'static,
     {
@@ -178,7 +178,7 @@ impl Tunnel {
         let ratchet = handshake::perform(&mut reader, &writer, identity, bundle).await?;
         let ratchet = Arc::new(Mutex::new(ratchet));
 
-        let tunnel = Arc::new(Tunnel {
+        let tunnel = Arc::new(Self {
             sender: TunnelSender {
                 writer,
                 ratchet: Arc::clone(&ratchet),
@@ -314,7 +314,8 @@ impl Tunnel {
 
     /// Ends a flow from this side: forgets it and tells the server (CloseFlow).
     async fn close_flow(&self, flow_id: u32) {
-        if let Some(state) = self.flows_lock().remove(&flow_id) {
+        let state = self.flows_lock().remove(&flow_id);
+        if let Some(state) = state {
             state.credits.close();
         }
 
@@ -330,7 +331,8 @@ impl Tunnel {
 
     /// Forgets a flow the server ended (CloseFlow, FlowFailed): its local socket closes.
     fn forget_flow(&self, flow_id: u32) {
-        if let Some(state) = self.flows_lock().remove(&flow_id) {
+        let state = self.flows_lock().remove(&flow_id);
+        if let Some(state) = state {
             state.credits.close();
         }
     }
@@ -377,20 +379,21 @@ impl Tunnel {
             };
 
             // [flow_id: 4][len: 2][payload: len]
-            if frame.len() < 6 {
+            let Some(([id @ .., len_high, len_low], payload)) = frame.split_first_chunk::<6>()
+            else {
                 tracing::warn!(op = "tunnel", "a tunnel frame was too short");
                 continue;
-            }
+            };
 
-            let flow_id = u32::from_be_bytes([frame[0], frame[1], frame[2], frame[3]]);
-            let len = usize::from(u16::from_be_bytes([frame[4], frame[5]]));
-            if frame.len() < 6 + len {
+            let flow_id = u32::from_be_bytes(*id);
+            let len = usize::from(u16::from_be_bytes([*len_high, *len_low]));
+            let Some(payload) = payload.get(..len) else {
                 tracing::warn!(op = "tunnel", "a tunnel frame was truncated");
                 continue;
-            }
+            };
 
             if flow_id == 0 {
-                self.handle_control(&frame[6..6 + len]);
+                self.handle_control(payload);
             } else {
                 // No copy: the Vec becomes the Bytes, the payload a view into it.
                 let payload = Bytes::from(frame).slice(6..6 + len);
@@ -550,11 +553,12 @@ async fn uplink_loop(
             }
         }
 
-        let frame = if allowed >= data.len() {
-            MultiplexedFrame::new_data(flow_id, data)
-        } else {
-            pending = Some(data[allowed..].to_vec());
-            MultiplexedFrame::new_data(flow_id, Bytes::copy_from_slice(&data[..allowed]))
+        let frame = match data.split_at_checked(allowed) {
+            Some((now, later)) if !later.is_empty() => {
+                pending = Some(later.to_vec());
+                MultiplexedFrame::new_data(flow_id, Bytes::copy_from_slice(now))
+            }
+            _ => MultiplexedFrame::new_data(flow_id, data),
         };
 
         if sender.send_frame(&frame, PayloadType::Data).await.is_err() {
@@ -586,7 +590,8 @@ where
             read = socket.read(&mut buf) => match read {
                 Ok(0) | Err(_) => break,
                 Ok(n) => {
-                    if to_server.send(buf[..n].to_vec()).await.is_err() {
+                    let Some(chunk) = buf.get(..n) else { break };
+                    if to_server.send(chunk.to_vec()).await.is_err() {
                         break;
                     }
                 }

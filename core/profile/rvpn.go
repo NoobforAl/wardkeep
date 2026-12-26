@@ -3,6 +3,7 @@ package profile
 import (
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/netip"
 	"strings"
@@ -73,7 +74,7 @@ func (b *RVPNBundle) Check() error {
 		}
 	}
 	if b.IdentityKeyVersion < 0 {
-		return fmt.Errorf("the identity key version cannot be negative")
+		return errors.New("the identity key version cannot be negative")
 	}
 	return nil
 }

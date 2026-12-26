@@ -106,7 +106,7 @@ func checkAdminOnly(path string) error {
 // the full write test, the ones above with ancestorMask: someone who can only
 // add entries to C:\ cannot replace the folder below). checked caches folders
 // already approved.
-func checkFolderChain(found, real string, checked map[string]bool) error {
+func checkFolderChain(found, realPath string, checked map[string]bool) error {
 	for _, dir := range ancestorDirs(found) {
 		handle, attrs, err := openNode(dir)
 		if err != nil {
@@ -117,7 +117,7 @@ func checkFolderChain(found, real string, checked map[string]bool) error {
 			return fmt.Errorf("%s (a folder on the way to the program) is a link; use the real folder", dir)
 		}
 	}
-	for i, dir := range ancestorDirs(real) {
+	for i, dir := range ancestorDirs(realPath) {
 		key := strings.ToLower(dir)
 		if checked[key] {
 			continue
@@ -219,19 +219,19 @@ func openSource(path string) (*os.File, error) {
 // access list, its real path and the folders around it.
 func checkSource(src *sourceFile, checked map[string]bool) error {
 	handle := windows.Handle(src.f.Fd())
-	real, err := finalPath(handle)
+	realPath, err := finalPath(handle)
 	if err != nil {
 		return fmt.Errorf("find the real path of %s: %w", src.found, err)
 	}
-	src.real = real
+	src.real = realPath
 	owner, entries, err := aclEntries(handle)
 	if err != nil {
 		return fmt.Errorf("read the access list of %s: %w", src.found, err)
 	}
 	if w := writersOf(owner, entries); len(w) > 0 {
-		return unsafeSourceError("the file", real, w)
+		return unsafeSourceError("the file", realPath, w)
 	}
-	return checkFolderChain(src.found, real, checked)
+	return checkFolderChain(src.found, realPath, checked)
 }
 
 // copyVerified copies from (opened as openSource does) to to.

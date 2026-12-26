@@ -2,7 +2,7 @@ package links
 
 import (
 	"encoding/base64"
-	"fmt"
+	"errors"
 	"net/url"
 	"strconv"
 	"strings"
@@ -16,7 +16,7 @@ import (
 func rvpn(prof *profile.Profile) (string, error) {
 	opts := prof.RVPN
 	if opts == nil {
-		return "", fmt.Errorf("the profile has no rVPN settings")
+		return "", errors.New("the profile has no rVPN settings")
 	}
 	if err := opts.Bundle.Check(); err != nil {
 		return "", err

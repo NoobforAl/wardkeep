@@ -58,8 +58,11 @@ func TestWritersOf(t *testing.T) {
 		want    []string
 	}{
 		{"program files", sidTrustedInstall, []aceEntry{
-			{SID: sidTrustedInstall, Mask: genericAll}, {SID: sidSystem, Mask: 0x1F01FF}, {SID: sidAdministrators, Mask: 0x1F01FF},
-			{SID: usersSID, Mask: read}, {SID: "S-1-3-0", Mask: genericAll, Flags: aceInheritOnly},
+			{SID: sidTrustedInstall, Mask: genericAll},
+			{SID: sidSystem, Mask: 0x1F01FF},
+			{SID: sidAdministrators, Mask: 0x1F01FF},
+			{SID: usersSID, Mask: read},
+			{SID: "S-1-3-0", Mask: genericAll, Flags: aceInheritOnly},
 		}, nil},
 		{"user can write", sidAdministrators, []aceEntry{{SID: sidSystem, Mask: genericAll}, {SID: userSID, Mask: write}}, []string{userSID}},
 		{"users can add subfolders", sidSystem, []aceEntry{{SID: usersSID, Mask: 0x4}}, []string{usersSID}},

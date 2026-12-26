@@ -8,14 +8,14 @@ use std::time::Duration;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 
 /// Where a SOCKS client wants to connect.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Target {
     pub host: String,
     pub port: u16,
 }
 
 /// The user and password a client must send (RFC 1929).
-#[derive(Clone, PartialEq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct Credentials {
     pub user: String,
     pub pass: String,
@@ -136,7 +136,9 @@ pub async fn handshake<S: AsyncRead + AsyncWrite + Unpin>(
 
     // At most 255 methods: a stack buffer, not a heap allocation per connection.
     let mut methods = [0u8; 255];
-    let methods = &mut methods[..usize::from(head[1])];
+    let Some(methods) = methods.get_mut(..usize::from(head[1])) else {
+        return Err(bad("too many auth methods"));
+    };
 
     stream.read_exact(methods).await?;
 

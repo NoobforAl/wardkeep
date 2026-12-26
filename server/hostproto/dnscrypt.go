@@ -158,10 +158,10 @@ func startDNSCrypt(cfg Config) (Server, error) {
 	}
 	priv, err := hex.DecodeString(id.PrivateKey)
 	if err != nil || len(priv) != ed25519.PrivateKeySize {
-		return nil, fmt.Errorf("dnscrypt: the server has no valid DNSCrypt key")
+		return nil, errors.New("dnscrypt: the server has no valid DNSCrypt key")
 	}
 	if id.ProviderName == "" {
-		return nil, fmt.Errorf("dnscrypt: the server has no provider name")
+		return nil, errors.New("dnscrypt: the server has no provider name")
 	}
 	srv := &dnsCryptServer{
 		cfg: cfg,
@@ -193,7 +193,7 @@ func startDNSCrypt(cfg Config) (Server, error) {
 // parseListen accepts one specific address; the wildcard is refused.
 func parseListen(text string) (netip.Addr, error) {
 	if text == "" {
-		return netip.Addr{}, fmt.Errorf("no address to listen on is set")
+		return netip.Addr{}, errors.New("no address to listen on is set")
 	}
 	addr, err := netip.ParseAddr(text)
 	if err != nil {

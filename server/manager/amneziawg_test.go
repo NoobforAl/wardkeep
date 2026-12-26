@@ -10,9 +10,9 @@ import (
 	"github.com/NoobforAl/wardkeep/server/store"
 )
 
-func awgLink(t *testing.T, m *Manager, user string) string {
+func awgLink(t *testing.T, m *Manager) string {
 	t.Helper()
-	set, err := m.Links(user)
+	set, err := m.Links("alice")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -66,7 +66,7 @@ func TestNewServerIsAmneziaWG2(t *testing.T) {
 	if v := awgVersionOf(t, m); v != store.AWG2 {
 		t.Fatalf("a new server has AmneziaWG %s", v)
 	}
-	params := awgParams(t, awgLink(t, m, "alice"))
+	params := awgParams(t, awgLink(t, m))
 	if awg.Generation(params) != "2.0" || params["s3"] == "" || params["s4"] == "" || !strings.Contains(params["h1"], "-") {
 		t.Fatalf("the link does not carry the 2.0 keys: %v", params)
 	}
@@ -98,13 +98,13 @@ func TestSwitchingTheAmneziaWGVersion(t *testing.T) {
 		t.Fatal(err)
 	}
 	before, _ := m.Store.Load()
-	was := awgParams(t, awgLink(t, m, "alice"))
+	was := awgParams(t, awgLink(t, m))
 
 	v2 := "2.0"
 	if _, err := m.SetProtocol(store.AmneziaWGKey, ProtocolPatch{AmneziaWGVersion: &v2}); err != nil {
 		t.Fatal(err)
 	}
-	if now := awgParams(t, awgLink(t, m, "alice")); !equalParams(now, was) {
+	if now := awgParams(t, awgLink(t, m)); !equalParams(now, was) {
 		t.Fatalf("asking for the version it has changed the parameters:\nwas %v\nnow %v", was, now)
 	}
 
@@ -113,7 +113,7 @@ func TestSwitchingTheAmneziaWGVersion(t *testing.T) {
 	if err != nil || p.AmneziaWGVersion != store.AWGClassic || !p.Enabled {
 		t.Fatalf("switch to 1.x: %+v %v", p, err)
 	}
-	old := awgParams(t, awgLink(t, m, "alice"))
+	old := awgParams(t, awgLink(t, m))
 	if awg.Generation(old) != "1.x" || old["s3"] != "" || strings.Contains(old["h1"], "-") || len(old) != 9 {
 		t.Fatalf("the 1.x link carries %v", old)
 	}
@@ -128,14 +128,14 @@ func TestSwitchingTheAmneziaWGVersion(t *testing.T) {
 	if _, err := m.SetProtocol(store.AmneziaWGKey, ProtocolPatch{AmneziaWGVersion: &classic}); err != nil {
 		t.Fatal(err)
 	}
-	if again := awgParams(t, awgLink(t, m, "alice")); !equalParams(again, old) {
+	if again := awgParams(t, awgLink(t, m)); !equalParams(again, old) {
 		t.Fatalf("a repeated 1.x choice changed the parameters:\nwas %v\nnow %v", old, again)
 	}
 
 	if _, err := m.SetProtocol(store.AmneziaWGKey, ProtocolPatch{AmneziaWGVersion: &v2}); err != nil {
 		t.Fatal(err)
 	}
-	if awg.Generation(awgParams(t, awgLink(t, m, "alice"))) != "2.0" || awgVersionOf(t, m) != store.AWG2 {
+	if awg.Generation(awgParams(t, awgLink(t, m))) != "2.0" || awgVersionOf(t, m) != store.AWG2 {
 		t.Fatal("did not switch back to 2.0")
 	}
 

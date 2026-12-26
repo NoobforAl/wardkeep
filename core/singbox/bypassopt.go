@@ -1,13 +1,12 @@
 package singbox
 
 import (
+	"net/netip"
 	"slices"
 	"sort"
 	"strings"
 
 	"go4.org/netipx"
-
-	"net/netip"
 )
 
 // RouteBudget bounds how many routes the VPN interface is given once the

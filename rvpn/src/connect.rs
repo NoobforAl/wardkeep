@@ -56,7 +56,7 @@ struct State {
 }
 
 /// Why no tunnel could be had.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Unavailable {
     /// In the backoff after a failed round.
     Backoff,
@@ -73,8 +73,8 @@ pub struct Connector {
 }
 
 impl Connector {
-    pub fn new(hosts: usize, dial: Dial, report: Arc<dyn Report>) -> Connector {
-        Connector {
+    pub fn new(hosts: usize, dial: Dial, report: Arc<dyn Report>) -> Self {
+        Self {
             hosts,
             dial,
             report,

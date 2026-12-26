@@ -21,12 +21,18 @@ func TestMuxValidation(t *testing.T) {
 		"unknown":          {trojan(&Mux{Protocol: "quic"}), "unknown multiplexing protocol"},
 		"negative":         {trojan(&Mux{Protocol: "smux", MinStreams: -1}), "cannot be negative"},
 		"streams conflict": {trojan(&Mux{Protocol: "smux", MaxStreams: 4, MaxConnections: 2}), "cannot be combined"},
-		"wrong protocol": {&Profile{Name: "h", Protocol: Hysteria2, Server: "a.example", Port: 443, Password: "pw",
-			Multiplex: &Mux{Protocol: "smux"}}, "not available for hysteria2"},
-		"vision": {&Profile{Name: "v", Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u", Flow: "xtls-rprx-vision",
-			Multiplex: &Mux{Protocol: "smux"}}, "VLESS flow"},
-		"vless without flow": {&Profile{Name: "v", Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u",
-			Multiplex: &Mux{Protocol: "smux"}}, ""},
+		"wrong protocol": {&Profile{
+			Name: "h", Protocol: Hysteria2, Server: "a.example", Port: 443, Password: "pw",
+			Multiplex: &Mux{Protocol: "smux"},
+		}, "not available for hysteria2"},
+		"vision": {&Profile{
+			Name: "v", Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u", Flow: "xtls-rprx-vision",
+			Multiplex: &Mux{Protocol: "smux"},
+		}, "VLESS flow"},
+		"vless without flow": {&Profile{
+			Name: "v", Protocol: VLESS, Server: "a.example", Port: 443, UUID: "u",
+			Multiplex: &Mux{Protocol: "smux"},
+		}, ""},
 	} {
 		t.Run(name, func(t *testing.T) {
 			err := tc.p.Validate()
@@ -41,8 +47,10 @@ func TestMuxValidation(t *testing.T) {
 }
 
 func TestMuxEditor(t *testing.T) {
-	p, err := FromValues(Trojan, map[string]string{"server": "a.example", "password": "pw",
-		"mux.protocol": "smux", "mux.padding": "true", "mux.max_connections": "4"})
+	p, err := FromValues(Trojan, map[string]string{
+		"server": "a.example", "password": "pw",
+		"mux.protocol": "smux", "mux.padding": "true", "mux.max_connections": "4",
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -98,3 +98,10 @@ semicolon_if_nothing_returned = "warn"
 explicit_iter_loop = "warn"
 map_unwrap_or = "warn"
 items_after_statements = "warn"
+use_self = "warn"
+redundant_closure_for_method_calls = "warn"
+derive_partial_eq_without_eq = "warn"
+# Input comes from the network: a wrong index or range is a panic, get() and split_at_checked() are not.
+indexing_slicing = "warn"
+# A lock that lives longer than it looks, in the condition of an if let or match.
+significant_drop_in_scrutinee = "warn"

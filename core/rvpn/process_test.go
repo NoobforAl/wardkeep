@@ -74,9 +74,11 @@ func TestArgs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"--data", dir, "--bundle", filepath.Join(dir, "prekey-bundle.json"),
+	want := []string{
+		"--data", dir, "--bundle", filepath.Join(dir, "prekey-bundle.json"),
 		"--server", "wss://k3j9q2xw7a.example.org:443/api/v1/q7w2e9r4t1y6u3i8", "--socks-port", "0",
-		"--alt", "m8d2p0zr4c.example.net", "--log-level", "warn"}
+		"--alt", "m8d2p0zr4c.example.net", "--log-level", "warn",
+	}
 	if !slices.Equal(args, want) {
 		t.Fatalf("args =\n%q\nwant\n%q", args, want)
 	}
@@ -89,8 +91,10 @@ func TestArgs(t *testing.T) {
 	if err := json.Unmarshal(raw, &bundle); err != nil {
 		t.Fatal(err)
 	}
-	for _, k := range []string{"identity_key", "identity_x25519_key", "identity_x25519_signature", "signed_prekey",
-		"prekey_signature", "one_time_prekey", "identity_key_version", "rotation_signature"} {
+	for _, k := range []string{
+		"identity_key", "identity_x25519_key", "identity_x25519_signature", "signed_prekey",
+		"prekey_signature", "one_time_prekey", "identity_key_version", "rotation_signature",
+	} {
 		if _, ok := bundle[k]; !ok {
 			t.Errorf("bundle file lacks %s", k)
 		}

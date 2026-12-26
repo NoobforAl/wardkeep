@@ -20,34 +20,52 @@ const (
 
 // formSamples fill each protocol's editor the way a user would.
 var formSamples = map[string]map[string]string{
-	profile.VLESS: {"name": "v", "server": "vpn.example.com", "uuid": formUUID, "security": "reality", "flow": "xtls-rprx-vision",
+	profile.VLESS: {
+		"name": "v", "server": "vpn.example.com", "uuid": formUUID, "security": "reality", "flow": "xtls-rprx-vision",
 		"tls.server_name": "www.microsoft.com", "tls.fingerprint": "chrome", "reality.public_key": wgPub, "reality.short_id": "ab12cd34",
-		"tls.fragment": "true"},
-	profile.VMess: {"server": "vpn.example.com", "uuid": formUUID, "security": "tls", "transport.type": "ws", "transport.path": "/ws", "transport.host": "cdn.example.com",
-		"mux.protocol": "smux", "mux.padding": "true"},
-	profile.Trojan: {"server": "vpn.example.com", "password": "pw", "tls.server_name": "vpn.example.com", "transport.type": "grpc", "transport.service_name": "svc",
+		"tls.fragment": "true",
+	},
+	profile.VMess: {
+		"server": "vpn.example.com", "uuid": formUUID, "security": "tls", "transport.type": "ws", "transport.path": "/ws", "transport.host": "cdn.example.com",
+		"mux.protocol": "smux", "mux.padding": "true",
+	},
+	profile.Trojan: {
+		"server": "vpn.example.com", "password": "pw", "tls.server_name": "vpn.example.com", "transport.type": "grpc", "transport.service_name": "svc",
 		"mux.protocol": "yamux", "mux.max_connections": "4", "mux.min_streams": "8",
-		"tls.record_fragment": "true", "tls.ech": "true", "tls.ech_query_name": "public.example"},
-	profile.Shadowsocks: {"server": "vpn.example.com", "port": "8388", "method": "2022-blake3-aes-128-gcm",
-		"password": "c2VydmVyLWtleS0xMjM0NQ==", "mux.protocol": "h2mux", "mux.max_streams": "16"},
+		"tls.record_fragment": "true", "tls.ech": "true", "tls.ech_query_name": "public.example",
+	},
+	profile.Shadowsocks: {
+		"server": "vpn.example.com", "port": "8388", "method": "2022-blake3-aes-128-gcm",
+		"password": "c2VydmVyLWtleS0xMjM0NQ==", "mux.protocol": "h2mux", "mux.max_streams": "16",
+	},
 	profile.Hysteria2: {"server": "vpn.example.com", "password": "pw", "hysteria.obfs": "salamander", "hysteria.obfs_password": "ob", "tls.server_name": "vpn.example.com"},
 	profile.TUIC:      {"server": "vpn.example.com", "uuid": formUUID, "password": "pw", "tuic.congestion_control": "bbr", "tuic.udp_relay_mode": "native"},
-	profile.AnyTLS: {"server": "vpn.example.com", "password": "pw", "tls.server_name": "vpn.example.com", "tls.fragment": "true",
-		"tls.ech": "true", "tls.ech_config": "-----BEGIN ECH CONFIGS-----\nAEX+DQBB\n-----END ECH CONFIGS-----"},
+	profile.AnyTLS: {
+		"server": "vpn.example.com", "password": "pw", "tls.server_name": "vpn.example.com", "tls.fragment": "true",
+		"tls.ech": "true", "tls.ech_config": "-----BEGIN ECH CONFIGS-----\nAEX+DQBB\n-----END ECH CONFIGS-----",
+	},
 	profile.Naive: {"server": "vpn.example.com", "username": "u", "password": "p"},
 	profile.SSH:   {"server": "vpn.example.com", "username": "u", "password": "p"},
-	profile.WireGuard: {"server": "203.0.113.5", "private_key": wgPriv, "peer_public_key": wgPub, "address": "10.8.0.2/32",
-		"dns": "1.1.1.1, 8.8.8.8", "mtu": "1380", "keepalive": "25", "wireguard.via": "trojan://pw@proxy.example.com:443?security=tls#p"},
-	profile.AmneziaWG: {"server": "203.0.113.5", "port": "51821", "private_key": wgPriv, "peer_public_key": wgPub, "address": "10.31.0.2/32",
+	profile.WireGuard: {
+		"server": "203.0.113.5", "private_key": wgPriv, "peer_public_key": wgPub, "address": "10.8.0.2/32",
+		"dns": "1.1.1.1, 8.8.8.8", "mtu": "1380", "keepalive": "25", "wireguard.via": "trojan://pw@proxy.example.com:443?security=tls#p",
+	},
+	profile.AmneziaWG: {
+		"server": "203.0.113.5", "port": "51821", "private_key": wgPriv, "peer_public_key": wgPub, "address": "10.31.0.2/32",
 		"amnezia.jc": "4", "amnezia.jmin": "40", "amnezia.jmax": "70", "amnezia.s1": "15", "amnezia.s2": "20",
-		"amnezia.h1": "11", "amnezia.h2": "12", "amnezia.h3": "13", "amnezia.h4": "14", "amnezia.i1": "<b 0xc0ff><r 16>"},
+		"amnezia.h1": "11", "amnezia.h2": "12", "amnezia.h3": "13", "amnezia.h4": "14", "amnezia.i1": "<b 0xc0ff><r 16>",
+	},
 	profile.Tor:   {"tor.builtin": "snowflake"},
 	profile.RVPN:  {"server": "vpn.example.org", "rvpn.path": "/api/v1/ws", "rvpn.bundle": rvpnSampleBundle(), "rvpn.alt": "b.example.net"},
 	profile.DNSTT: {"dnstt.domain": "t.example.com", "dnstt.pubkey": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff", "dnstt.resolvers": "udp://1.1.1.1:53, https://dns.google/dns-query", "username": "u", "password": "p"},
-	profile.Tailscale: {"password": "tskey-auth-kABC123-secret", "tailscale.control_url": "https://hs.example.com", "tailscale.hostname": "phone",
-		"tailscale.exit_node": "home-pc", "tailscale.accept_routes": "true", "tailscale.ephemeral": "true"},
-	profile.OpenVPN: {"server": "vpn.example.com", "username": "u", "password": "p", "openvpn.network": "tcp",
-		"openvpn.ca": "-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"},
+	profile.Tailscale: {
+		"password": "tskey-auth-kABC123-secret", "tailscale.control_url": "https://hs.example.com", "tailscale.hostname": "phone",
+		"tailscale.exit_node": "home-pc", "tailscale.accept_routes": "true", "tailscale.ephemeral": "true",
+	},
+	profile.OpenVPN: {
+		"server": "vpn.example.com", "username": "u", "password": "p", "openvpn.network": "tcp",
+		"openvpn.ca": "-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----",
+	},
 	profile.Hysteria: {"server": "vpn.example.com", "password": "auth", "hysteria.obfs": "obfspw", "hysteria.up_mbps": "20", "hysteria.down_mbps": "100"},
 }
 
@@ -169,8 +187,10 @@ func TestApplyEditsAnImportedProfile(t *testing.T) {
 // rvpnSampleBundle is a prekey bundle as the editor shows it (the file's JSON), with fake keys.
 func rvpnSampleBundle() string {
 	key := func(b byte, n int) string { return base64.StdEncoding.EncodeToString(bytes.Repeat([]byte{b}, n)) }
-	b := profile.RVPNBundle{IdentityKey: key(1, 32), IdentityX25519Key: key(2, 32), IdentityX25519Signature: key(3, 64),
-		SignedPrekey: key(4, 32), PrekeySignature: key(5, 64), IdentityKeyVersion: 1}
+	b := profile.RVPNBundle{
+		IdentityKey: key(1, 32), IdentityX25519Key: key(2, 32), IdentityX25519Signature: key(3, 64),
+		SignedPrekey: key(4, 32), PrekeySignature: key(5, 64), IdentityKeyVersion: 1,
+	}
 	js, err := b.FileJSON()
 	if err != nil {
 		panic(err)

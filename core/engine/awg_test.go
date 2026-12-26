@@ -45,8 +45,10 @@ func TestAWGTunRequest(t *testing.T) {
 		}
 		return false
 	}
-	for ip, want := range map[string]bool{"8.8.8.8": true, "9.9.9.9": true, "10.8.0.2": true,
-		"192.168.1.1": false, "10.0.0.5": false, "172.20.1.1": false, "169.254.1.1": false} {
+	for ip, want := range map[string]bool{
+		"8.8.8.8": true, "9.9.9.9": true, "10.8.0.2": true,
+		"192.168.1.1": false, "10.0.0.5": false, "172.20.1.1": false, "169.254.1.1": false,
+	} {
 		if routed(ip) != want {
 			t.Errorf("%s routed=%v, want %v (routes %v)", ip, routed(ip), want, req.Inet4RouteRange)
 		}

@@ -116,7 +116,7 @@ func FindBinary() (string, error) {
 // command line is open to every local user.
 const (
 	envSocksUser = "WARDKEEP_TOR_SOCKS_USER"
-	envSocksPass = "WARDKEEP_TOR_SOCKS_PASS" //nolint:gosec // G101: the name of an environment variable, not a password
+	envSocksPass = "WARDKEEP_TOR_SOCKS_PASS"
 )
 
 // socksEnv is this process's environment with the SOCKS login of this run instead of any earlier one.

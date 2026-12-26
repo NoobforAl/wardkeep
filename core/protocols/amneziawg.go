@@ -1,6 +1,7 @@
 package protocols
 
 import (
+	"errors"
 	"fmt"
 	"maps"
 	"net/netip"
@@ -55,7 +56,7 @@ func (a amneziawg) Profile(env Env, port int, acct Account) (*profile.Profile, e
 		return nil, fmt.Errorf("user %s has no WireGuard key or address", acct.Name)
 	}
 	if env.AWG.PublicKey == "" || len(env.AWG.Params) == 0 {
-		return nil, fmt.Errorf("the server has no AmneziaWG identity")
+		return nil, errors.New("the server has no AmneziaWG identity")
 	}
 	addr, err := AWGAddress(acct.WGAddress)
 	if err != nil {

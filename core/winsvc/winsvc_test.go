@@ -167,7 +167,7 @@ func TestRunCleanupIsIdempotent(t *testing.T) {
 	}
 }
 
-func startCore(t *testing.T, controlFile string) (token string, stop func()) {
+func startCore(t *testing.T, controlFile string) (stop func()) {
 	t.Helper()
 	srv, err := control.NewServer(control.ServerConfig{DataDir: t.TempDir()})
 	if err != nil {
@@ -180,7 +180,7 @@ func startCore(t *testing.T, controlFile string) (token string, stop func()) {
 		t.Fatal(err)
 	}
 	go srv.Serve()
-	return srv.Token(), func() { srv.Close() }
+	return func() { srv.Close() }
 }
 
 func TestDetect(t *testing.T) {
@@ -189,7 +189,7 @@ func TestDetect(t *testing.T) {
 	if _, err := Detect(ctx, file); err == nil {
 		t.Fatal("no file: the service is not there")
 	}
-	_, stop := startCore(t, file)
+	stop := startCore(t, file)
 	cf, err := Detect(ctx, file)
 	if err != nil {
 		t.Fatalf("running core not detected: %v", err)
@@ -207,7 +207,7 @@ func TestDetect(t *testing.T) {
 func TestDetectRejectsWrongTokenAndGarbage(t *testing.T) {
 	dir := t.TempDir()
 	file := filepath.Join(dir, "control.json")
-	_, stop := startCore(t, file)
+	stop := startCore(t, file)
 	defer stop()
 	cf, _ := ReadControlFile(file)
 	os.WriteFile(file, []byte(`{"addr":"`+cf.Addr+`","token":"wrong","pid":1}`), 0o600)

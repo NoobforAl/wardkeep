@@ -9,10 +9,11 @@ The UI has **no VPN logic of its own**. Everything that connects, imports, parse
 control protocol. To understand what a call does, read [`../core/CLAUDE.md`](../core/CLAUDE.md) and `core/control`.
 
 Commands and the "use `make`" rule are in the [root guide](../CLAUDE.md). The root `make` targets cover the app:
-`make app-test` (analyze + test), `make fix` (`dart fix --apply` + analyze), `make lint` (analyze), `make dev-android`
+`make app-test` (analyze + test), `make fix` (`dart fix --apply`, `dart format`, analyze), `make lint` (analyze), `make dev-android`
 (ask first: installs on the maintainer's phone). Single test file: `cd app && flutter test test/dns_test.dart`.
 If `flutter` is not on PATH, `make fix`/`make lint` still find `~/flutter/bin`; `make app-test` does not.
-Do not run `dart format` over the tree: the project leaves it out on purpose (it would rewrite every file).
+Formatting is `dart format` at 120 columns, through `scripts/dart-format.sh` (it leaves the generated localizations out);
+`make fix` runs it and CI checks it.
 
 ## Layout (`lib/`)
 

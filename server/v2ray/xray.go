@@ -8,6 +8,7 @@ import (
 	"crypto/ecdh"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"regexp"
 	"strconv"
@@ -200,7 +201,7 @@ func ParseServer(text string) (*Config, error) {
 		}
 	}
 	if len(cfg.Users) == 0 && cfg.Reality == nil {
-		return nil, fmt.Errorf("no VLESS, VMess or Trojan clients found in the config")
+		return nil, errors.New("no VLESS, VMess or Trojan clients found in the config")
 	}
 	return cfg, nil
 }

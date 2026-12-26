@@ -2,6 +2,7 @@ package importer
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -176,7 +177,7 @@ func ImportSingBoxJSON(text string) (*Result, error) {
 		if len(res.Errors) > 0 {
 			return res, fmt.Errorf("no usable outbounds: %s", res.Errors[0])
 		}
-		return nil, fmt.Errorf("sing-box config has no proxy outbounds")
+		return nil, errors.New("sing-box config has no proxy outbounds")
 	}
 	return res, nil
 }
@@ -248,7 +249,7 @@ func sbToProfile(outbound sbOutbound) (*profile.Profile, error) {
 		prof.TUIC = &profile.TUICOpts{CongestionControl: outbound.CongestionControl, UDPRelayMode: outbound.UDPRelayMode}
 	case "wireguard":
 		if len(outbound.Peers) == 0 {
-			return nil, fmt.Errorf("wireguard without peers")
+			return nil, errors.New("wireguard without peers")
 		}
 		peer := outbound.Peers[0]
 		prof.Protocol = profile.WireGuard
@@ -262,8 +263,10 @@ func sbToProfile(outbound sbOutbound) (*profile.Profile, error) {
 	}
 	dropUnusableTLSExtras(prof)
 	if m := outbound.Multiplex; m != nil && m.Enabled {
-		attachMux(prof, &profile.Mux{Protocol: firstNonEmpty(m.Protocol, "smux"), MaxConnections: m.MaxConnections,
-			MinStreams: m.MinStreams, MaxStreams: m.MaxStreams, Padding: m.Padding})
+		attachMux(prof, &profile.Mux{
+			Protocol: firstNonEmpty(m.Protocol, "smux"), MaxConnections: m.MaxConnections,
+			MinStreams: m.MinStreams, MaxStreams: m.MaxStreams, Padding: m.Padding,
+		})
 	}
 	return prof, nil
 }
@@ -331,7 +334,7 @@ func sbOpenVPNToProfile(raw json.RawMessage) (*profile.Profile, error) {
 		return nil, err
 	}
 	if ovpn.TLS.Certificate == nil {
-		return nil, fmt.Errorf("only certificate-based (TLS mode) OpenVPN is supported")
+		return nil, errors.New("only certificate-based (TLS mode) OpenVPN is supported")
 	}
 	opts := &profile.OVPN{
 		Network: orDefault(ovpn.Network, "udp"), RemoteRandom: ovpn.RemoteRandom,

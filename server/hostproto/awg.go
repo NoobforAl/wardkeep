@@ -3,6 +3,7 @@ package hostproto
 import (
 	"encoding/base64"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -107,7 +108,7 @@ func (x awgServer) Pool6() string {
 func hexKey(b64 string) (string, error) {
 	raw, err := base64.StdEncoding.DecodeString(strings.TrimSpace(b64))
 	if err != nil || len(raw) != 32 {
-		return "", fmt.Errorf("invalid key")
+		return "", errors.New("invalid key")
 	}
 	return hex.EncodeToString(raw), nil
 }
@@ -163,7 +164,7 @@ func awgUAPI(cfg Config) (string, map[string]string, error) {
 		peers++
 	}
 	if peers == 0 {
-		return "", nil, fmt.Errorf("amneziawg: no user has a WireGuard key")
+		return "", nil, errors.New("amneziawg: no user has a WireGuard key")
 	}
 	return uapi.String(), owners, nil
 }

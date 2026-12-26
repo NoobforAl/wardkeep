@@ -137,7 +137,8 @@ func New(opts Options) http.Handler {
 		Body struct {
 			Enabled bool `json:"enabled"`
 		}
-	}) (*body[*manager.ServerInfo], error) {
+	},
+	) (*body[*manager.ServerInfo], error) {
 		info, err := mgr.SetIPv6(in.Body.Enabled)
 		return &body[*manager.ServerInfo]{Body: info}, toHTTP(err)
 	})
@@ -155,7 +156,8 @@ func New(opts Options) http.Handler {
 	}, func(ctx context.Context, in *struct {
 		Key  string `path:"key" doc:"Protocol key, e.g. trojan"`
 		Body manager.ProtocolPatch
-	}) (*body[*manager.ProtocolInfo], error) {
+	},
+	) (*body[*manager.ProtocolInfo], error) {
 		p, err := mgr.SetProtocol(in.Key, in.Body)
 		return &body[*manager.ProtocolInfo]{Body: p}, toHTTP(err)
 	})
@@ -192,7 +194,8 @@ func New(opts Options) http.Handler {
 	}, func(ctx context.Context, in *struct {
 		Name string `path:"name" doc:"User name"`
 		Body manager.UserPatch
-	}) (*body[*manager.UserInfo], error) {
+	},
+	) (*body[*manager.UserInfo], error) {
 		u, err := mgr.UpdateUser(in.Name, in.Body)
 		return &body[*manager.UserInfo]{Body: u}, toHTTP(err)
 	})
@@ -238,7 +241,8 @@ func New(opts Options) http.Handler {
 		ContentType        string `header:"Content-Type"`
 		ContentDisposition string `header:"Content-Disposition"`
 		Body               []byte
-	}, error) {
+	}, error,
+	) {
 		filename, text, err := mgr.File(in.Name, in.Proto)
 		if err != nil {
 			return nil, toHTTP(err)
@@ -259,7 +263,8 @@ func New(opts Options) http.Handler {
 	}) (*struct {
 		ContentType string `header:"Content-Type"`
 		Body        []byte
-	}, error) {
+	}, error,
+	) {
 		text, err := mgr.OVPN(in.Name, in.Proto)
 		if err != nil {
 			return nil, toHTTP(err)
@@ -314,7 +319,8 @@ func New(opts Options) http.Handler {
 			IDs []string `json:"ids,omitempty" required:"false" doc:"The alert ids"`
 			All bool     `json:"all,omitempty" required:"false" doc:"Acknowledge every alert"`
 		}
-	}) (*body[AckResult], error) {
+	},
+	) (*body[AckResult], error) {
 		changed, err := mgr.AckAlerts(in.Body.IDs, in.Body.All)
 		if err != nil {
 			return nil, toHTTP(err)
@@ -373,7 +379,8 @@ func New(opts Options) http.Handler {
 			Config  string                    `json:"config" doc:"The server config.json as text" minLength:"2"`
 			Options manager.ImportXrayOptions `json:"options" required:"false" doc:"host, name and adopt_reality; optional"`
 		}
-	}) (*body[*manager.ImportXrayResult], error) {
+	},
+	) (*body[*manager.ImportXrayResult], error) {
 		res, err := mgr.ImportXray(in.Body.Config, in.Body.Options)
 		return &body[*manager.ImportXrayResult]{Body: res}, toHTTP(err)
 	})
@@ -385,7 +392,8 @@ func New(opts Options) http.Handler {
 		ContentType        string `header:"Content-Type"`
 		ContentDisposition string `header:"Content-Disposition"`
 		Body               []byte
-	}, error) {
+	}, error,
+	) {
 		var buf bytes.Buffer
 		if err := mgr.Backup(&buf); err != nil {
 			return nil, toHTTP(err)

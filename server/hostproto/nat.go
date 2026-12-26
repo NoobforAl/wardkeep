@@ -1,6 +1,7 @@
 package hostproto
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -183,7 +184,7 @@ func EnableNAT(runner Runner, dir string, pools []string) (undo func(), err erro
 			if strings.Contains(pool, ":") {
 				if !runner.Has("ip6tables") {
 					undo()
-					return nil, fmt.Errorf("ip6tables is not installed, so IPv6 clients could not reach the internet")
+					return nil, errors.New("ip6tables is not installed, so IPv6 clients could not reach the internet")
 				}
 				tool = "ip6tables"
 			}
@@ -210,7 +211,7 @@ func EnableNAT(runner Runner, dir string, pools []string) (undo func(), err erro
 		}
 		return undo, nil
 	}
-	return nil, fmt.Errorf("neither nft nor iptables is installed, so clients could not reach the internet")
+	return nil, errors.New("neither nft nor iptables is installed, so clients could not reach the internet")
 }
 
 // ForwardingEnabled reports whether the kernel forwards IPv4 packets.

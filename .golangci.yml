@@ -58,8 +58,40 @@ linters:
     - unconvert # conversions to the type a value already has
     - usestdlibvars # http.MethodGet, http.StatusOK instead of literals
     - usetesting # t.Setenv, t.Context, t.Chdir in tests
+    - dupword # "the the" in comments and messages
+    - modernize # the standard library's newer, simpler form of a loop or a helper
+    - nolintlint # a nolint without a reason, for no linter in particular, or no longer needed
+    - perfsprint # fmt.Errorf without a verb: errors.New
+    - revive # only the rules listed below
+    - tparallel # t.Parallel in a subtest but not in its parent, and the reverse
+    - unparam # parameters that always get the same value, results nobody reads
+    - whitespace # blank lines at the start and end of a block
+    - gomoddirectives # a replace nobody meant to commit
 
   settings:
+    gomoddirectives:
+      # The patched copies in third_party/ (each has a PATCHES.md).
+      replace-local: true
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    perfsprint:
+      # Only errors.New: the other rewrites trade readable code for nanoseconds.
+      integer-format: false
+      string-format: false
+      bool-format: false
+      hex-format: false
+      concat-loop: false
+    revive:
+      rules:
+        - name: redefines-builtin-id # a variable called max, min, any or real hides the builtin
+        - name: error-return # the error is the last result
+        - name: unreachable-code
+        - name: identical-branches
+        - name: atomic
+        - name: waitgroup-by-value
+        - name: defer
+          arguments: [[loop, method-call, immediate-recover, return]]
     gocritic:
       # Bug finders only (gocritic has no "security" tag); no style/perf opinions.
       enabled-tags:
@@ -144,3 +176,26 @@ linters:
       - linters:
           - noctx
         text: 'net\.(Listen|ListenPacket) must not be called'
+
+# Show every finding: the default hides all but the first three of a kind.
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+# `golangci-lint fmt` (make fix) writes these; `golangci-lint run` (make lint, CI) reports what is not formatted.
+formatters:
+  enable:
+    - gofumpt # gofmt plus a few fixed rules, so there is one way to write it
+    - gci # import groups: standard library, other modules, this module
+  settings:
+    gofumpt:
+      module-path: github.com/NoobforAl/wardkeep
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/NoobforAl/wardkeep)
+  exclusions:
+    generated: lax
+    paths:
+      - third_party/

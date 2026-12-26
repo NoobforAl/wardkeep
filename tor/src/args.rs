@@ -7,7 +7,7 @@ use crate::logging::Level;
 use crate::socks::Credentials;
 
 /// Parsed command line.
-#[derive(Debug, Default, PartialEq)]
+#[derive(Debug, Default, PartialEq, Eq)]
 pub struct Args {
     /// Data directory for Arti's state and cache.
     pub data_dir: PathBuf,
@@ -138,7 +138,7 @@ mod tests {
     use super::*;
 
     fn args(argv: &[&str]) -> Result<Args, String> {
-        parse(argv.iter().map(|arg| arg.to_string()))
+        parse(argv.iter().map(ToString::to_string))
     }
 
     #[test]

@@ -83,8 +83,10 @@ func trojanOverTLS(t *testing.T, serverECHKey string, clientTLS func(*profile.TL
 		"users": []any{map[string]any{"name": "u", "password": "pw"}}, "tls": srvTLS,
 	})
 
-	p := &profile.Profile{Name: "tls", Protocol: profile.Trojan, Server: "127.0.0.1", Port: port, Password: "pw",
-		TLS: &profile.TLS{Enabled: true, ServerName: "localhost", Certificate: certPEM}}
+	p := &profile.Profile{
+		Name: "tls", Protocol: profile.Trojan, Server: "127.0.0.1", Port: port, Password: "pw",
+		TLS: &profile.TLS{Enabled: true, ServerName: "localhost", Certificate: certPEM},
+	}
 	clientTLS(p.TLS)
 	if err := p.Validate(); err != nil {
 		t.Fatal(err)

@@ -7,11 +7,12 @@ import (
 	"sync"
 	"time"
 
+	box "github.com/sagernet/sing-box"
+	M "github.com/sagernet/sing/common/metadata"
+
 	"github.com/NoobforAl/wardkeep/core/dnscrypt"
 	"github.com/NoobforAl/wardkeep/core/logrec"
 	"github.com/NoobforAl/wardkeep/core/singbox"
-	box "github.com/sagernet/sing-box"
-	M "github.com/sagernet/sing/common/metadata"
 )
 
 // dnsCryptRun is the DNSCrypt forwarder of a running sing-box tunnel. Its

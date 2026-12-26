@@ -46,8 +46,10 @@ func TestRVPNDocExample(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, s := range []string{`"one_time_prekey": null`, `"rotation_signature": null`, `"identity_key_version": 1`,
-		`"identity_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE="`} {
+	for _, s := range []string{
+		`"one_time_prekey": null`, `"rotation_signature": null`, `"identity_key_version": 1`,
+		`"identity_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE="`,
+	} {
 		if !strings.Contains(string(js), s) {
 			t.Errorf("bundle JSON lacks %s:\n%s", s, js)
 		}
