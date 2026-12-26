@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../engine/engine.dart';
@@ -10,19 +9,20 @@ import '../../l10n/l10n.dart';
 import '../../state/countries.dart';
 import '../../state/location.dart';
 import '../../state/providers.dart';
-import '../widgets/profile_subtitle.dart';
+import '../layout.dart';
+import '../motion.dart';
 import '../widgets/action_sheet.dart';
-import '../widgets/menu_item.dart';
 import '../widgets/country_flag.dart';
 import '../widgets/credentials_dialog.dart';
+import '../widgets/menu_item.dart';
+import '../widgets/profile_subtitle.dart';
 import '../widgets/protocol_badge.dart';
 import '../widgets/usage_sheet.dart';
-import 'profile_editor_screen.dart';
 import 'import_screen.dart';
+import 'profile_editor_screen.dart';
 import 'profiles_screen.dart';
 import 'share_screen.dart';
 import 'subscription_screen.dart';
-import '../layout.dart';
 
 /// Measures every profile's latency, for the dots and for Auto.
 Future<void> testAllLatencies(WidgetRef ref) async {
@@ -328,7 +328,13 @@ class _Row extends StatelessWidget {
 
 /// One server (profile) under its country.
 class _ServerRow extends ConsumerWidget {
-  const _ServerRow({required this.profile, required this.selected, required this.onTap, this.tor = false, this.mesh = false});
+  const _ServerRow({
+    required this.profile,
+    required this.selected,
+    required this.onTap,
+    this.tor = false,
+    this.mesh = false,
+  });
 
   final ProfileInfo profile;
   final bool selected;

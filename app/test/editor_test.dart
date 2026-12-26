@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:wardkeep/engine/mock_engine.dart';
 import 'package:wardkeep/main.dart';
 import 'package:wardkeep/state/providers.dart';
 import 'package:wardkeep/state/store.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 
 Future<ProviderContainer> _start(WidgetTester tester, AppStore store) async {
   tester.view.physicalSize = const Size(800, 1600);

@@ -149,21 +149,25 @@ void main() {
     testWidgets('it turns inside a page that scrolls, and the page still scrolls elsewhere', (tester) async {
       final controller = ScrollController();
       addTearDown(controller.dispose);
-      await tester.pumpWidget(MaterialApp(
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-        home: SingleChildScrollView(
-          controller: controller,
-          child: Column(children: [
-            SizedBox(
-              width: 300,
-              height: 300,
-              child: EarthBackdrop(home: _tehran, homeColor: Colors.red, exitColor: Colors.amber),
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SingleChildScrollView(
+            controller: controller,
+            child: const Column(
+              children: [
+                SizedBox(
+                  width: 300,
+                  height: 300,
+                  child: EarthBackdrop(home: _tehran, homeColor: Colors.red, exitColor: Colors.amber),
+                ),
+                SizedBox(height: 1200, width: 300),
+              ],
             ),
-            const SizedBox(height: 1200, width: 300),
-          ]),
+          ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
       final before = state(tester).turn;
       await tester.drag(find.byType(EarthBackdrop), const Offset(0, -120));
@@ -183,8 +187,8 @@ void main() {
 void _flowTests() {
   Widget globe({bool connecting = false, bool connected = false, int up = 0, int down = 0, bool reduce = false}) =>
       MaterialApp(
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: MediaQuery(
           data: MediaQueryData(disableAnimations: reduce),
           child: SizedBox(
@@ -207,10 +211,14 @@ void _flowTests() {
 
   group('the still Earth under the animation', () {
     // While the animation runs the still Earth is one picture, not nine thousand dots drawn on every frame.
-    Finder cached() => find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_ImagePainter');
-    Finder live() => find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_GlobePainter');
+    Finder cached() =>
+        find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_ImagePainter');
+    Finder live() =>
+        find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_GlobePainter');
 
-    testWidgets('becomes a picture once the view has stood still, and is drawn live again when it moves', (tester) async {
+    testWidgets('becomes a picture once the view has stood still, and is drawn live again when it moves', (
+      tester,
+    ) async {
       await tester.pumpWidget(globe(connected: true, down: 100000));
       expect(live(), findsOneWidget, reason: 'drawn live at first');
       await tester.pump(const Duration(milliseconds: 100));
@@ -259,7 +267,9 @@ void _flowTests() {
       expect(tester.hasRunningAnimations, isFalse);
     });
 
-    testWidgets('asks for a frame only when its clock moves: 8 a second when calm, more the faster the data moves', (tester) async {
+    testWidgets('asks for a frame only when its clock moves: 8 a second when calm, more the faster the data moves', (
+      tester,
+    ) async {
       await tester.pumpWidget(globe(connected: true));
       await tester.pump(const Duration(seconds: 1)); // the Earth settles into its picture
       await tester.pump(const Duration(seconds: 1));
@@ -289,7 +299,9 @@ void _flowTests() {
       expect(frames, greaterThan(0));
     });
 
-    testWidgets('has four speed steps, under 10 KB/s, to 1 MB/s, to 10 MB/s and above, each with its own frame rate', (tester) async {
+    testWidgets('has four speed steps, under 10 KB/s, to 1 MB/s, to 10 MB/s and above, each with its own frame rate', (
+      tester,
+    ) async {
       for (final (down, step, ms) in [
         (0, 0, 125),
         (9999, 0, 125),
@@ -332,7 +344,14 @@ void _flowTests() {
     });
 
     testWidgets('paints for every traffic level, with nothing moving too, without errors', (tester) async {
-      for (final (up, down) in [(0, 0), (30, 40), (2000, 500), (100000, 3000000), (100000, 30000000), (900000000, 900000000)]) {
+      for (final (up, down) in [
+        (0, 0),
+        (30, 40),
+        (2000, 500),
+        (100000, 3000000),
+        (100000, 30000000),
+        (900000000, 900000000),
+      ]) {
         await tester.pumpWidget(globe(connected: true, up: up, down: down));
         for (var i = 0; i < 10; i++) {
           await tester.pump(const Duration(milliseconds: 100));
@@ -347,7 +366,9 @@ void _flowTests() {
       await tester.pumpWidget(globe());
     });
 
-    testWidgets('keeps going when the Earth is turned by hand, and the dotted Earth is not redrawn for it', (tester) async {
+    testWidgets('keeps going when the Earth is turned by hand, and the dotted Earth is not redrawn for it', (
+      tester,
+    ) async {
       await tester.pumpWidget(globe(connected: true, down: 100000));
       await tester.drag(find.byType(EarthBackdrop), const Offset(60, 0));
       for (var i = 0; i < 5; i++) {
@@ -360,120 +381,131 @@ void _flowTests() {
     });
   });
 
-/// Zoom and the way back: pinch or wheel zooms, and a button (there only when the Earth is away from the place
-/// it shows) brings it back.
-void zoomTests() {
-  Widget globe() => MaterialApp(
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    home: Center(
-      child: SizedBox(
-        width: 300,
-        height: 300,
-        child: EarthBackdrop(home: _tehran, homeColor: Colors.red, exitColor: Colors.amber),
+  /// Zoom and the way back: pinch or wheel zooms, and a button (there only when the Earth is away from the place
+  /// it shows) brings it back.
+  void zoomTests() {
+    Widget globe() => const MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Center(
+        child: SizedBox(
+          width: 300,
+          height: 300,
+          child: EarthBackdrop(home: _tehran, homeColor: Colors.red, exitColor: Colors.amber),
+        ),
       ),
-    ),
-  );
-  EarthBackdropState state(WidgetTester tester) => tester.state<EarthBackdropState>(find.byType(EarthBackdrop));
+    );
+    EarthBackdropState state(WidgetTester tester) => tester.state<EarthBackdropState>(find.byType(EarthBackdrop));
 
-  group('zooming the Earth', () {
-    testWidgets('two fingers apart zoom in, together zoom out, within limits', (tester) async {
-      await tester.pumpWidget(globe());
-      final centre = tester.getCenter(find.byType(EarthBackdrop));
-      final a = await tester.startGesture(centre + const Offset(-30, 0), pointer: 1);
-      final b = await tester.startGesture(centre + const Offset(30, 0), pointer: 2);
-      await a.moveBy(const Offset(-30, 0));
-      await b.moveBy(const Offset(30, 0));
-      await tester.pump();
-      expect(state(tester).userZoom, 1.5, reason: 'the fingers went from 60 to 120 apart: twice, held at the limit');
-      await a.moveBy(const Offset(-400, 0));
-      await b.moveBy(const Offset(400, 0));
-      await tester.pump();
-      expect(state(tester).userZoom, lessThanOrEqualTo(1.5), reason: 'the zoom has a limit');
-      final outline = tester.widget<ClipOval>(find.descendant(of: find.byType(EarthBackdrop), matching: find.byType(ClipOval)).first);
-      expect(outline.clipBehavior, isNot(Clip.none), reason: 'zoomed in, the Earth does not draw over the page around it');
-      final box = tester.getSize(find.byType(EarthBackdrop));
-      final clipped = outline.clipper!.getClip(box);
-      expect(clipped.width, box.shortestSide, reason: 'it keeps the round outline it has at the normal zoom, not a square');
-      expect(clipped.center, box.center(Offset.zero));
-      await a.up();
-      await b.up();
-      await tester.pumpAndSettle();
-      // and pinching in
-      final c = await tester.startGesture(centre + const Offset(-100, 0), pointer: 3);
-      final d = await tester.startGesture(centre + const Offset(100, 0), pointer: 4);
-      await c.moveBy(const Offset(90, 0));
-      await d.moveBy(const Offset(-90, 0));
-      await tester.pump();
-      expect(state(tester).userZoom, lessThan(1.5));
-      await c.up();
-      await d.up();
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
+    group('zooming the Earth', () {
+      testWidgets('two fingers apart zoom in, together zoom out, within limits', (tester) async {
+        await tester.pumpWidget(globe());
+        final centre = tester.getCenter(find.byType(EarthBackdrop));
+        final a = await tester.startGesture(centre + const Offset(-30, 0), pointer: 1);
+        final b = await tester.startGesture(centre + const Offset(30, 0), pointer: 2);
+        await a.moveBy(const Offset(-30, 0));
+        await b.moveBy(const Offset(30, 0));
+        await tester.pump();
+        expect(state(tester).userZoom, 1.5, reason: 'the fingers went from 60 to 120 apart: twice, held at the limit');
+        await a.moveBy(const Offset(-400, 0));
+        await b.moveBy(const Offset(400, 0));
+        await tester.pump();
+        expect(state(tester).userZoom, lessThanOrEqualTo(1.5), reason: 'the zoom has a limit');
+        final outline = tester.widget<ClipOval>(
+          find.descendant(of: find.byType(EarthBackdrop), matching: find.byType(ClipOval)).first,
+        );
+        expect(
+          outline.clipBehavior,
+          isNot(Clip.none),
+          reason: 'zoomed in, the Earth does not draw over the page around it',
+        );
+        final box = tester.getSize(find.byType(EarthBackdrop));
+        final clipped = outline.clipper!.getClip(box);
+        expect(
+          clipped.width,
+          box.shortestSide,
+          reason: 'it keeps the round outline it has at the normal zoom, not a square',
+        );
+        expect(clipped.center, box.center(Offset.zero));
+        await a.up();
+        await b.up();
+        await tester.pumpAndSettle();
+        // and pinching in
+        final c = await tester.startGesture(centre + const Offset(-100, 0), pointer: 3);
+        final d = await tester.startGesture(centre + const Offset(100, 0), pointer: 4);
+        await c.moveBy(const Offset(90, 0));
+        await d.moveBy(const Offset(-90, 0));
+        await tester.pump();
+        expect(state(tester).userZoom, lessThan(1.5));
+        await c.up();
+        await d.up();
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('the mouse wheel zooms, and does not push the zoom past its limits', (tester) async {
+        await tester.pumpWidget(globe());
+        final mouse = TestPointer(1, PointerDeviceKind.mouse);
+        final at = tester.getCenter(find.byType(EarthBackdrop));
+        await tester.sendEventToBinding(mouse.hover(at));
+        await tester.sendEventToBinding(mouse.scroll(const Offset(0, -200)));
+        await tester.pump();
+        expect(state(tester).userZoom, greaterThan(1.3), reason: 'scrolling up zooms in');
+        for (var i = 0; i < 20; i++) {
+          await tester.sendEventToBinding(mouse.scroll(const Offset(0, -300)));
+        }
+        await tester.pump();
+        expect(state(tester).userZoom, lessThanOrEqualTo(1.5));
+        for (var i = 0; i < 40; i++) {
+          await tester.sendEventToBinding(mouse.scroll(const Offset(0, 300)));
+        }
+        await tester.pump();
+        expect(state(tester).userZoom, greaterThanOrEqualTo(0.6));
+      });
+
+      testWidgets('a button appears once the Earth is away, and brings it, turn and zoom, back', (tester) async {
+        await tester.pumpWidget(globe());
+        final button = find.byIcon(Icons.my_location_rounded);
+        double opacity() =>
+            tester.widget<AnimatedOpacity>(find.ancestor(of: button, matching: find.byType(AnimatedOpacity))).opacity;
+        expect(opacity(), 0, reason: 'nothing to go back to yet');
+
+        await tester.drag(find.byType(EarthBackdrop), const Offset(80, 30));
+        await tester.pumpAndSettle();
+        final mouse = TestPointer(1, PointerDeviceKind.mouse);
+        await tester.sendEventToBinding(mouse.hover(tester.getCenter(find.byType(EarthBackdrop))));
+        await tester.sendEventToBinding(mouse.scroll(const Offset(0, -200)));
+        await tester.pumpAndSettle();
+        expect(opacity(), 1);
+        expect(state(tester).turn, isNot((0.0, 0.0)));
+        expect(state(tester).userZoom, isNot(1.0));
+
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(state(tester).turn, (0.0, 0.0));
+        expect(state(tester).userZoom, 1.0);
+        expect(opacity(), 0, reason: 'back where it started: the button goes away again');
+      });
+
+      testWidgets('a pinch is not a tap (two taps bring it back, a pinch must not)', (tester) async {
+        await tester.pumpWidget(globe());
+        final centre = tester.getCenter(find.byType(EarthBackdrop));
+        final a = await tester.startGesture(centre + const Offset(-30, 0), pointer: 1);
+        final b = await tester.startGesture(centre + const Offset(30, 0), pointer: 2);
+        await a.moveBy(const Offset(-30, 0));
+        await b.moveBy(const Offset(30, 0));
+        await a.up();
+        await b.up();
+        await tester.pumpAndSettle();
+        final zoomed = state(tester).userZoom;
+        expect(zoomed, greaterThan(1.3));
+        // another touch right after must not count as the second tap of a double tap
+        await tester.tap(find.byType(EarthBackdrop));
+        await tester.pumpAndSettle();
+        expect(state(tester).userZoom, zoomed);
+      });
     });
-
-    testWidgets('the mouse wheel zooms, and does not push the zoom past its limits', (tester) async {
-      await tester.pumpWidget(globe());
-      final mouse = TestPointer(1, PointerDeviceKind.mouse);
-      final at = tester.getCenter(find.byType(EarthBackdrop));
-      await tester.sendEventToBinding(mouse.hover(at));
-      await tester.sendEventToBinding(mouse.scroll(const Offset(0, -200)));
-      await tester.pump();
-      expect(state(tester).userZoom, greaterThan(1.3), reason: 'scrolling up zooms in');
-      for (var i = 0; i < 20; i++) {
-        await tester.sendEventToBinding(mouse.scroll(const Offset(0, -300)));
-      }
-      await tester.pump();
-      expect(state(tester).userZoom, lessThanOrEqualTo(1.5));
-      for (var i = 0; i < 40; i++) {
-        await tester.sendEventToBinding(mouse.scroll(const Offset(0, 300)));
-      }
-      await tester.pump();
-      expect(state(tester).userZoom, greaterThanOrEqualTo(0.6));
-    });
-
-    testWidgets('a button appears once the Earth is away, and brings it, turn and zoom, back', (tester) async {
-      await tester.pumpWidget(globe());
-      final button = find.byIcon(Icons.my_location_rounded);
-      double opacity() => tester.widget<AnimatedOpacity>(find.ancestor(of: button, matching: find.byType(AnimatedOpacity))).opacity;
-      expect(opacity(), 0, reason: 'nothing to go back to yet');
-
-      await tester.drag(find.byType(EarthBackdrop), const Offset(80, 30));
-      await tester.pumpAndSettle();
-      final mouse = TestPointer(1, PointerDeviceKind.mouse);
-      await tester.sendEventToBinding(mouse.hover(tester.getCenter(find.byType(EarthBackdrop))));
-      await tester.sendEventToBinding(mouse.scroll(const Offset(0, -200)));
-      await tester.pumpAndSettle();
-      expect(opacity(), 1);
-      expect(state(tester).turn, isNot((0.0, 0.0)));
-      expect(state(tester).userZoom, isNot(1.0));
-
-      await tester.tap(button);
-      await tester.pumpAndSettle();
-      expect(state(tester).turn, (0.0, 0.0));
-      expect(state(tester).userZoom, 1.0);
-      expect(opacity(), 0, reason: 'back where it started: the button goes away again');
-    });
-
-    testWidgets('a pinch is not a tap (two taps bring it back, a pinch must not)', (tester) async {
-      await tester.pumpWidget(globe());
-      final centre = tester.getCenter(find.byType(EarthBackdrop));
-      final a = await tester.startGesture(centre + const Offset(-30, 0), pointer: 1);
-      final b = await tester.startGesture(centre + const Offset(30, 0), pointer: 2);
-      await a.moveBy(const Offset(-30, 0));
-      await b.moveBy(const Offset(30, 0));
-      await a.up();
-      await b.up();
-      await tester.pumpAndSettle();
-      final zoomed = state(tester).userZoom;
-      expect(zoomed, greaterThan(1.3));
-      // another touch right after must not count as the second tap of a double tap
-      await tester.tap(find.byType(EarthBackdrop));
-      await tester.pumpAndSettle();
-      expect(state(tester).userZoom, zoomed);
-    });
-  });
-}
+  }
 
   zoomTests();
 }

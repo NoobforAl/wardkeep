@@ -6,7 +6,8 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wardkeep/state/ipdb.dart';
 
-const _v4 = '1.0.0.0,1.0.0.255,AU\n'
+const _v4 =
+    '1.0.0.0,1.0.0.255,AU\n'
     '1.0.1.0,1.0.1.255,AU\n'
     '1.0.2.0,1.0.3.255,CN\n'
     '5.0.0.0,5.0.0.9,ZZ\n'
@@ -14,7 +15,8 @@ const _v4 = '1.0.0.0,1.0.0.255,AU\n'
     '203.0.113.0,203.0.113.255,DE\n'
     '255.255.255.0,255.255.255.255,FR\n';
 
-const _v6 = '2001:200::,2001:200:ffff:ffff:ffff:ffff:ffff:ffff,JP\n'
+const _v6 =
+    '2001:200::,2001:200:ffff:ffff:ffff:ffff:ffff:ffff,JP\n'
     '2a07:d880::,2a07:d883:ffff:ffff:ffff:ffff:ffff:ffff,DE\n'
     'ff00::,ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,NL\n';
 

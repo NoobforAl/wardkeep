@@ -20,9 +20,9 @@ class ProtocolBadge extends StatelessWidget {
       child: Text(
         protocolBadge(protocol),
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: scheme.onSecondaryContainer,
-              fontWeight: FontWeight.w600,
-            ),
+          color: scheme.onSecondaryContainer,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

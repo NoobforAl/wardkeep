@@ -6,9 +6,9 @@ import '../l10n/l10n.dart';
 import '../state/groups.dart';
 import '../state/providers.dart';
 import 'import_file.dart';
+import 'layout.dart';
 import 'screens/subscription_screen.dart';
 import 'widgets/notice.dart';
-import 'layout.dart';
 
 /// Tells the user why a file another app sent could not be read ([code] is the Android side's reason), in a
 /// red notification.
@@ -45,11 +45,15 @@ Future<void> importShared(GlobalKey<NavigatorState> navigator, WidgetRef ref, St
 
   try {
     final result = await ref.read(engineProvider).importText(text);
-    final added = ref.read(profilesProvider.notifier).addAll(ref.read(groupsProvider.notifier).place(text, result.profiles));
+    final added = ref
+        .read(profilesProvider.notifier)
+        .addAll(ref.read(groupsProvider.notifier).place(text, result.profiles));
     if (!context.mounted) return;
     // The first thing that went wrong with an entry, after the headline: "bad: no user id".
     final failure = result.failure;
-    final reasons = failure == null ? result.errors : (failure.args['details'] ?? '').split('\n').where((s) => s.isNotEmpty);
+    final reasons = failure == null
+        ? result.errors
+        : (failure.args['details'] ?? '').split('\n').where((s) => s.isNotEmpty);
     final reason = reasons.isEmpty ? '' : '\n${reasons.first}';
     if (result.profiles.isEmpty) {
       final headline = l.importNothing(

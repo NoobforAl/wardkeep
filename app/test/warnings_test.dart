@@ -25,7 +25,13 @@ class _WarnEngine extends MockEngine {
         FormFieldSpec(key: 'name', label: 'Name', kind: 'text'),
         FormFieldSpec(key: 'server', label: 'Server', kind: 'text', required: true),
         FormFieldSpec(key: 'password', label: 'Password', kind: 'secret', required: true),
-        FormFieldSpec(key: 'tls.insecure', label: 'Skip certificate check', kind: 'bool', advanced: true, warning: _fieldWarning),
+        FormFieldSpec(
+          key: 'tls.insecure',
+          label: 'Skip certificate check',
+          kind: 'bool',
+          advanced: true,
+          warning: _fieldWarning,
+        ),
       ],
     ),
   ];
@@ -58,7 +64,9 @@ Future<void> _openPicker(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('the picker and the editor tell what is wrong with a protocol, and a setting warns only while on', (tester) async {
+  testWidgets('the picker and the editor tell what is wrong with a protocol, and a setting warns only while on', (
+    tester,
+  ) async {
     await _start(
       tester,
       AppStore.memory({
@@ -113,9 +121,23 @@ void main() {
   testWidgets('every warning code the core knows has a translated text', (tester) async {
     final l = await _lookup(tester);
     for (final code in const [
-      'TLS_INSECURE', 'NO_TLS', 'VMESS_LEGACY', 'SS_PLAIN', 'HYSTERIA1', 'DPI_VISIBLE', 'SSH_VISIBLE', 'DNSTT_SLOW',
-      'DNSTT_OPEN', 'MUX_LOSSY', 'FRAGMENT_SIDE', 'ECH_SERVER', 'WG_CHAIN', 'SUB_UNSIGNED',
-      'SSH_NO_HOST_KEY', 'OVPN_NO_SERVER_CHECK', 'NO_ENCRYPTION',
+      'TLS_INSECURE',
+      'NO_TLS',
+      'VMESS_LEGACY',
+      'SS_PLAIN',
+      'HYSTERIA1',
+      'DPI_VISIBLE',
+      'SSH_VISIBLE',
+      'DNSTT_SLOW',
+      'DNSTT_OPEN',
+      'MUX_LOSSY',
+      'FRAGMENT_SIDE',
+      'ECH_SERVER',
+      'WG_CHAIN',
+      'SUB_UNSIGNED',
+      'SSH_NO_HOST_KEY',
+      'OVPN_NO_SERVER_CHECK',
+      'NO_ENCRYPTION',
     ]) {
       final text = warningText(l, WarningSpec(code: code, text: 'fallback'));
       expect(text, isNot('fallback'), reason: code);

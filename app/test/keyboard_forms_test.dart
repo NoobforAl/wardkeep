@@ -34,18 +34,30 @@ void main() {
           'onboarded': true,
           'profiles': [
             for (var i = 0; i < servers; i++)
-              {'id': 'p$i', 'name': 'Server $i', 'protocol': 'trojan', 'server': 's$i.example.com', 'port': 443, 'password': 'pw'},
+              {
+                'id': 'p$i',
+                'name': 'Server $i',
+                'protocol': 'trojan',
+                'server': 's$i.example.com',
+                'port': 443,
+                'password': 'pw',
+              },
           ],
         });
-        await tester.pumpWidget(ProviderScope(
-          overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
-          child: MaterialApp(
-            theme: buildTheme(Brightness.dark),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: Consumer(builder: (context, ref, _) => home(context, ref)),
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              storeProvider.overrideWithValue(store),
+              engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+            ],
+            child: MaterialApp(
+              theme: buildTheme(Brightness.dark),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Consumer(builder: (context, ref, _) => home(context, ref)),
+            ),
           ),
-        ));
+        );
         await tester.pumpAndSettle();
       }
 
@@ -70,7 +82,11 @@ void main() {
         final f = tester.getRect(field);
         expect(f.top >= 0 && f.top + 40 <= top, isTrue, reason: '$what: the field is hidden ($f, keyboard from $top)');
         final a = tester.getRect(action);
-        expect(a.top >= 0 && a.bottom <= top + 0.5, isTrue, reason: '$what: the action is out of reach ($a, keyboard from $top)');
+        expect(
+          a.top >= 0 && a.bottom <= top + 0.5,
+          isTrue,
+          reason: '$what: the action is out of reach ($a, keyboard from $top)',
+        );
       }
 
       testWidgets('server editor on a $name at text scale $scale', (tester) async {
@@ -90,7 +106,7 @@ void main() {
       });
 
       testWidgets('password dialog on a $name at text scale $scale', (tester) async {
-        final profile = ProfileInfo(
+        const profile = ProfileInfo(
           id: 'p',
           name: 'A server',
           protocol: 'openvpn',
@@ -98,9 +114,14 @@ void main() {
           port: 1194,
           raw: {'id': 'p', 'name': 'A server', 'protocol': 'openvpn', 'server': 'a.example.com', 'port': 1194},
         );
-        await open(tester, (context, ref) => Scaffold(
-              body: Center(child: TextButton(onPressed: () => askCredentials(context, ref, profile), child: const Text('ask'))),
-            ));
+        await open(
+          tester,
+          (context, ref) => Scaffold(
+            body: Center(
+              child: TextButton(onPressed: () => askCredentials(context, ref, profile), child: const Text('ask')),
+            ),
+          ),
+        );
         await tester.tap(find.text('ask'));
         await tester.pumpAndSettle();
         await typeIn(tester, find.byType(TextField).last, find.byType(FilledButton).last, 'password dialog');

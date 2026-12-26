@@ -48,7 +48,7 @@ int _int(String? s, [int fallback = 0]) => int.tryParse(s ?? '') ?? fallback;
 /// What to tell the user about an error from the core, in their language.
 String describeError(AppLocalizations l, Object e) {
   if (e is EngineException) return translateCode(l, e.code, e.args) ?? e.message;
-  return e.toString().replaceFirst(RegExp(r'^(Bad state|[A-Za-z]*Exception|[A-Z_]+): '), '');
+  return e.toString().replaceFirst(RegExp('^(Bad state|[A-Za-z]*Exception|[A-Z_]+): '), '');
 }
 
 /// Why a line of a bypass list cannot be used, in the user's language.

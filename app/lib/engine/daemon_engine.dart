@@ -37,9 +37,11 @@ class DaemonEngine implements VpnEngine {
       if (line.startsWith('READY ') && !ready.isCompleted) ready.complete(line.substring(6).trim());
     });
     process.stderr.transform(utf8.decoder).listen((_) {});
-    unawaited(process.exitCode.then((code) {
-      if (!ready.isCompleted) ready.completeError(StateError('wardkeep-svc exited with code $code'));
-    }));
+    unawaited(
+      process.exitCode.then((code) {
+        if (!ready.isCompleted) ready.completeError(StateError('wardkeep-svc exited with code $code'));
+      }),
+    );
     await ready.future.timeout(const Duration(seconds: 15));
     final file = controlFile ?? defaultControlFile();
     final control = jsonDecode(await File(file).readAsString()) as Map<String, dynamic>;
@@ -48,8 +50,7 @@ class DaemonEngine implements VpnEngine {
 
   /// Connects to an already running daemon (e.g. the Windows service).
   static Future<DaemonEngine> attach({String? controlFile}) async {
-    final control =
-        jsonDecode(await File(controlFile ?? defaultControlFile()).readAsString()) as Map<String, dynamic>;
+    final control = jsonDecode(await File(controlFile ?? defaultControlFile()).readAsString()) as Map<String, dynamic>;
     return _connect(control['addr'] as String, control['token'] as String, null);
   }
 
@@ -94,8 +95,11 @@ class DaemonEngine implements VpnEngine {
   static Future<DaemonEngine> _connect(String addr, String token, Process? process) async {
     final colon = addr.lastIndexOf(':');
     // ignore: close_sinks — the engine owns the socket from here on; its dispose() destroys it (also on a failed hello)
-    final socket = await Socket.connect(addr.substring(0, colon), int.parse(addr.substring(colon + 1)),
-        timeout: const Duration(seconds: 5));
+    final socket = await Socket.connect(
+      addr.substring(0, colon),
+      int.parse(addr.substring(colon + 1)),
+      timeout: const Duration(seconds: 5),
+    );
     final engine = DaemonEngine._(socket, process);
     try {
       engine._listen();
@@ -124,18 +128,22 @@ class DaemonEngine implements VpnEngine {
     final base = Platform.isWindows
         ? Platform.environment['APPDATA']!
         : Platform.isMacOS
-            ? '${Platform.environment['HOME']}/Library/Application Support'
-            : Platform.environment['XDG_CONFIG_HOME'] ?? '${Platform.environment['HOME']}/.config';
+        ? '${Platform.environment['HOME']}/Library/Application Support'
+        : Platform.environment['XDG_CONFIG_HOME'] ?? '${Platform.environment['HOME']}/.config';
     // Old project name, kept: the daemon's folder (cmd/wardkeep-svc defaultDir).
     return '$base${Platform.pathSeparator}omnitun${Platform.pathSeparator}control.json';
   }
 
   void _listen() {
-    _socket.cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter()).listen(
-      _onLine,
-      onDone: _onClosed,
-      onError: (_) => _onClosed(),
-    );
+    _socket
+        .cast<List<int>>()
+        .transform(utf8.decoder)
+        .transform(const LineSplitter())
+        .listen(
+          _onLine,
+          onDone: _onClosed,
+          onError: (_) => _onClosed(),
+        );
   }
 
   void _onLine(String line) {
@@ -208,32 +216,34 @@ class DaemonEngine implements VpnEngine {
     final selected = raw['selected'] as String?;
     final failover = raw['failover'] as Map<String, dynamic>?;
     final progress = raw['progress'] as Map<String, dynamic>?;
-    _emit(EngineState(
-      status: status,
-      activeProfileId: selected ?? _state.activeProfileId,
-      connectedSince: since == null ? null : DateTime.parse(since).toLocal(),
-      error: raw['error'] as String?,
-      errorCode: raw['error_code'] as String?,
-      upBps: (raw['up_bps'] as num?)?.toInt() ?? 0,
-      downBps: (raw['down_bps'] as num?)?.toInt() ?? 0,
-      upTotal: (raw['up_total'] as num?)?.toInt() ?? 0,
-      downTotal: (raw['down_total'] as num?)?.toInt() ?? 0,
-      failover: failover == null
-          ? null
-          : FailoverInfo(
-              from: failover['from'] as String,
-              to: failover['to'] as String,
-              reason: failover['reason'] as String,
-              at: DateTime.parse(failover['at'] as String).toLocal(),
-              code: failover['code'] as String? ?? '',
-            ),
-      progress: progress == null ? null : ConnectProgress.fromJson(progress),
-      torPath: [
-        for (final hop in (raw['tor_path'] as List<dynamic>? ?? const []))
-          TorHop(role: (hop as Map<String, dynamic>)['role'] as String, country: hop['country'] as String?),
-      ],
-      usage: raw['usage'] == null ? null : UsageNow.fromJson(raw['usage'] as Map<String, dynamic>),
-    ));
+    _emit(
+      EngineState(
+        status: status,
+        activeProfileId: selected ?? _state.activeProfileId,
+        connectedSince: since == null ? null : DateTime.parse(since).toLocal(),
+        error: raw['error'] as String?,
+        errorCode: raw['error_code'] as String?,
+        upBps: (raw['up_bps'] as num?)?.toInt() ?? 0,
+        downBps: (raw['down_bps'] as num?)?.toInt() ?? 0,
+        upTotal: (raw['up_total'] as num?)?.toInt() ?? 0,
+        downTotal: (raw['down_total'] as num?)?.toInt() ?? 0,
+        failover: failover == null
+            ? null
+            : FailoverInfo(
+                from: failover['from'] as String,
+                to: failover['to'] as String,
+                reason: failover['reason'] as String,
+                at: DateTime.parse(failover['at'] as String).toLocal(),
+                code: failover['code'] as String? ?? '',
+              ),
+        progress: progress == null ? null : ConnectProgress.fromJson(progress),
+        torPath: [
+          for (final hop in (raw['tor_path'] as List<dynamic>? ?? const []))
+            TorHop(role: (hop as Map<String, dynamic>)['role'] as String, country: hop['country'] as String?),
+        ],
+        usage: raw['usage'] == null ? null : UsageNow.fromJson(raw['usage'] as Map<String, dynamic>),
+      ),
+    );
   }
 
   @override
@@ -253,7 +263,8 @@ class DaemonEngine implements VpnEngine {
   Future<void> setLogging(String level, {DateTime? until}) async {
     await _call('logging.set', {
       'level': level,
-      if (until != null) 'until': DateTime.fromMillisecondsSinceEpoch(until.millisecondsSinceEpoch, isUtc: true).toIso8601String(),
+      if (until != null)
+        'until': DateTime.fromMillisecondsSinceEpoch(until.millisecondsSinceEpoch, isUtc: true).toIso8601String(),
     });
   }
 
@@ -290,11 +301,13 @@ class DaemonEngine implements VpnEngine {
     } on EngineException catch (e) {
       // The core has already reported this failure as a state, with its code and the step that failed.
       if (_state.status == ConnStatus.error && _state.errorCode != null) return;
-      _emit(EngineState(
-        status: e.code == 'NO_NETWORK' ? ConnStatus.noInternet : ConnStatus.error,
-        activeProfileId: profile.id,
-        error: e.message,
-      ));
+      _emit(
+        EngineState(
+          status: e.code == 'NO_NETWORK' ? ConnStatus.noInternet : ConnStatus.error,
+          activeProfileId: profile.id,
+          error: e.message,
+        ),
+      );
     }
   }
 
@@ -370,8 +383,9 @@ class DaemonEngine implements VpnEngine {
       UsageReport.fromJson(await _call('usage.reset', {'ids': ids}) as Map<String, dynamic>);
 
   @override
-  Future<void> setLimits(Map<String, DataLimit> limits) =>
-      _call('usage.limits', {'limits': {for (final e in limits.entries) e.key: e.value.toJson()}});
+  Future<void> setLimits(Map<String, DataLimit> limits) => _call('usage.limits', {
+    'limits': {for (final e in limits.entries) e.key: e.value.toJson()},
+  });
 
   @override
   Future<BypassReport> parseBypass(String text) async =>

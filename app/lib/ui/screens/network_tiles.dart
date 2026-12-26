@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/providers.dart';
+import '../motion.dart';
 import '../widgets/ltr_text.dart';
 
 /// The packet size of the tunnel (TUN mode): below this a packet cannot carry IPv6.
@@ -30,7 +30,11 @@ List<Widget> networkTiles(BuildContext context, WidgetRef ref, SettingsState set
       trailing: const Icon(Icons.edit_outlined),
       enabled: settings.tunMode,
       onTap: () async {
-        final value = await showDialog<int>(animationStyle: softAnimation, context: context, builder: (_) => MtuDialog(settings.mtu));
+        final value = await showDialog<int>(
+          animationStyle: softAnimation,
+          context: context,
+          builder: (_) => MtuDialog(settings.mtu),
+        );
         if (value != null) ctrl.update((s) => s.copyWith(mtu: value));
       },
     ),

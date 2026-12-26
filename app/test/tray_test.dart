@@ -13,14 +13,14 @@ import 'package:wardkeep/state/tray_menu.dart';
 import 'package:wardkeep/ui/tray.dart';
 
 ProfileInfo _profile(String id, {int? latency, String? name, Map<String, dynamic> raw = const {}}) => ProfileInfo(
-      id: id,
-      name: name ?? 'P-$id',
-      protocol: 'vless',
-      server: '$id.example.com',
-      port: 443,
-      latencyMs: latency,
-      raw: raw,
-    );
+  id: id,
+  name: name ?? 'P-$id',
+  protocol: 'vless',
+  server: '$id.example.com',
+  port: 443,
+  latencyMs: latency,
+  raw: raw,
+);
 
 const _texts = TrayTexts(
   connect: 'Connect',
@@ -38,8 +38,14 @@ List<TrayEntry> _menu({
   List<ProfileInfo> profiles = const [],
   String? choice,
   int max = trayMaxServers,
-}) =>
-    buildTrayMenu(texts: _texts, statusLine: 'state', status: status, profiles: profiles, choice: choice, maxServers: max);
+}) => buildTrayMenu(
+  texts: _texts,
+  statusLine: 'state',
+  status: status,
+  profiles: profiles,
+  choice: choice,
+  maxServers: max,
+);
 
 TrayEntry _byKey(List<TrayEntry> menu, String key) =>
     menu.firstWhere((e) => e.key == key, orElse: () => throw StateError('no $key in $menu'));
@@ -52,7 +58,13 @@ void main() {
     test('lists the state, the main action, the servers, Open and Quit in that order', () {
       final menu = _menu(profiles: [_profile('a')]);
       expect(menu.map((e) => e.isSeparator ? '-' : e.label).toList(), [
-        'state', '-', 'Connect', 'Switch server', '-', 'Open', 'Quit',
+        'state',
+        '-',
+        'Connect',
+        'Switch server',
+        '-',
+        'Open',
+        'Quit',
       ]);
       expect(menu.first.enabled, isFalse); // the state line is only to read
     });
@@ -83,7 +95,11 @@ void main() {
       expect(sub.first.key, trayAutomaticKey);
       expect(sub.first.checked, isTrue);
       // fastest first, then the ones never tested
-      expect(sub.where((e) => trayServerOfKey(e.key ?? '') != null).map((e) => e.label).toList(), ['P-b', 'P-a', 'P-c']);
+      expect(sub.where((e) => trayServerOfKey(e.key ?? '') != null).map((e) => e.label).toList(), [
+        'P-b',
+        'P-a',
+        'P-c',
+      ]);
       expect(sub.where((e) => e.checked).length, 1);
 
       sub = _servers(_menu(profiles: profiles, choice: 'a')).children!;
@@ -108,7 +124,12 @@ void main() {
     });
 
     test('a server that still needs a password is not offered; long names are cut', () {
-      final needs = _profile('p', raw: {'openvpn': {'needs_auth': true}});
+      final needs = _profile(
+        'p',
+        raw: {
+          'openvpn': {'needs_auth': true},
+        },
+      );
       final long = _profile('l', name: 'x' * 100);
       final sub = _servers(_menu(profiles: [needs, long])).children!;
       final names = sub.where((e) => trayServerOfKey(e.key ?? '') != null).map((e) => e.label).toList();
@@ -142,15 +163,17 @@ void main() {
         return call.method != 'isMinimized';
       });
       engine = MockEngine(connectDelay: Duration.zero);
-      container = ProviderContainer(overrides: [
-        storeProvider.overrideWithValue(AppStore.memory()),
-        engineProvider.overrideWithValue(engine),
-        trayProvider.overrideWith((ref) {
-          final c = TrayController(ref, supported: true);
-          ref.onDispose(c.dispose);
-          return c;
-        }),
-      ]);
+      container = ProviderContainer(
+        overrides: [
+          storeProvider.overrideWithValue(AppStore.memory()),
+          engineProvider.overrideWithValue(engine),
+          trayProvider.overrideWith((ref) {
+            final c = TrayController(ref, supported: true);
+            ref.onDispose(c.dispose);
+            return c;
+          }),
+        ],
+      );
       controller = container.read(trayProvider);
     });
 
@@ -176,7 +199,10 @@ void main() {
       return const {};
     }
 
-    List<String> labels() => [for (final i in items()) if (i['type'] != 'separator') i['label']! as String];
+    List<String> labels() => [
+      for (final i in items())
+        if (i['type'] != 'separator') i['label']! as String,
+    ];
 
     Future<void> click(String key) async {
       final id = find(key)['id'];
@@ -231,8 +257,9 @@ void main() {
 
       // The speed changes every second: no new menu for that.
       final menus = count(tray, 'setContextMenu');
-      container.read(connectionProvider.notifier).state =
-          container.read(connectionProvider).copyWith(upBps: 5, downBps: 9);
+      container.read(connectionProvider.notifier).state = container
+          .read(connectionProvider)
+          .copyWith(upBps: 5, downBps: 9);
       await pumpEventQueue();
       expect(count(tray, 'setContextMenu'), menus);
     });
@@ -333,15 +360,21 @@ void main() {
 
     test('the setting is on from the start when it was saved on', () async {
       container.dispose();
-      container = ProviderContainer(overrides: [
-        storeProvider.overrideWithValue(AppStore.memory({'settings': {'keep_in_tray': true}})),
-        engineProvider.overrideWithValue(engine),
-        trayProvider.overrideWith((ref) {
-          final c = TrayController(ref, supported: true);
-          ref.onDispose(c.dispose);
-          return c;
-        }),
-      ]);
+      container = ProviderContainer(
+        overrides: [
+          storeProvider.overrideWithValue(
+            AppStore.memory({
+              'settings': {'keep_in_tray': true},
+            }),
+          ),
+          engineProvider.overrideWithValue(engine),
+          trayProvider.overrideWith((ref) {
+            final c = TrayController(ref, supported: true);
+            ref.onDispose(c.dispose);
+            return c;
+          }),
+        ],
+      );
       controller = container.read(trayProvider);
       await start();
       expect(window.lastWhere((c) => c.method == 'setPreventClose').arg('isPreventClose'), isTrue);
@@ -386,11 +419,13 @@ void main() {
 /// A call from the native side to Dart, as the plugins make them.
 Future<void> _fromSystem(String channel, String method, Object? arguments) {
   final done = Future<void>.value();
-  unawaited(TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.handlePlatformMessage(
-    channel,
-    const StandardMethodCodec().encodeMethodCall(MethodCall(method, arguments)),
-    (_) {},
-  ));
+  unawaited(
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.handlePlatformMessage(
+      channel,
+      const StandardMethodCodec().encodeMethodCall(MethodCall(method, arguments)),
+      (_) {},
+    ),
+  );
   return done;
 }
 

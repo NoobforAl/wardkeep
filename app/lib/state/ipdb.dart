@@ -308,12 +308,24 @@ IpDbBuilt _compile(String v4Csv, String v6Csv, String outPath) {
   final f4 = _flatten(v4s, v4e, v4c, 0);
   // IPv6 values are unsigned 64-bit numbers held in signed ints: flip the top bit to order them.
   final f6 = _flatten(v6s, v6e, v6c, IpCountryDb._flip);
-  v4s..clear()..addAll(f4.starts);
-  v4e..clear()..addAll(f4.ends);
-  v4c..clear()..addAll(f4.codes);
-  v6s..clear()..addAll(f6.starts);
-  v6e..clear()..addAll(f6.ends);
-  v6c..clear()..addAll(f6.codes);
+  v4s
+    ..clear()
+    ..addAll(f4.starts);
+  v4e
+    ..clear()
+    ..addAll(f4.ends);
+  v4c
+    ..clear()
+    ..addAll(f4.codes);
+  v6s
+    ..clear()
+    ..addAll(f6.starts);
+  v6e
+    ..clear()
+    ..addAll(f6.ends);
+  v6c
+    ..clear()
+    ..addAll(f6.codes);
 
   final layout = IpCountryDb._layout(v4s.length, v6s.length);
   final out = Uint8List(layout.end);
@@ -471,8 +483,9 @@ Future<IpDbSource> _resolveFromCdn() async {
   try {
     final tags = (await getJson('https://data.jsdelivr.com/v1/package/npm/$ipDbPackage')) as Map<String, dynamic>;
     final version = (tags['tags'] as Map<String, dynamic>)['latest'] as String;
-    final listing = (await getJson('https://data.jsdelivr.com/v1/packages/npm/$ipDbPackage@$version?structure=flat'))
-        as Map<String, dynamic>;
+    final listing = (await getJson(
+      'https://data.jsdelivr.com/v1/packages/npm/$ipDbPackage@$version?structure=flat',
+    )) as Map<String, dynamic>;
     final byName = {
       for (final f in listing['files'] as List<dynamic>)
         (f as Map<String, dynamic>)['name'] as String: IpDbFile(f['size'] as int, f['hash'] as String),
@@ -521,7 +534,9 @@ class IpDbDownloader {
   Future<IpDbSource?> _saved() async {
     try {
       final manifest = jsonDecode(await _manifest.readAsString()) as Map<String, dynamic>;
-      final files = (manifest['files'] as Map<String, dynamic>).map((k, v) => MapEntry(k, IpDbFile.fromJson(v as Map<String, dynamic>)));
+      final files = (manifest['files'] as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, IpDbFile.fromJson(v as Map<String, dynamic>)),
+      );
       if (ipDbFiles.any((f) => files[f] == null)) return null;
       return IpDbSource(manifest['version'] as String, files);
     } catch (_) {
@@ -596,16 +611,18 @@ class IpDbDownloader {
         final now = DateTime.now();
         if (now.difference(last).inMilliseconds < 100 && got != expected.size) return;
         last = now;
-        onProgress(IpDbProgress(
-          part: i,
-          parts: ipDbFiles.length,
-          file: name,
-          received: got,
-          total: expected.size,
-          overallReceived: before + got,
-          overallTotal: overallTotal,
-          bytesPerSecond: speed(before + got),
-        ));
+        onProgress(
+          IpDbProgress(
+            part: i,
+            parts: ipDbFiles.length,
+            file: name,
+            received: got,
+            total: expected.size,
+            overallReceived: before + got,
+            overallTotal: overallTotal,
+            bytesPerSecond: speed(before + got),
+          ),
+        );
       });
       before += expected.size;
     }
@@ -650,7 +667,13 @@ class IpDbDownloader {
     throw IpDbDownloadException(reason);
   }
 
-  Future<void> _stream(String url, String file, IpDbFile expected, IpDbCancel cancel, void Function(int) onBytes) async {
+  Future<void> _stream(
+    String url,
+    String file,
+    IpDbFile expected,
+    IpDbCancel cancel,
+    void Function(int) onBytes,
+  ) async {
     final part = _file(file, part: true);
     var offset = await part.exists() ? await part.length() : 0;
     if (offset > expected.size) {
@@ -713,7 +736,7 @@ class IpDbDownloader {
     if (digest != expected.sha256) {
       await part.delete();
       // After a resume the old bytes are the likelier culprit than the mirror: start the file again.
-      if (resumed) throw HttpException('checksum differs after resuming; starting this file again');
+      if (resumed) throw const HttpException('checksum differs after resuming; starting this file again');
       throw _BadMirror('the file from this mirror is damaged (checksum differs)');
     }
     await part.rename(_file(file).path);

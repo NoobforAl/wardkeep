@@ -31,10 +31,15 @@ void main() {
         {'id': 'a', 'name': 'A server', 'protocol': 'trojan', 'server': 'a.example.com', 'port': 443, 'password': 'pw'},
       ],
     });
-    await tester.pumpWidget(ProviderScope(
-      overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
-      child: const WardkeepApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storeProvider.overrideWithValue(store),
+          engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+        ],
+        child: const WardkeepApp(),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -56,12 +61,20 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
       expect(tester.takeException(), isNull, reason: 'connected: layout overflow');
       final connected = tester.getRect(find.textContaining('Connected').first);
-      expect(connected.top >= 0 && connected.bottom <= size.height, isTrue, reason: 'connected: status off screen $connected');
-      expect(screen.contains(tester.getRect(find.text('Disconnect')).center), isTrue, reason: 'connected: the button is off screen');
+      expect(
+        connected.top >= 0 && connected.bottom <= size.height,
+        isTrue,
+        reason: 'connected: status off screen $connected',
+      );
+      expect(
+        screen.contains(tester.getRect(find.text('Disconnect')).center),
+        isTrue,
+        reason: 'connected: the button is off screen',
+      );
       await tester.tap(find.text('Disconnect'));
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1)); // the store's delayed write
+      await tester.pump(const Duration(seconds: 1)); // the store's delayed write
     });
   }
 

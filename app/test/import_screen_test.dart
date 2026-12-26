@@ -21,27 +21,39 @@ const _desktop = Size(1280, 800);
 
 /// Opens the import page from a button, at [size], [scale] and in [locale]. Returns the store, to look at what
 /// was saved.
-Future<AppStore> _open(WidgetTester tester, {Size size = _phone, double scale = 1, Locale locale = const Locale('en')}) async {
+Future<AppStore> _open(
+  WidgetTester tester, {
+  Size size = _phone,
+  double scale = 1,
+  Locale locale = const Locale('en'),
+}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   tester.platformDispatcher.textScaleFactorTestValue = scale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearAllTestValues);
   final store = AppStore.memory({'onboarded': true, 'profiles': <Object>[]});
-  await tester.pumpWidget(ProviderScope(
-    overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
-    child: MaterialApp(
-      theme: buildTheme(Brightness.dark),
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Builder(
-        builder: (context) => Scaffold(
-          body: Center(child: TextButton(onPressed: () => showImport(context), child: const Text('open'))),
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        storeProvider.overrideWithValue(store),
+        engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+      ],
+      child: MaterialApp(
+        theme: buildTheme(Brightness.dark),
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TextButton(onPressed: () => showImport(context), child: const Text('open')),
+            ),
+          ),
         ),
       ),
     ),
-  ));
+  );
   await tester.pumpAndSettle();
   await tester.tap(find.text('open'));
   await tester.pumpAndSettle();
@@ -57,7 +69,8 @@ void _clipboard(WidgetTester tester, String? text) {
   addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
 }
 
-FilledButton _importButton(WidgetTester tester) => tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Import'));
+FilledButton _importButton(WidgetTester tester) =>
+    tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Import'));
 
 void main() {
   // The phone is Android (five cards, the QR scanner among them), the desktop Windows (four, no scanner).
@@ -67,32 +80,40 @@ void main() {
   ]) {
     for (final scale in [1.0, 2.0]) {
       for (final locale in const [Locale('en'), Locale('fa')]) {
-        testWidgets('on a $name at text scale $scale in ${locale.languageCode}: nothing overflows, every way in is there', (tester) async {
-          debugDefaultTargetPlatformOverride = platform;
-          await _open(tester, size: size, scale: scale, locale: locale);
-          expect(tester.takeException(), isNull);
-          for (final key in ['importPaste', 'importOpenFile', 'importSubscription', 'importTor']) {
-            expect(find.byKey(Key(key)), findsOneWidget, reason: key);
-          }
-          expect(find.byKey(const Key('importScanQr')), platform == TargetPlatform.android ? findsOneWidget : findsNothing);
-          // The page scrolls to its end (the formats, opened) without overflowing.
-          final formats = find.byKey(const Key('importFormats'));
-          await tester.scrollUntilVisible(formats, 100, scrollable: find.byType(Scrollable).first);
-          await tester.tap(find.descendant(of: formats, matching: find.byType(ListTile)));
-          await tester.pumpAndSettle();
-          expect(find.text('rvpn://'), findsOneWidget);
-          expect(tester.takeException(), isNull);
-          // The pinned Import button is on screen.
-          final button = tester.getRect(find.byType(FilledButton).last);
-          expect(button.bottom <= size.height && button.top >= 0, isTrue, reason: '$button');
-          await tester.pumpWidget(const SizedBox());
-          debugDefaultTargetPlatformOverride = null;
-        });
+        testWidgets(
+          'on a $name at text scale $scale in ${locale.languageCode}: nothing overflows, every way in is there',
+          (tester) async {
+            debugDefaultTargetPlatformOverride = platform;
+            await _open(tester, size: size, scale: scale, locale: locale);
+            expect(tester.takeException(), isNull);
+            for (final key in ['importPaste', 'importOpenFile', 'importSubscription', 'importTor']) {
+              expect(find.byKey(Key(key)), findsOneWidget, reason: key);
+            }
+            expect(
+              find.byKey(const Key('importScanQr')),
+              platform == TargetPlatform.android ? findsOneWidget : findsNothing,
+            );
+            // The page scrolls to its end (the formats, opened) without overflowing.
+            final formats = find.byKey(const Key('importFormats'));
+            await tester.scrollUntilVisible(formats, 100, scrollable: find.byType(Scrollable).first);
+            await tester.tap(find.descendant(of: formats, matching: find.byType(ListTile)));
+            await tester.pumpAndSettle();
+            expect(find.text('rvpn://'), findsOneWidget);
+            expect(tester.takeException(), isNull);
+            // The pinned Import button is on screen.
+            final button = tester.getRect(find.byType(FilledButton).last);
+            expect(button.bottom <= size.height && button.top >= 0, isTrue, reason: '$button');
+            await tester.pumpWidget(const SizedBox());
+            debugDefaultTargetPlatformOverride = null;
+          },
+        );
       }
     }
   }
 
-  testWidgets('on a wide window the methods and the text field stand side by side, mirrored in Persian', (tester) async {
+  testWidgets('on a wide window the methods and the text field stand side by side, mirrored in Persian', (
+    tester,
+  ) async {
     await _open(tester, size: _desktop);
     var card = tester.getRect(find.byKey(const Key('importPaste')));
     var field = tester.getRect(find.byKey(const Key('importText')));
@@ -155,7 +176,10 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Import'));
     await tester.pumpAndSettle();
     expect(find.byType(ImportScreen), findsNothing);
-    expect(tester.widget<SubscriptionScreen>(find.byType(SubscriptionScreen)).initialUrl, 'https://sub.example.com/list');
+    expect(
+      tester.widget<SubscriptionScreen>(find.byType(SubscriptionScreen)).initialUrl,
+      'https://sub.example.com/list',
+    );
   });
 
   testWidgets('the Tor card offers the three kinds and adds the one picked', (tester) async {

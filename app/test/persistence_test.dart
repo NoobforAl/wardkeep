@@ -6,18 +6,20 @@ import 'package:wardkeep/state/providers.dart';
 import 'package:wardkeep/state/store.dart';
 
 ProfileInfo _profile(String id) => ProfileInfo.fromJson({
-      'id': id,
-      'name': 'P-$id',
-      'protocol': 'trojan',
-      'server': '$id.example.com',
-      'port': 443,
-      'password': 'secret-$id',
-    });
+  'id': id,
+  'name': 'P-$id',
+  'protocol': 'trojan',
+  'server': '$id.example.com',
+  'port': 443,
+  'password': 'secret-$id',
+});
 
-ProviderContainer _container(AppStore store) => ProviderContainer(overrides: [
-      storeProvider.overrideWithValue(store),
-      engineProvider.overrideWithValue(MockEngine()),
-    ]);
+ProviderContainer _container(AppStore store) => ProviderContainer(
+  overrides: [
+    storeProvider.overrideWithValue(store),
+    engineProvider.overrideWithValue(MockEngine()),
+  ],
+);
 
 void main() {
   test('profiles, selection, order and settings survive a restart', () {
@@ -26,8 +28,17 @@ void main() {
     first.read(profilesProvider.notifier).addAll([_profile('a'), _profile('b'), _profile('c')]);
     first.read(profilesProvider.notifier).reorder(2, 0); // c, a, b
     first.read(selectedProfileIdProvider.notifier).select('b');
-    first.read(settingsProvider.notifier).update((s) =>
-        s.copyWith(remoteDns: 'tls://1.1.1.1', autoFailover: false, bypassLan: false, splitMode: 'exclude', splitApps: ['com.android.chrome']));
+    first
+        .read(settingsProvider.notifier)
+        .update(
+          (s) => s.copyWith(
+            remoteDns: 'tls://1.1.1.1',
+            autoFailover: false,
+            bypassLan: false,
+            splitMode: 'exclude',
+            splitApps: ['com.android.chrome'],
+          ),
+        );
     first.dispose();
 
     final second = _container(store);
@@ -49,7 +60,14 @@ void main() {
     final store = AppStore.memory({
       'profiles': [
         {'id': 'x', 'name': 'X', 'protocol': 'vless', 'server': 'x.example.com', 'port': 443},
-        {'id': 'i', 'name': 'I', 'protocol': 'ikev2', 'server': 'i.example.com', 'port': 4500, 'ikev2': {'auth': 'eap'}},
+        {
+          'id': 'i',
+          'name': 'I',
+          'protocol': 'ikev2',
+          'server': 'i.example.com',
+          'port': 4500,
+          'ikev2': {'auth': 'eap'},
+        },
         {'id': 's', 'name': 'S', 'protocol': 'sstp', 'server': 's.example.com', 'port': 443},
       ],
     });

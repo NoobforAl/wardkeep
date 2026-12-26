@@ -20,18 +20,20 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = scale;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        storeProvider.overrideWithValue(AppStore.memory()),
-        engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
-      ],
-      child: MaterialApp(
-        locale: Locale(language),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: page,
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storeProvider.overrideWithValue(AppStore.memory()),
+          engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+        ],
+        child: MaterialApp(
+          locale: Locale(language),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: page,
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
   }
 
@@ -59,7 +61,10 @@ void main() {
   });
 
   testWidgets('LtrText follows the page: start or end', (tester) async {
-    for (final (language, start, end) in const [('en', TextAlign.left, TextAlign.right), ('fa', TextAlign.right, TextAlign.left)]) {
+    for (final (language, start, end) in const [
+      ('en', TextAlign.left, TextAlign.right),
+      ('fa', TextAlign.right, TextAlign.left),
+    ]) {
       await open(tester, const Column(children: [LtrText('start'), LtrText('end', atEnd: true)]), language: language);
       expect(tester.widget<Text>(find.text('start')).textAlign, start, reason: language);
       expect(tester.widget<Text>(find.text('end')).textAlign, end, reason: language);
@@ -67,7 +72,14 @@ void main() {
   });
 
   testWidgets("the editor's first label is not cut off by the title bar, also with large text", (tester) async {
-    const profile = ProfileInfo(id: 'a', name: 'A', protocol: 'trojan', server: 'a.example.com', port: 443, raw: {'name': 'A'});
+    const profile = ProfileInfo(
+      id: 'a',
+      name: 'A',
+      protocol: 'trojan',
+      server: 'a.example.com',
+      port: 443,
+      raw: {'name': 'A'},
+    );
     await open(tester, const ProfileEditorScreen(profile: profile), language: 'en', scale: 1.3);
     expect(tester.getRect(find.text('Name')).top, greaterThanOrEqualTo(tester.getRect(find.byType(AppBar)).bottom));
   });

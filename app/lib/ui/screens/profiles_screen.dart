@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,7 +12,10 @@ import '../../state/groups.dart';
 import '../../state/providers.dart';
 import '../../state/subscriptions.dart';
 import '../import_file.dart';
+import '../layout.dart';
+import '../motion.dart';
 import '../widgets/action_sheet.dart';
+import '../widgets/credentials_dialog.dart';
 import '../widgets/menu_item.dart';
 import '../widgets/profile_subtitle.dart';
 import '../widgets/protocol_badge.dart';
@@ -23,8 +25,6 @@ import 'location_screen.dart';
 import 'profile_editor_screen.dart';
 import 'share_screen.dart';
 import 'subscription_screen.dart';
-import '../widgets/credentials_dialog.dart';
-import '../layout.dart';
 
 class ProfilesScreen extends ConsumerStatefulWidget {
   const ProfilesScreen({super.key});
@@ -39,20 +39,20 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> {
   final Set<String> _picked = {};
 
   void _startSelecting([Iterable<String> ids = const []]) => setState(() {
-        _selecting = true;
-        _picked.addAll(ids);
-      });
+    _selecting = true;
+    _picked.addAll(ids);
+  });
 
   void _stopSelecting() => setState(() {
-        _selecting = false;
-        _picked.clear();
-      });
+    _selecting = false;
+    _picked.clear();
+  });
 
   void _toggle(String id) => setState(() {
-        if (!_picked.remove(id)) _picked.add(id);
-        // Un-ticking the last one ends the mode, as in the system's own lists.
-        if (_picked.isEmpty) _selecting = false;
-      });
+    if (!_picked.remove(id)) _picked.add(id);
+    // Un-ticking the last one ends the mode, as in the system's own lists.
+    if (_picked.isEmpty) _selecting = false;
+  });
 
   Future<void> _deletePicked() async {
     final l = context.l10n;
@@ -68,7 +68,10 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> {
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.actionCancel)),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error, foregroundColor: Theme.of(context).colorScheme.onError),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
             onPressed: () => Navigator.pop(context, true),
             child: Text(l.actionDelete),
           ),
@@ -252,13 +255,13 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> {
     });
 
     _GroupList list(String group, List<ProfileInfo> members) => _GroupList(
-          group: group,
-          profiles: members,
-          selectedId: selected,
-          picked: picked,
-          onToggle: _toggle,
-          onActions: _serverActions,
-        );
+      group: group,
+      profiles: members,
+      selectedId: selected,
+      picked: picked,
+      onToggle: _toggle,
+      onActions: _serverActions,
+    );
 
     return PopScope(
       canPop: !_selecting,
@@ -304,14 +307,19 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> {
                           padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                           child: Text(
                             context.l10n.groupEmptyHint,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                           ),
                         ),
                       ),
                   ],
                   for (final sub in subs) ...[
                     SliverToBoxAdapter(
-                      child: _SubscriptionHeader(sub, onSelectMembers: () => _startSelecting(profiles.where((p) => p.group == sub.id).map((p) => p.id))),
+                      child: _SubscriptionHeader(
+                        sub,
+                        onSelectMembers: () =>
+                            _startSelecting(profiles.where((p) => p.group == sub.id).map((p) => p.id)),
+                      ),
                     ),
                     list(sub.id, profiles.where((p) => p.group == sub.id).toList()),
                   ],
@@ -330,9 +338,9 @@ class _GroupTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-        child: Text(text, style: Theme.of(context).textTheme.titleSmall),
-      );
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+    child: Text(text, style: Theme.of(context).textTheme.titleSmall),
+  );
 }
 
 /// One group's profiles, reorderable within the group by the handle at the end of each row.
@@ -414,7 +422,9 @@ class _GroupList extends ConsumerWidget {
                 ],
               ],
             ),
-            onTap: picking ? () => onToggle(profile.id) : () => ref.read(selectedProfileIdProvider.notifier).select(profile.id),
+            onTap: picking
+                ? () => onToggle(profile.id)
+                : () => ref.read(selectedProfileIdProvider.notifier).select(profile.id),
             // Holding a row opens its menu (or ticks it while several are being picked).
             onLongPress: picking
                 ? () => onToggle(profile.id)
@@ -505,7 +515,10 @@ Future<bool> _moveToGroup(BuildContext context, WidgetRef ref, List<ProfileInfo>
         children: [
           ListTile(
             title: Text(l.groupMoveTitle, style: Theme.of(context).textTheme.titleMedium),
-            subtitle: Text(servers.length == 1 ? servers.first.name : l.serversCount(servers.length), overflow: TextOverflow.ellipsis),
+            subtitle: Text(
+              servers.length == 1 ? servers.first.name : l.serversCount(servers.length),
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
           const Divider(height: 1),
           Flexible(
@@ -542,7 +555,9 @@ Future<bool> _moveToGroup(BuildContext context, WidgetRef ref, List<ProfileInfo>
   );
   if (pick == null || !context.mounted) return false;
   var target = pick;
-  var targetName = pick == ProfileInfo.defaultGroup ? l.myProfiles : groups.where((g) => g.id == pick).map((g) => g.name).firstOrNull ?? '';
+  var targetName = pick == ProfileInfo.defaultGroup
+      ? l.myProfiles
+      : groups.where((g) => g.id == pick).map((g) => g.name).firstOrNull ?? '';
   if (pick == fresh) {
     final name = await _askGroupName(context, l.menuNewGroup, '', l.groupCreate);
     if (name == null) return false;
@@ -552,7 +567,8 @@ Future<bool> _moveToGroup(BuildContext context, WidgetRef ref, List<ProfileInfo>
   }
   ref.read(profilesProvider.notifier).moveMany({for (final p in servers) p.id}, target);
   if (context.mounted && servers.length > 1) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.bulkMovedToast(l.serversCount(servers.length), targetName))));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l.bulkMovedToast(l.serversCount(servers.length), targetName))));
   }
   return true;
 }
@@ -656,7 +672,7 @@ class _UserGroupHeader extends ConsumerWidget {
             ],
           ),
         );
-        if (sure == true) ref.read(groupsProvider.notifier).remove(group.id);
+        if (sure ?? false) ref.read(groupsProvider.notifier).remove(group.id);
     }
   }
 
@@ -674,7 +690,9 @@ class _UserGroupHeader extends ConsumerWidget {
           children: [
             Icon(Icons.folder_outlined, size: 18, color: theme.colorScheme.primary),
             const SizedBox(width: 8),
-            Expanded(child: Text(group.name, style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis)),
+            Expanded(
+              child: Text(group.name, style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
+            ),
             Text(l.serversCount(members.length), style: theme.textTheme.bodySmall),
             IconButton(
               tooltip: l.tooltipMore,
@@ -745,8 +763,10 @@ class _SubscriptionHeader extends ConsumerWidget {
     final info = sub.info;
     final l = context.l10n;
     final details = <String>[
-      if (info.total > 0) l.subUsageOf(formatBytes(info.used), formatBytes(info.total))
-      else if (info.used > 0) l.subUsed(formatBytes(info.used)),
+      if (info.total > 0)
+        l.subUsageOf(formatBytes(info.used), formatBytes(info.total))
+      else if (info.used > 0)
+        l.subUsed(formatBytes(info.used)),
       if (info.expire != null) _expiry(l, info.expire!),
       if (info.verified) l.subSigned,
       if (sub.updatedAt != null) l.subUpdated(_ago(l, sub.updatedAt!)),
@@ -755,49 +775,53 @@ class _SubscriptionHeader extends ConsumerWidget {
     return InkWell(
       onLongPress: () => _actions(context, ref),
       child: Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 4, 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.cloud_sync_outlined, size: 18, color: theme.colorScheme.primary),
-              const SizedBox(width: 8),
-              Expanded(child: Text(sub.name, style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis)),
-              refreshing
-                  ? const Padding(
-                      padding: EdgeInsets.all(12),
-                      child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-                    )
-                  : IconButton(
-                      tooltip: l.refreshTooltip,
-                      onPressed: () => _refresh(context, ref),
-                      icon: const Icon(Icons.refresh),
-                    ),
-              IconButton(
-                tooltip: l.tooltipMore,
-                onPressed: () => _actions(context, ref),
-                icon: const Icon(Icons.more_vert),
-              ),
-            ],
-          ),
-          if (info.total > 0)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 12, top: 2, bottom: 4),
-              child: LinearProgressIndicator(
-                value: (info.used / info.total).clamp(0, 1).toDouble(),
-                color: info.used >= info.total ? theme.colorScheme.error : null,
-              ),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 4, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.cloud_sync_outlined, size: 18, color: theme.colorScheme.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(sub.name, style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis),
+                ),
+                refreshing
+                    ? const Padding(
+                        padding: EdgeInsets.all(12),
+                        child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                      )
+                    : IconButton(
+                        tooltip: l.refreshTooltip,
+                        onPressed: () => _refresh(context, ref),
+                        icon: const Icon(Icons.refresh),
+                      ),
+                IconButton(
+                  tooltip: l.tooltipMore,
+                  onPressed: () => _actions(context, ref),
+                  icon: const Icon(Icons.more_vert),
+                ),
+              ],
             ),
-          if (details.isNotEmpty) Text(details.join(' · '), style: theme.textTheme.bodySmall),
-          if (sub.lastError != null)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(top: 2, end: 12),
-              child: Text(l.subRefreshFailed(sub.lastErrorText(l)),
-                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error)),
-            ),
-        ],
-      ),
+            if (info.total > 0)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 12, top: 2, bottom: 4),
+                child: LinearProgressIndicator(
+                  value: (info.used / info.total).clamp(0, 1).toDouble(),
+                  color: info.used >= info.total ? theme.colorScheme.error : null,
+                ),
+              ),
+            if (details.isNotEmpty) Text(details.join(' · '), style: theme.textTheme.bodySmall),
+            if (sub.lastError != null)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(top: 2, end: 12),
+                child: Text(
+                  l.subRefreshFailed(sub.lastErrorText(l)),
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

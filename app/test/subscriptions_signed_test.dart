@@ -32,10 +32,12 @@ void main() {
   late AppStore store;
   late ProviderContainer c;
 
-  ProviderContainer make() => ProviderContainer(overrides: [
-        storeProvider.overrideWithValue(store),
-        engineProvider.overrideWithValue(engine),
-      ]);
+  ProviderContainer make() => ProviderContainer(
+    overrides: [
+      storeProvider.overrideWithValue(store),
+      engineProvider.overrideWithValue(engine),
+    ],
+  );
 
   setUp(() {
     engine = SignedEngine();
@@ -54,7 +56,10 @@ void main() {
   test('a signing key is 32 bytes of base64, in either alphabet', () {
     expect(Subscription.isValidKey(_keyStd), isTrue);
     expect(Subscription.isValidKey(_keyStd.replaceAll('=', '')), isTrue); // padding left off
-    expect(Subscription.isValidKey(_b64(List.filled(32, 250)).replaceAll('+', '-').replaceAll('/', '_')), isTrue); // URL-safe
+    expect(
+      Subscription.isValidKey(_b64(List.filled(32, 250)).replaceAll('+', '-').replaceAll('/', '_')),
+      isTrue,
+    ); // URL-safe
     expect(Subscription.isValidKey(''), isFalse);
     expect(Subscription.isValidKey('not a key'), isFalse);
     expect(Subscription.isValidKey(_b64(List.filled(31, 1))), isFalse);
@@ -63,7 +68,9 @@ void main() {
 
   test('the key and the backup addresses go to the core, are kept, and survive a restart', () async {
     engine.next = [_p('a', 'trojan')];
-    await c.read(subscriptionsProvider.notifier).add(
+    await c
+        .read(subscriptionsProvider.notifier)
+        .add(
           url: 'https://p.example/sub/abc#pk=${_keyStd.replaceAll('+', '-').replaceAll('/', '_')}',
           fallbackUrls: ['https://backup.example/sub/abc'],
         );
@@ -111,15 +118,23 @@ void main() {
     // Nothing changes when the answer was not verified, or the provider named nothing.
     expect(ids(orderedByProvider(result(false), countries: ['IR'])), ['t', 's', 'h', 'v']);
     expect(
-      ids(orderedByProvider(SubscriptionResult(profiles, const [], const SubscriptionInfo(verified: true)), countries: ['IR'])),
+      ids(
+        orderedByProvider(
+          SubscriptionResult(profiles, const [], const SubscriptionInfo(verified: true)),
+          countries: ['IR'],
+        ),
+      ),
       ['t', 's', 'h', 'v'],
     );
 
     // And a refresh puts the group in that order.
     engine.next = profiles;
-    engine.info = SubscriptionInfo(verified: true, protocolOrder: {
-      '': ['hysteria2', 'vless']
-    });
+    engine.info = const SubscriptionInfo(
+      verified: true,
+      protocolOrder: {
+        '': ['hysteria2', 'vless'],
+      },
+    );
     await c.read(subscriptionsProvider.notifier).add(url: 'https://p.example/sub', publicKey: _keyStd);
     final first = c.read(profilesProvider).first;
     expect(first.id, anyOf('h', 'v')); // the order put a Hysteria 2 or VLESS profile first

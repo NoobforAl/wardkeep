@@ -8,8 +8,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../engine/core_engine.dart';
 import '../engine/engine.dart';
-import 'countries.dart';
 import 'bypass_countries.dart';
+import 'countries.dart';
 import 'ipdb_state.dart';
 import 'location.dart';
 import 'store.dart';
@@ -89,7 +89,10 @@ class ProfilesController extends Notifier<List<ProfileInfo>> {
 
   /// Deletes every server (all subscriptions' too) except the built-in Tor ones, which are the
   /// app's own default and never come from the user's files.
-  void clearAll() => removeMany({for (final p in state) if (p.protocol != 'tor') p.id});
+  void clearAll() => removeMany({
+    for (final p in state)
+      if (p.protocol != 'tor') p.id,
+  });
 
   /// When the chosen server is gone, or Auto has nothing left to start on, choose the default.
   void _fixSelection() {
@@ -114,7 +117,10 @@ class ProfilesController extends Notifier<List<ProfileInfo>> {
     final next = [...state];
     next[at] = edited.group == keep.group ? edited : edited.inGroup(keep.group);
     // Another profile with the ID the edit now has would be a duplicate.
-    _save([for (var i = 0; i < next.length; i++) if (i == at || next[i].id != edited.id) next[i]]);
+    _save([
+      for (var i = 0; i < next.length; i++)
+        if (i == at || next[i].id != edited.id) next[i],
+    ]);
     ref.read(limitsProvider.notifier).moved(oldId, edited.id);
     if (edited.id != oldId && ref.read(selectedProfileIdProvider) == oldId) {
       ref.read(selectedProfileIdProvider.notifier).select(edited.id);
@@ -133,7 +139,9 @@ class ProfilesController extends Notifier<List<ProfileInfo>> {
       for (final p in profiles)
         if (fresh.add(p.id))
           (p.needsCredentials && !p.hasCredentials && (old[p.id]?.hasCredentials ?? false))
-              ? p.inGroup(group).withCredentials(old[p.id]!.raw['username'] as String, old[p.id]!.raw['password'] as String)
+              ? p
+                    .inGroup(group)
+                    .withCredentials(old[p.id]!.raw['username'] as String, old[p.id]!.raw['password'] as String)
               : p.inGroup(group),
     ];
     // A profile also imported manually stays in its manual group.
@@ -191,15 +199,13 @@ class ProfilesController extends Notifier<List<ProfileInfo>> {
   }
 
   // Latency is transient and not persisted.
-  void setLatency(String id, int ms) =>
-      state = [for (final p in state) p.id == id ? p.copyWith(latencyMs: ms) : p];
+  void setLatency(String id, int ms) => state = [for (final p in state) p.id == id ? p.copyWith(latencyMs: ms) : p];
 }
 
 /// The profile editors of the protocols the core can build by hand.
 final formsProvider = FutureProvider<List<ProtocolFormSpec>>((ref) => ref.read(engineProvider).forms());
 
-final profilesProvider =
-    NotifierProvider<ProfilesController, List<ProfileInfo>>(ProfilesController.new);
+final profilesProvider = NotifierProvider<ProfilesController, List<ProfileInfo>>(ProfilesController.new);
 
 /// Where the user wants to connect: null = Auto, "country:DE" = a country,
 /// otherwise one profile's ID (see location.dart).
@@ -215,8 +221,7 @@ class SelectedProfileController extends Notifier<String?> {
   }
 }
 
-final selectedProfileIdProvider =
-    NotifierProvider<SelectedProfileController, String?>(SelectedProfileController.new);
+final selectedProfileIdProvider = NotifierProvider<SelectedProfileController, String?>(SelectedProfileController.new);
 
 /// Tor with Snowflake bridges, obfs4 bridges and direct: the app's own default configuration. It
 /// needs nothing from the user and is always available; their servers come on top of it.
@@ -248,7 +253,7 @@ class DefaultProfileController extends Notifier<String?> {
   Future<int> ensureTorDefaults({bool force = false}) async {
     final store = ref.read(storeProvider);
     const seeded = 'defaults_seeded';
-    if (!force && store.read<bool>(seeded) == true) return 0;
+    if (!force && (store.read<bool>(seeded) ?? false)) return 0;
     final fresh = ref.read(profilesProvider).isEmpty;
     if (!force && !fresh) {
       // Someone who already set the app up has their own list; Restore Tor defaults is in the menu.
@@ -273,8 +278,7 @@ class DefaultProfileController extends Notifier<String?> {
   }
 }
 
-final defaultProfileIdProvider =
-    NotifierProvider<DefaultProfileController, String?>(DefaultProfileController.new);
+final defaultProfileIdProvider = NotifierProvider<DefaultProfileController, String?>(DefaultProfileController.new);
 
 /// The default profile: the one the user chose, else Tor with Snowflake, else any Tor profile.
 /// What the app selects when it has no valid choice (first start, a deleted server).
@@ -380,9 +384,9 @@ class ConnectionController extends Notifier<EngineState> {
   }
 
   bool get isActive => switch (state.status) {
-        ConnStatus.connected || ConnStatus.connecting || ConnStatus.noInternet => true,
-        _ => false,
-      };
+    ConnStatus.connected || ConnStatus.connecting || ConnStatus.noInternet => true,
+    _ => false,
+  };
 
   Future<void> toggle() async {
     if (isActive) {
@@ -420,9 +424,10 @@ class ConnectionController extends Notifier<EngineState> {
         excludePackages: settings.splitMode == 'exclude' ? settings.splitApps : const [],
         autoFailover: settings.autoFailover,
         bypassLan: settings.bypassLan,
-        bypass: [ref.read(bypassListsProvider.notifier).enabledText, ref.read(bypassCountryTextProvider)]
-            .where((t) => t.isNotEmpty)
-            .join('\n'),
+        bypass: [
+          ref.read(bypassListsProvider.notifier).enabledText,
+          ref.read(bypassCountryTextProvider),
+        ].where((t) => t.isNotEmpty).join('\n'),
         bypassOnly: settings.bypassOnly,
         ipv6: settings.ipv6,
         mtu: settings.mtu,
@@ -431,8 +436,7 @@ class ConnectionController extends Notifier<EngineState> {
   }
 }
 
-final connectionProvider =
-    NotifierProvider<ConnectionController, EngineState>(ConnectionController.new);
+final connectionProvider = NotifierProvider<ConnectionController, EngineState>(ConnectionController.new);
 
 /// What the exit lookup found for the current connection (null until it did, or when it is off).
 class ExitController extends Notifier<ExitInfo?> {
@@ -747,7 +751,10 @@ class BypassListsController extends Notifier<List<BypassList>> {
   void remove(String id) => _save(state.where((l) => l.id != id).toList());
 
   /// The text of every enabled list, as sent to the core.
-  String get enabledText => [for (final l in state) if (l.enabled) l.text.trim()].where((t) => t.isNotEmpty).join('\n');
+  String get enabledText => [
+    for (final l in state)
+      if (l.enabled) l.text.trim(),
+  ].where((t) => t.isNotEmpty).join('\n');
 }
 
 final bypassListsProvider = NotifierProvider<BypassListsController, List<BypassList>>(BypassListsController.new);
@@ -885,78 +892,78 @@ class SettingsState {
     String? logLevel,
     String? logUntil,
     bool? notifyErrors,
-  }) =>
-      SettingsState(
-        tunMode: tunMode ?? this.tunMode,
-        systemProxy: systemProxy ?? this.systemProxy,
-        stopOnClose: stopOnClose ?? this.stopOnClose,
-        autoFailover: autoFailover ?? this.autoFailover,
-        bypassLan: bypassLan ?? this.bypassLan,
-        bypassOnly: bypassOnly ?? this.bypassOnly,
-        bypassCountries: bypassCountries ?? this.bypassCountries,
-        remoteDns: remoteDns ?? this.remoteDns,
-        dnsRelay: dnsRelay ?? this.dnsRelay,
-        splitMode: splitMode ?? this.splitMode,
-        splitApps: splitApps ?? this.splitApps,
-        theme: theme ?? this.theme,
-        language: language ?? this.language,
-        keepInTray: keepInTray ?? this.keepInTray,
-        showExit: showExit ?? this.showExit,
-        ipv6: ipv6 ?? this.ipv6,
-        mtu: mtu ?? this.mtu,
-        logLevel: logLevel ?? this.logLevel,
-        logUntil: logUntil ?? this.logUntil,
-        notifyErrors: notifyErrors ?? this.notifyErrors,
-      );
+  }) => SettingsState(
+    tunMode: tunMode ?? this.tunMode,
+    systemProxy: systemProxy ?? this.systemProxy,
+    stopOnClose: stopOnClose ?? this.stopOnClose,
+    autoFailover: autoFailover ?? this.autoFailover,
+    bypassLan: bypassLan ?? this.bypassLan,
+    bypassOnly: bypassOnly ?? this.bypassOnly,
+    bypassCountries: bypassCountries ?? this.bypassCountries,
+    remoteDns: remoteDns ?? this.remoteDns,
+    dnsRelay: dnsRelay ?? this.dnsRelay,
+    splitMode: splitMode ?? this.splitMode,
+    splitApps: splitApps ?? this.splitApps,
+    theme: theme ?? this.theme,
+    language: language ?? this.language,
+    keepInTray: keepInTray ?? this.keepInTray,
+    showExit: showExit ?? this.showExit,
+    ipv6: ipv6 ?? this.ipv6,
+    mtu: mtu ?? this.mtu,
+    logLevel: logLevel ?? this.logLevel,
+    logUntil: logUntil ?? this.logUntil,
+    notifyErrors: notifyErrors ?? this.notifyErrors,
+  );
 
   Map<String, dynamic> toJson() => {
-        'tun_mode': tunMode,
-        'system_proxy': systemProxy,
-        'stop_on_close': stopOnClose,
-        'auto_failover': autoFailover,
-        'bypass_lan': bypassLan,
-        'bypass_only': bypassOnly,
-        'bypass_countries': bypassCountries,
-        'remote_dns': remoteDns,
-        'dns_relay': dnsRelay,
-        'split_mode': splitMode,
-        'split_apps': splitApps,
-        'theme': theme,
-        'language': language,
-        'keep_in_tray': keepInTray,
-        'show_exit': showExit,
-        'ipv6': ipv6,
-        'mtu': mtu,
-        'log_level': logLevel,
-        'log_until': logUntil,
-        'notify_errors': notifyErrors,
-      };
+    'tun_mode': tunMode,
+    'system_proxy': systemProxy,
+    'stop_on_close': stopOnClose,
+    'auto_failover': autoFailover,
+    'bypass_lan': bypassLan,
+    'bypass_only': bypassOnly,
+    'bypass_countries': bypassCountries,
+    'remote_dns': remoteDns,
+    'dns_relay': dnsRelay,
+    'split_mode': splitMode,
+    'split_apps': splitApps,
+    'theme': theme,
+    'language': language,
+    'keep_in_tray': keepInTray,
+    'show_exit': showExit,
+    'ipv6': ipv6,
+    'mtu': mtu,
+    'log_level': logLevel,
+    'log_until': logUntil,
+    'notify_errors': notifyErrors,
+  };
 
   /// Missing keys keep the values from [defaults].
   factory SettingsState.fromJson(Map<String, dynamic> j, SettingsState defaults) => SettingsState(
-        tunMode: j['tun_mode'] as bool? ?? defaults.tunMode,
-        systemProxy: j['system_proxy'] as bool? ?? defaults.systemProxy,
-        stopOnClose: j['stop_on_close'] as bool? ?? defaults.stopOnClose,
-        autoFailover: j['auto_failover'] as bool? ?? defaults.autoFailover,
-        bypassLan: j['bypass_lan'] as bool? ?? defaults.bypassLan,
-        bypassOnly: j['bypass_only'] as bool? ?? defaults.bypassOnly,
-        bypassCountries: [for (final c in (j['bypass_countries'] as List? ?? const [])) c as String],
-        remoteDns: j['remote_dns'] as String? ?? defaults.remoteDns,
-        dnsRelay: j['dns_relay'] as String? ?? defaults.dnsRelay,
-        splitMode: j['split_mode'] as String? ?? defaults.splitMode,
-        splitApps: [for (final a in (j['split_apps'] as List? ?? const [])) a as String],
-        theme: j['theme'] as String? ?? defaults.theme,
-        language: j['language'] as String? ?? defaults.language,
-        keepInTray: j['keep_in_tray'] as bool? ?? defaults.keepInTray,
-        showExit: j['show_exit'] as bool? ?? defaults.showExit,
-        ipv6: j['ipv6'] as bool? ?? defaults.ipv6,
-        mtu: j['mtu'] as int? ?? defaults.mtu,
-        logLevel: j['log_level'] as String? ?? defaults.logLevel,
-        logUntil: j['log_until'] as String? ?? defaults.logUntil,
-        // Before one switch there were two (the notice, the system's notification): off if either was.
-        notifyErrors: j['notify_errors'] as bool? ??
-            (!(j['notify_popup'] == false || j['notify_os'] == false) && defaults.notifyErrors),
-      );
+    tunMode: j['tun_mode'] as bool? ?? defaults.tunMode,
+    systemProxy: j['system_proxy'] as bool? ?? defaults.systemProxy,
+    stopOnClose: j['stop_on_close'] as bool? ?? defaults.stopOnClose,
+    autoFailover: j['auto_failover'] as bool? ?? defaults.autoFailover,
+    bypassLan: j['bypass_lan'] as bool? ?? defaults.bypassLan,
+    bypassOnly: j['bypass_only'] as bool? ?? defaults.bypassOnly,
+    bypassCountries: [for (final c in (j['bypass_countries'] as List? ?? const [])) c as String],
+    remoteDns: j['remote_dns'] as String? ?? defaults.remoteDns,
+    dnsRelay: j['dns_relay'] as String? ?? defaults.dnsRelay,
+    splitMode: j['split_mode'] as String? ?? defaults.splitMode,
+    splitApps: [for (final a in (j['split_apps'] as List? ?? const [])) a as String],
+    theme: j['theme'] as String? ?? defaults.theme,
+    language: j['language'] as String? ?? defaults.language,
+    keepInTray: j['keep_in_tray'] as bool? ?? defaults.keepInTray,
+    showExit: j['show_exit'] as bool? ?? defaults.showExit,
+    ipv6: j['ipv6'] as bool? ?? defaults.ipv6,
+    mtu: j['mtu'] as int? ?? defaults.mtu,
+    logLevel: j['log_level'] as String? ?? defaults.logLevel,
+    logUntil: j['log_until'] as String? ?? defaults.logUntil,
+    // Before one switch there were two (the notice, the system's notification): off if either was.
+    notifyErrors:
+        j['notify_errors'] as bool? ??
+        (!(j['notify_popup'] == false || j['notify_os'] == false) && defaults.notifyErrors),
+  );
 }
 
 class SettingsController extends Notifier<SettingsState> {
@@ -997,10 +1004,14 @@ class SettingsController extends Notifier<SettingsState> {
   }
 
   /// Turns "Debug logging" to [level] ('' = off) for [SettingsState.logLevelLifetime].
-  void setLogLevel(String level, {DateTime? now}) => update((s) => s.copyWith(
-    logLevel: level,
-    logUntil: level.isEmpty ? '' : (now ?? DateTime.now()).toUtc().add(SettingsState.logLevelLifetime).toIso8601String(),
-  ));
+  void setLogLevel(String level, {DateTime? now}) => update(
+    (s) => s.copyWith(
+      logLevel: level,
+      logUntil: level.isEmpty
+          ? ''
+          : (now ?? DateTime.now()).toUtc().add(SettingsState.logLevelLifetime).toIso8601String(),
+    ),
+  );
 
   /// Tells the core (`logging.set`); the engine sends it again after a reconnect.
   Future<void> _sendLogging(SettingsState settings) async {

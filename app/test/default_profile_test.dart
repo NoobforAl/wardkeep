@@ -6,18 +6,20 @@ import 'package:wardkeep/state/providers.dart';
 import 'package:wardkeep/state/store.dart';
 
 ProfileInfo _profile(String id) => ProfileInfo.fromJson({
-      'id': id,
-      'name': 'P-$id',
-      'protocol': 'vless',
-      'server': '$id.example.com',
-      'port': 443,
-    });
+  'id': id,
+  'name': 'P-$id',
+  'protocol': 'vless',
+  'server': '$id.example.com',
+  'port': 443,
+});
 
 ProviderContainer _container(AppStore store) {
-  final c = ProviderContainer(overrides: [
-    storeProvider.overrideWithValue(store),
-    engineProvider.overrideWithValue(MockEngine()),
-  ]);
+  final c = ProviderContainer(
+    overrides: [
+      storeProvider.overrideWithValue(store),
+      engineProvider.overrideWithValue(MockEngine()),
+    ],
+  );
   addTearDown(c.dispose);
   return c;
 }

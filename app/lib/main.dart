@@ -17,17 +17,17 @@ import 'state/store.dart';
 import 'state/subscriptions.dart';
 import 'state/window_bounds.dart';
 import 'ui/incoming_import.dart';
+import 'ui/layout.dart';
 import 'ui/screens/home_screen.dart';
+import 'ui/screens/import_screen.dart';
 import 'ui/screens/logs_screen.dart';
 import 'ui/screens/onboarding_screen.dart';
-import 'ui/screens/import_screen.dart';
-import 'ui/theme.dart';
 import 'ui/system_notifications.dart';
+import 'ui/theme.dart';
 import 'ui/tray.dart';
 import 'ui/widgets/notice.dart';
 import 'ui/widgets/splash.dart';
 import 'ui/widgets/window_frame.dart';
-import 'ui/layout.dart';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,10 +39,12 @@ Future<void> main(List<String> args) async {
   // On a computer, opening a link or config file with Wardkeep starts it with that as an argument.
   final startup = await IncomingShare.fromArguments(args);
   await splash;
-  runApp(ProviderScope(
-    overrides: [storeProvider.overrideWithValue(store), startupSharesProvider.overrideWithValue(startup)],
-    child: const WardkeepApp(),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [storeProvider.overrideWithValue(store), startupSharesProvider.overrideWithValue(startup)],
+      child: const WardkeepApp(),
+    ),
+  );
 }
 
 /// On a computer (Windows, macOS, Linux) the system's title bar (its own minimize, maximize and close buttons,
@@ -87,7 +89,11 @@ Future<List<Rect>> _usableDisplays() async {
     return Rect.fromLTWH(at.dx, at.dy, size.width, size.height);
   }
 
-  return [usable(primary), for (final d in all) if (d.id != primary.id) usable(d)];
+  return [
+    usable(primary),
+    for (final d in all)
+      if (d.id != primary.id) usable(d),
+  ];
 }
 
 /// Remembers where the user left the window (size and place) for the next start, and fits it to the
@@ -102,7 +108,9 @@ class _WindowMemory with WindowListener {
     _later?.cancel();
     _later = Timer(const Duration(milliseconds: 400), () async {
       // A maximized, minimized or full screen window has no size of its own to remember.
-      if (await windowManager.isMaximized() || await windowManager.isMinimized() || await windowManager.isFullScreen()) {
+      if (await windowManager.isMaximized() ||
+          await windowManager.isMinimized() ||
+          await windowManager.isFullScreen()) {
         return;
       }
       _store.write('window', boundsToJson(await windowManager.getBounds()));
@@ -120,12 +128,15 @@ class _WindowMemory with WindowListener {
 
   Future<void> _fit() async {
     try {
-      if (await windowManager.isMaximized() || await windowManager.isMinimized() || await windowManager.isFullScreen()) {
+      if (await windowManager.isMaximized() ||
+          await windowManager.isMinimized() ||
+          await windowManager.isFullScreen()) {
         return;
       }
       final now = await windowManager.getBounds();
       final fit = openingBounds(displays: await _usableDisplays(), saved: now);
-      final same = (fit.left - now.left).abs() < 1 &&
+      final same =
+          (fit.left - now.left).abs() < 1 &&
           (fit.top - now.top).abs() < 1 &&
           (fit.width - now.width).abs() < 1 &&
           (fit.height - now.height).abs() < 1;
@@ -179,7 +190,7 @@ class _WardkeepAppState extends ConsumerState<WardkeepApp> {
     // An existing user needs no introduction. The Tor defaults are the app's, not theirs: a list
     // that is only those, on an install the app seeded itself, is still a new user's.
     final profiles = ref.read(profilesProvider);
-    final fresh = ref.read(storeProvider).read<bool>(DefaultProfileController.freshInstall) == true;
+    final fresh = ref.read(storeProvider).read<bool>(DefaultProfileController.freshInstall) ?? false;
     if (profiles.any((p) => p.protocol != 'tor') || (profiles.isNotEmpty && !fresh)) return;
     final navigator = _navigator.currentState;
     if (navigator == null) return;
@@ -187,12 +198,11 @@ class _WardkeepAppState extends ConsumerState<WardkeepApp> {
       AppRoute(fullscreenDialog: true, builder: (_) => const OnboardingScreen()),
     );
     final overlay = _navigator.currentState?.overlay;
-    if (addServer == true && overlay != null && overlay.mounted) unawaited(showImport(overlay.context));
+    if ((addServer ?? false) && overlay != null && overlay.mounted) unawaited(showImport(overlay.context));
   }
 
   /// The log page, narrowed to one connect attempt when [conn] is given.
-  void _openLogs(String conn) =>
-      _navigator.currentState?.push(AppRoute<void>(builder: (_) => LogsScreen(conn: conn)));
+  void _openLogs(String conn) => _navigator.currentState?.push(AppRoute<void>(builder: (_) => LogsScreen(conn: conn)));
 
   /// Tells the user of a failure nothing handled (docs/logging.md §5): a red notice on the open page and,
   /// when the app is not in front (or has no notice to show), a notification of the system.
@@ -207,17 +217,21 @@ class _WardkeepAppState extends ConsumerState<WardkeepApp> {
     if (popup) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(noticeSnackBar(Theme.of(context), text, actionLabel: l.logsView, onAction: () => _openLogs(record.conn)));
+        ..showSnackBar(
+          noticeSnackBar(Theme.of(context), text, actionLabel: l.logsView, onAction: () => _openLogs(record.conn)),
+        );
     }
     final inFront = WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
     if (settings.notifyErrors && !(popup && inFront)) {
       final notifications = ref.read(systemNotificationsProvider);
-      unawaited(notifications.show(
-        title: l.appName,
-        body: text,
-        conn: record.conn,
-        connection: SystemNotifications.isConnectionFailure(record),
-      ));
+      unawaited(
+        notifications.show(
+          title: l.appName,
+          body: text,
+          conn: record.conn,
+          connection: SystemNotifications.isConnectionFailure(record),
+        ),
+      );
     }
   }
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../engine/engine.dart';
 import '../../l10n/l10n.dart';
 import '../../state/providers.dart';
+import '../motion.dart';
 
 /// Asks for the username and password of [profile] and saves them.
 /// Returns true when saved.

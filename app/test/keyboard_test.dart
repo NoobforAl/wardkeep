@@ -27,19 +27,26 @@ void main() {
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearAllTestValues);
         final store = AppStore.memory({'onboarded': true, 'profiles': <Object>[]});
-        await tester.pumpWidget(ProviderScope(
-          overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
-          child: MaterialApp(
-            theme: buildTheme(Brightness.dark),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: Consumer(
-              builder: (context, ref, _) => Scaffold(
-                body: Center(child: TextButton(onPressed: () => show(context, ref), child: const Text('open'))),
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              storeProvider.overrideWithValue(store),
+              engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+            ],
+            child: MaterialApp(
+              theme: buildTheme(Brightness.dark),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Consumer(
+                builder: (context, ref, _) => Scaffold(
+                  body: Center(
+                    child: TextButton(onPressed: () => show(context, ref), child: const Text('open')),
+                  ),
+                ),
               ),
             ),
           ),
-        ));
+        );
         await tester.pumpAndSettle();
         await tester.tap(find.text('open'));
         await tester.pumpAndSettle();
@@ -65,7 +72,11 @@ void main() {
 
       void expectAboveKeyboard(WidgetTester tester, Finder button, String what) {
         final rect = tester.getRect(button);
-        expect(rect.bottom <= size.height - keyboard + 0.5, isTrue, reason: '$what: the button is behind the keyboard ($rect)');
+        expect(
+          rect.bottom <= size.height - keyboard + 0.5,
+          isTrue,
+          reason: '$what: the button is behind the keyboard ($rect)',
+        );
         expect(rect.top >= 0, isTrue, reason: '$what: the button is above the screen ($rect)');
       }
 
@@ -76,10 +87,16 @@ void main() {
         // The form scrolls above the pinned button: at least the first line of the field is in view.
         final field = tester.getRect(find.byType(TextField).last);
         final button = tester.getRect(find.widgetWithText(FilledButton, 'Import'));
-        expect(field.top + 48 <= button.top && field.top >= 0, isTrue, reason: 'the text field is hidden ($field, button $button)');
+        expect(
+          field.top + 48 <= button.top && field.top >= 0,
+          isTrue,
+          reason: 'the text field is hidden ($field, button $button)',
+        );
       });
 
-      testWidgets('subscription form on a $name at text scale $scale: its button stays above the keyboard', (tester) async {
+      testWidgets('subscription form on a $name at text scale $scale: its button stays above the keyboard', (
+        tester,
+      ) async {
         await open(tester, (context, ref) {
           Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SubscriptionScreen()));
         });

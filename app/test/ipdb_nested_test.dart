@@ -54,7 +54,10 @@ void main() {
   });
 
   test('ranges that only partly overlap, the same range twice and a file out of order are handled', () async {
-    final db = await compile('20.0.0.50,20.0.0.99,BB\n20.0.0.0,20.0.0.60,AA\n30.0.0.0,30.0.0.9,CC\n30.0.0.0,30.0.0.9,DD\n', '');
+    final db = await compile(
+      '20.0.0.50,20.0.0.99,BB\n20.0.0.0,20.0.0.60,AA\n30.0.0.0,30.0.0.9,CC\n30.0.0.0,30.0.0.9,DD\n',
+      '',
+    );
     // AA 0-60 and BB 50-99 overlap on 50-60: the one that starts later (BB) takes the overlap.
     expect(db.lookup('20.0.0.49'), 'AA');
     expect(db.lookup('20.0.0.50'), 'BB');

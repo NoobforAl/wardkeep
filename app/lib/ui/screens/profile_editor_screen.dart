@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,11 +11,12 @@ import '../../l10n/form_text.dart';
 import '../../l10n/l10n.dart';
 import '../../state/providers.dart';
 import '../insets.dart';
+import '../layout.dart';
+import '../motion.dart';
 import '../widgets/country_flag.dart';
 import '../widgets/warning_list.dart';
 import 'location_screen.dart';
 import 'qr_scan_screen.dart';
-import '../layout.dart';
 
 /// Step one of adding a server by hand: which protocol.
 class NewServerScreen extends ConsumerWidget {
@@ -111,7 +111,10 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           ? await ref.read(engineProvider).profileValues(widget.profile!)
           : {for (final f in form.fields) f.key: f.defaultValue};
       final own = _editing
-          ? await ref.read(engineProvider).warnings(widget.profile!).then<List<WarningSpec>?>((w) => w, onError: (_) => null)
+          ? await ref
+                .read(engineProvider)
+                .warnings(widget.profile!)
+                .then<List<WarningSpec>?>((w) => w, onError: (_) => null)
           : null;
       if (!mounted) return;
       setState(() {
@@ -127,7 +130,11 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         }
       });
     } catch (e) {
-      if (mounted) setState(() => _loadError = e is _NoEditor ? context.l10n.formNoEditor(_protocol) : describeError(context.l10n, e));
+      if (mounted) {
+        setState(
+          () => _loadError = e is _NoEditor ? context.l10n.formNoEditor(_protocol) : describeError(context.l10n, e),
+        );
+      }
     }
   }
 
@@ -146,7 +153,10 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     });
     try {
       final results = await ref.read(engineProvider).scanResolvers(domain: domain, pubKey: key);
-      final working = [for (final r in results) if (r.works) r.resolver];
+      final working = [
+        for (final r in results)
+          if (r.works) r.resolver,
+      ];
       if (!mounted) return;
       setState(() {
         _scanning = false;
@@ -416,7 +426,8 @@ class _FillButtons extends StatelessWidget {
                 if (file != null) _add(await file.xFile.readAsString());
               } catch (e) {
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.couldNotReadFile('$e'))));
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text(context.l10n.couldNotReadFile('$e'))));
                 }
               }
             },
@@ -426,8 +437,7 @@ class _FillButtons extends StatelessWidget {
           if (QrScanScreen.supported)
             TextButton.icon(
               onPressed: () async {
-                final text = await Navigator.of(context)
-                    .push<String>(AppRoute(builder: (_) => const QrScanScreen()));
+                final text = await Navigator.of(context).push<String>(AppRoute(builder: (_) => const QrScanScreen()));
                 if (text != null) _add(text);
               },
               icon: const Icon(Icons.qr_code_scanner),

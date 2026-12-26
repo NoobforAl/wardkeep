@@ -4,11 +4,11 @@ import 'package:wardkeep/ui/widgets/splash.dart';
 
 void main() {
   Widget app({bool reduceMotion = false}) => MaterialApp(
-        home: MediaQuery(
-          data: MediaQueryData(disableAnimations: reduceMotion),
-          child: const SplashCover(child: Text('home')),
-        ),
-      );
+    home: MediaQuery(
+      data: MediaQueryData(disableAnimations: reduceMotion),
+      child: const SplashCover(child: Text('home')),
+    ),
+  );
 
   /// The opacity the shield is drawn with (the nearest Opacity above it).
   double shieldOpacity(WidgetTester tester) =>

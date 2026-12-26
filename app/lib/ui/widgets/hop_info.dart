@@ -79,7 +79,9 @@ Future<void> showHopInfo(BuildContext context, WidgetRef ref, HopKind kind, {Str
   // Where it is.
   var code = country;
   if (kind == HopKind.you) code = home?.country;
-  if (kind == HopKind.server) code = exit?.country ?? (profile == null ? null : ref.read(profileCountryProvider)(profile));
+  if (kind == HopKind.server) {
+    code = exit?.country ?? (profile == null ? null : ref.read(profileCountryProvider)(profile));
+  }
   final hidden = code == null && kind == HopKind.bridge;
   final place = code == null ? (hidden ? l.torHopHidden : l.torHopUnknown) : context.countryName(code);
 
@@ -94,7 +96,11 @@ Future<void> showHopInfo(BuildContext context, WidgetRef ref, HopKind kind, {Str
         rows.add((l.hopProtocol, profile.protocol.toUpperCase(), true));
         rows.add((l.hopAddress, profile.address, true));
         final ms = profile.latencyMs;
-        rows.add((l.hopLatency, ms == null ? l.latencyNotTested : (ms < 0 ? l.latencyUnreachable : l.latencyMs(ms)), false));
+        rows.add((
+          l.hopLatency,
+          ms == null ? l.latencyNotTested : (ms < 0 ? l.latencyUnreachable : l.latencyMs(ms)),
+          false,
+        ));
       }
       if (exit != null) rows.add((l.hopExitAddress, maskIp(exit.ip), true));
     case HopKind.bridge:
@@ -119,7 +125,13 @@ Future<void> showHopInfo(BuildContext context, WidgetRef ref, HopKind kind, {Str
 }
 
 class _HopSheet extends StatelessWidget {
-  const _HopSheet({required this.kind, required this.code, required this.title, required this.note, required this.rows});
+  const _HopSheet({
+    required this.kind,
+    required this.code,
+    required this.title,
+    required this.note,
+    required this.rows,
+  });
 
   final HopKind kind;
   final String? code;
@@ -150,7 +162,10 @@ class _HopSheet extends StatelessWidget {
                       const SizedBox(height: 6),
                       Container(
                         padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 12, 4),
-                        decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(20)),
+                        decoration: BoxDecoration(
+                          color: scheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

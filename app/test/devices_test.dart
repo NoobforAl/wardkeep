@@ -81,7 +81,10 @@ void main() {
     expect(p.isMesh, isTrue);
     expect(p.address, 'hs.example.com');
     expect(ProfileInfo.fromJson({..._mesh, 'tailscale': <String, dynamic>{}}).address, 'Tailscale');
-    expect(ProfileInfo.fromJson({'id': 'x', 'name': 'x', 'protocol': 'trojan', 'server': 'a.example', 'port': 443}).isMesh, isFalse);
+    expect(
+      ProfileInfo.fromJson({'id': 'x', 'name': 'x', 'protocol': 'trojan', 'server': 'a.example', 'port': 443}).isMesh,
+      isFalse,
+    );
   });
 
   test('the answer of mesh_status is read as the core sends it', () {
@@ -90,9 +93,23 @@ void main() {
       'state': 'Running',
       'network': 'home',
       'domain': 'ts.example',
-      'self': {'id': '1', 'name': 'phone', 'dns_name': 'phone.ts.example', 'addresses': ['100.64.0.1', 'fd7a::1'], 'online': true},
+      'self': {
+        'id': '1',
+        'name': 'phone',
+        'dns_name': 'phone.ts.example',
+        'addresses': ['100.64.0.1', 'fd7a::1'],
+        'online': true,
+      },
       'devices': [
-        {'id': '2', 'name': 'pc', 'addresses': ['fd7a::2', '100.64.0.2'], 'online': true, 'exit_option': true, 'exit': true, 'owner': 'Alice'},
+        {
+          'id': '2',
+          'name': 'pc',
+          'addresses': ['fd7a::2', '100.64.0.2'],
+          'online': true,
+          'exit_option': true,
+          'exit': true,
+          'owner': 'Alice',
+        },
         {'id': '3', 'name': 'old', 'online': false, 'last_seen': 1760000000},
       ],
     });
@@ -108,7 +125,13 @@ void main() {
 
   test('Auto never starts a mesh profile and it has no country', () {
     final mesh = ProfileInfo.fromJson({..._mesh, 'name': 'DE mesh'}).copyWith(latencyMs: 5);
-    final plain = ProfileInfo.fromJson({'id': 'o', 'name': 'Plain', 'protocol': 'trojan', 'server': 'x.example', 'port': 443}).copyWith(latencyMs: 300);
+    final plain = ProfileInfo.fromJson({
+      'id': 'o',
+      'name': 'Plain',
+      'protocol': 'trojan',
+      'server': 'x.example',
+      'port': 443,
+    }).copyWith(latencyMs: 300);
     expect(planConnection([mesh, plain], null, (_) => null)!.primary.id, 'o');
     expect(planConnection([mesh, plain], 'm', (_) => null)!.primary.id, 'm'); // when the user picks it
     expect(guessCountry(mesh), isNull);

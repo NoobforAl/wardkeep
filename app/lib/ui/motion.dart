@@ -15,9 +15,7 @@ const softAnimation = AnimationStyle(
 
 /// [ms] milliseconds, or zero where the system has animations turned off.
 Duration soft(BuildContext context, [int ms = 600]) =>
-    MediaQuery.disableAnimationsOf(context)
-    ? Duration.zero
-    : Duration(milliseconds: ms);
+    MediaQuery.disableAnimationsOf(context) ? Duration.zero : Duration(milliseconds: ms);
 
 /// Content that fades and grows in when [show] turns true, and fades out and closes up when it turns
 /// false, instead of popping in and pushing everything under it down in one frame.
@@ -44,8 +42,7 @@ class SoftAppear extends StatelessWidget {
         duration: duration,
         switchInCurve: Curves.easeOut,
         switchOutCurve: Curves.easeIn,
-        transitionBuilder: (child, animation) =>
-            FadeTransition(opacity: animation, child: child),
+        transitionBuilder: (child, animation) => FadeTransition(opacity: animation, child: child),
         child: show
             ? KeyedSubtree(key: const ValueKey(true), child: child)
             : const SizedBox(key: ValueKey(false), width: double.infinity),

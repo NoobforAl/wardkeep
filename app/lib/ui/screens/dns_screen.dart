@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
@@ -7,6 +6,7 @@ import '../../state/dns_resolvers.dart';
 import '../../state/dns_state.dart';
 import '../../state/providers.dart';
 import '../insets.dart';
+import '../motion.dart';
 import '../widgets/ltr_text.dart';
 
 /// The translated text for a problem with a typed resolver.
@@ -117,7 +117,8 @@ class _DnsScreenState extends ConsumerState<DnsScreen> {
     final settings = ref.read(settingsProvider);
     final resolver = dnsEntryForStamp(settings.remoteDns);
     final op = resolver == null ? null : dnsOperatorOf(resolver.name);
-    final picked = await showDialog<String>(animationStyle: softAnimation, 
+    final picked = await showDialog<String>(
+      animationStyle: softAnimation,
       context: context,
       builder: (context) => SimpleDialog(
         title: Text(l.dnsRelayChoose),
@@ -170,7 +171,10 @@ class _DnsScreenState extends ConsumerState<DnsScreen> {
 
     Widget card(List<Widget> rows) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Card(clipBehavior: Clip.antiAlias, child: Column(children: rows)),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: Column(children: rows),
+      ),
     );
     Widget header(String t) => Padding(
       padding: const EdgeInsets.fromLTRB(32, 20, 16, 8),
@@ -214,7 +218,9 @@ class _DnsScreenState extends ConsumerState<DnsScreen> {
                           key: ValueKey('dns-stamp-${r.name}'),
                           value: 'stamp:${r.name}',
                           title: LtrText(r.name),
-                          subtitle: Text(r.country.isEmpty ? 'DNSCrypt' : 'DNSCrypt · ${context.countryName(r.country)}'),
+                          subtitle: Text(
+                            r.country.isEmpty ? 'DNSCrypt' : 'DNSCrypt · ${context.countryName(r.country)}',
+                          ),
                         ),
                     ]),
                     header(l.dnsCustom),

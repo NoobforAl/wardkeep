@@ -52,7 +52,13 @@ void main() {
   });
 
   testWidgets('the editor shows the warnings of this server, not only those of its protocol', (tester) async {
-    final server = ProfileInfo.fromJson(const {'id': 'a', 'name': 'A', 'protocol': 'shadowsocks', 'server': 'a.example.com', 'port': 1});
+    final server = ProfileInfo.fromJson(const {
+      'id': 'a',
+      'name': 'A',
+      'protocol': 'shadowsocks',
+      'server': 'a.example.com',
+      'port': 1,
+    });
     await tester.pumpWidget(_app(ProfileEditorScreen(profile: server)));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('warning-NO_ENCRYPTION')), findsOneWidget);
@@ -69,14 +75,20 @@ void main() {
     tester.view.physicalSize = const Size(411, 891);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(_app(Consumer(
-      builder: (context, _, _) => TextButton(onPressed: () => showImport(context), child: const Text('open')),
-    )));
+    await tester.pumpWidget(
+      _app(
+        Consumer(
+          builder: (context, _, _) => TextButton(onPressed: () => showImport(context), child: const Text('open')),
+        ),
+      ),
+    );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    final hint = tester.renderObject<RenderParagraph>(find.descendant(of: find.textContaining('.ovpn').first, matching: find.byType(RichText)));
+    final hint = tester.renderObject<RenderParagraph>(
+      find.descendant(of: find.textContaining('.ovpn').first, matching: find.byType(RichText)),
+    );
     final text = hint.text.toPlainText();
-    for (final word in RegExp(r'[a-z]+').allMatches(text)) {
+    for (final word in RegExp('[a-z]+').allMatches(text)) {
       final boxes = hint.getBoxesForSelection(TextSelection(baseOffset: word.start, extentOffset: word.end));
       expect(boxes.map((b) => b.top).toSet(), hasLength(1), reason: '"${word[0]}" is on two lines');
     }

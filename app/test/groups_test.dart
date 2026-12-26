@@ -11,14 +11,23 @@ import 'package:wardkeep/state/store.dart';
 import 'package:wardkeep/ui/screens/profiles_screen.dart';
 import 'package:wardkeep/ui/theme.dart';
 
-Map<String, dynamic> _trojan(String id, String name, {String group = 'default'}) =>
-    {'id': id, 'name': name, 'protocol': 'trojan', 'server': '$id.example.com', 'port': 443, 'password': 'pw', 'group': group};
+Map<String, dynamic> _trojan(String id, String name, {String group = 'default'}) => {
+  'id': id,
+  'name': name,
+  'protocol': 'trojan',
+  'server': '$id.example.com',
+  'port': 443,
+  'password': 'pw',
+  'group': group,
+};
 
 ProviderContainer _container(Map<String, dynamic> data) {
-  final c = ProviderContainer(overrides: [
-    storeProvider.overrideWithValue(AppStore.memory(data)),
-    engineProvider.overrideWithValue(MockEngine()),
-  ]);
+  final c = ProviderContainer(
+    overrides: [
+      storeProvider.overrideWithValue(AppStore.memory(data)),
+      engineProvider.overrideWithValue(MockEngine()),
+    ],
+  );
   addTearDown(c.dispose);
   return c;
 }
@@ -28,15 +37,17 @@ Future<ProviderContainer> _open(WidgetTester tester, Map<String, dynamic> data) 
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final engine = MockEngine();
-  await tester.pumpWidget(ProviderScope(
-    overrides: [storeProvider.overrideWithValue(AppStore.memory(data)), engineProvider.overrideWithValue(engine)],
-    child: MaterialApp(
-      theme: buildTheme(Brightness.dark),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      home: const ProfilesScreen(),
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [storeProvider.overrideWithValue(AppStore.memory(data)), engineProvider.overrideWithValue(engine)],
+      child: MaterialApp(
+        theme: buildTheme(Brightness.dark),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: const ProfilesScreen(),
+      ),
     ),
-  ));
+  );
   await tester.pumpAndSettle();
   return ProviderScope.containerOf(tester.element(find.byType(ProfilesScreen)));
 }
@@ -107,7 +118,9 @@ void main() {
     test('a name is not made twice, and groups are kept between runs', () {
       final data = <String, dynamic>{};
       final store = AppStore.memory(data);
-      ProviderContainer make() => ProviderContainer(overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine())]);
+      ProviderContainer make() => ProviderContainer(
+        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine())],
+      );
       final c = make();
       addTearDown(c.dispose);
       final a = c.read(groupsProvider.notifier).create('  Friends ');
@@ -195,7 +208,9 @@ void main() {
         ],
         'profiles': [_trojan('a', 'Alpha')],
       });
-      await tester.tap(find.descendant(of: find.widgetWithText(ListTile, 'Alpha'), matching: find.byIcon(Icons.more_vert)));
+      await tester.tap(
+        find.descendant(of: find.widgetWithText(ListTile, 'Alpha'), matching: find.byIcon(Icons.more_vert)),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Move to group'));
       await tester.pumpAndSettle();
@@ -204,7 +219,9 @@ void main() {
       expect(c.read(profilesProvider).single.group, 'g1');
 
       // Into a new group.
-      await tester.tap(find.descendant(of: find.widgetWithText(ListTile, 'Alpha'), matching: find.byIcon(Icons.more_vert)));
+      await tester.tap(
+        find.descendant(of: find.widgetWithText(ListTile, 'Alpha'), matching: find.byIcon(Icons.more_vert)),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Move to group'));
       await tester.pumpAndSettle();
@@ -281,7 +298,9 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('a server that goes while picking is no longer counted, and the mode ends with the last one', (tester) async {
+    testWidgets('a server that goes while picking is no longer counted, and the mode ends with the last one', (
+      tester,
+    ) async {
       final c = await _open(tester, {'onboarded': true, 'profiles': profiles});
       await tester.longPress(find.widgetWithText(ListTile, 'Alpha'));
       await tester.pumpAndSettle();

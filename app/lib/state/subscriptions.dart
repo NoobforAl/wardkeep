@@ -28,22 +28,22 @@ class SubscriptionAuth {
   final String queryKey;
 
   Map<String, dynamic> toJson() => {
-        'type': type,
-        if (username.isNotEmpty) 'username': username,
-        if (password.isNotEmpty) 'password': password,
-        if (token.isNotEmpty) 'token': token,
-        if (header.isNotEmpty) 'header': header,
-        if (queryKey.isNotEmpty) 'query_key': queryKey,
-      };
+    'type': type,
+    if (username.isNotEmpty) 'username': username,
+    if (password.isNotEmpty) 'password': password,
+    if (token.isNotEmpty) 'token': token,
+    if (header.isNotEmpty) 'header': header,
+    if (queryKey.isNotEmpty) 'query_key': queryKey,
+  };
 
   factory SubscriptionAuth.fromJson(Map<String, dynamic> j) => SubscriptionAuth(
-        type: j['type'] as String? ?? 'none',
-        username: j['username'] as String? ?? '',
-        password: j['password'] as String? ?? '',
-        token: j['token'] as String? ?? '',
-        header: j['header'] as String? ?? '',
-        queryKey: j['query_key'] as String? ?? '',
-      );
+    type: j['type'] as String? ?? 'none',
+    username: j['username'] as String? ?? '',
+    password: j['password'] as String? ?? '',
+    token: j['token'] as String? ?? '',
+    header: j['header'] as String? ?? '',
+    queryKey: j['query_key'] as String? ?? '',
+  );
 }
 
 class Subscription {
@@ -114,27 +114,26 @@ class Subscription {
       (lastErrorCode == null ? null : translateCode(l, lastErrorCode!, lastErrorArgs)) ??
       // A code the app has no sentence for: the core's own message, without the code in front
       // (older records kept "SUBSCRIPTION_FAILED: " in the text).
-      '$lastError'.replaceFirst(RegExp(r'^[A-Z][A-Z_]+: '), '');
+      '$lastError'.replaceFirst(RegExp('^[A-Z][A-Z_]+: '), '');
 
   /// How it is downloaded: 'direct', 'auto' (through the VPN when direct fails and the VPN is up)
   /// or 'tunnel' (always through the VPN, for providers that are blocked).
   final String via;
 
   /// The provider's interval, or once a day.
-  Duration get refreshInterval =>
-      Duration(hours: info.updateIntervalHours > 0 ? info.updateIntervalHours : 24);
+  Duration get refreshInterval => Duration(hours: info.updateIntervalHours > 0 ? info.updateIntervalHours : 24);
 
   bool get isDue => updatedAt == null || DateTime.now().difference(updatedAt!) >= refreshInterval;
 
   Map<String, dynamic> toRequest() => {
-        'url': url,
-        'auth': auth.toJson(),
-        if (via != 'direct') 'via': via,
-        if (fallbackUrls.isNotEmpty) 'fallback_urls': fallbackUrls,
-        if (publicKey.isNotEmpty) 'public_key': publicKey,
-        // An answer signed before the last accepted one is a replay of an old list.
-        if (publicKey.isNotEmpty && info.signedAt > 0) 'not_before': info.signedAt,
-      };
+    'url': url,
+    'auth': auth.toJson(),
+    if (via != 'direct') 'via': via,
+    if (fallbackUrls.isNotEmpty) 'fallback_urls': fallbackUrls,
+    if (publicKey.isNotEmpty) 'public_key': publicKey,
+    // An answer signed before the last accepted one is a replay of an old list.
+    if (publicKey.isNotEmpty && info.signedAt > 0) 'not_before': info.signedAt,
+  };
 
   Subscription copyWith({
     String? name,
@@ -149,58 +148,57 @@ class Subscription {
     List<String>? fallbackUrls,
     String? publicKey,
     bool clearError = false,
-  }) =>
-      Subscription(
-        id: id,
-        name: name ?? this.name,
-        url: url ?? this.url,
-        auth: auth ?? this.auth,
-        info: info ?? this.info,
-        updatedAt: updatedAt ?? this.updatedAt,
-        lastError: clearError ? null : lastError ?? this.lastError,
-        lastErrorCode: clearError ? null : (lastError != null ? lastErrorCode : this.lastErrorCode),
-        lastErrorArgs: clearError ? const {} : (lastError != null ? (lastErrorArgs ?? const {}) : this.lastErrorArgs),
-        via: via ?? this.via,
-        fallbackUrls: fallbackUrls ?? this.fallbackUrls,
-        publicKey: publicKey ?? this.publicKey,
-      );
+  }) => Subscription(
+    id: id,
+    name: name ?? this.name,
+    url: url ?? this.url,
+    auth: auth ?? this.auth,
+    info: info ?? this.info,
+    updatedAt: updatedAt ?? this.updatedAt,
+    lastError: clearError ? null : lastError ?? this.lastError,
+    lastErrorCode: clearError ? null : (lastError != null ? lastErrorCode : this.lastErrorCode),
+    lastErrorArgs: clearError ? const {} : (lastError != null ? (lastErrorArgs ?? const {}) : this.lastErrorArgs),
+    via: via ?? this.via,
+    fallbackUrls: fallbackUrls ?? this.fallbackUrls,
+    publicKey: publicKey ?? this.publicKey,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'url': url,
-        'auth': auth.toJson(),
-        'info': info.toJson(),
-        if (updatedAt != null) 'updated_at': updatedAt!.toIso8601String(),
-        if (lastError != null) 'last_error': lastError,
-        if (lastErrorCode != null) 'last_error_code': lastErrorCode,
-        if (lastErrorArgs.isNotEmpty) 'last_error_args': lastErrorArgs,
-        'via': via,
-        if (fallbackUrls.isNotEmpty) 'fallback_urls': fallbackUrls,
-        if (publicKey.isNotEmpty) 'public_key': publicKey,
-      };
+    'id': id,
+    'name': name,
+    'url': url,
+    'auth': auth.toJson(),
+    'info': info.toJson(),
+    if (updatedAt != null) 'updated_at': updatedAt!.toIso8601String(),
+    if (lastError != null) 'last_error': lastError,
+    if (lastErrorCode != null) 'last_error_code': lastErrorCode,
+    if (lastErrorArgs.isNotEmpty) 'last_error_args': lastErrorArgs,
+    'via': via,
+    if (fallbackUrls.isNotEmpty) 'fallback_urls': fallbackUrls,
+    if (publicKey.isNotEmpty) 'public_key': publicKey,
+  };
 
   factory Subscription.fromJson(Map<String, dynamic> j) => Subscription(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        url: j['url'] as String,
-        auth: SubscriptionAuth.fromJson(Map<String, dynamic>.from(j['auth'] as Map? ?? const {})),
-        info: SubscriptionInfo.fromJson(Map<String, dynamic>.from(j['info'] as Map? ?? const {})),
-        updatedAt: DateTime.tryParse(j['updated_at'] as String? ?? ''),
-        lastError: j['last_error'] as String?,
-        lastErrorCode: j['last_error_code'] as String?,
-        lastErrorArgs: {for (final e in (j['last_error_args'] as Map? ?? const {}).entries) '${e.key}': '${e.value}'},
-        via: j['via'] as String? ?? defaultVia,
-        fallbackUrls: [for (final u in (j['fallback_urls'] as List? ?? const [])) '$u'],
-        publicKey: j['public_key'] as String? ?? '',
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    url: j['url'] as String,
+    auth: SubscriptionAuth.fromJson(Map<String, dynamic>.from(j['auth'] as Map? ?? const {})),
+    info: SubscriptionInfo.fromJson(Map<String, dynamic>.from(j['info'] as Map? ?? const {})),
+    updatedAt: DateTime.tryParse(j['updated_at'] as String? ?? ''),
+    lastError: j['last_error'] as String?,
+    lastErrorCode: j['last_error_code'] as String?,
+    lastErrorArgs: {for (final e in (j['last_error_args'] as Map? ?? const {}).entries) '${e.key}': '${e.value}'},
+    via: j['via'] as String? ?? defaultVia,
+    fallbackUrls: [for (final u in (j['fallback_urls'] as List? ?? const [])) '$u'],
+    publicKey: j['public_key'] as String? ?? '',
+  );
 }
 
 /// The countries the device is set up for (its language settings, upper-case codes), best first.
 List<String> deviceCountries() => [
-      for (final l in PlatformDispatcher.instance.locales)
-        if ((l.countryCode ?? '').isNotEmpty) l.countryCode!.toUpperCase(),
-    ];
+  for (final l in PlatformDispatcher.instance.locales)
+    if ((l.countryCode ?? '').isNotEmpty) l.countryCode!.toUpperCase(),
+];
 
 /// The profiles of [result] in the order the provider asked for. The provider's order counts only on a
 /// verified answer (the core drops it otherwise); a country's own order wins over the general one, and
@@ -342,8 +340,9 @@ class SubscriptionsController extends Notifier<List<Subscription>> {
   }
 }
 
-final subscriptionsProvider =
-    NotifierProvider<SubscriptionsController, List<Subscription>>(SubscriptionsController.new);
+final subscriptionsProvider = NotifierProvider<SubscriptionsController, List<Subscription>>(
+  SubscriptionsController.new,
+);
 
 /// Bytes as a short human string (KB, MB, GB).
 String formatBytes(int bytes) {

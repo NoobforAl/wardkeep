@@ -15,8 +15,8 @@ import 'package:wardkeep/state/store.dart';
 import 'package:wardkeep/ui/import_file.dart';
 import 'package:wardkeep/ui/incoming_import.dart';
 import 'package:wardkeep/ui/screens/import_screen.dart';
-import 'package:wardkeep/ui/widgets/notice.dart';
 import 'package:wardkeep/ui/theme.dart';
+import 'package:wardkeep/ui/widgets/notice.dart';
 
 /// An engine whose import says what the test wants.
 class _Engine extends MockEngine {
@@ -37,30 +37,49 @@ void main() {
       expect(decodeImportFile([0xEF, 0xBB, 0xBF, ...utf8.encode('vless://x')]), 'vless://x');
       const text = '{"a": "é — 😀"}';
       final units = text.codeUnits;
-      final le = [0xFF, 0xFE, for (final u in units) ...[u & 0xFF, u >> 8]];
-      final be = [0xFE, 0xFF, for (final u in units) ...[u >> 8, u & 0xFF]];
+      final le = [
+        0xFF,
+        0xFE,
+        for (final u in units) ...[u & 0xFF, u >> 8],
+      ];
+      final be = [
+        0xFE,
+        0xFF,
+        for (final u in units) ...[u >> 8, u & 0xFF],
+      ];
       expect(decodeImportFile(le), text);
       expect(decodeImportFile(be), text);
     });
 
-    test('an empty file, a blank one, a binary one and one in another encoding are refused, each for its own reason', () {
-      ImportFileProblem problem(List<int> bytes) {
-        try {
-          decodeImportFile(bytes);
-        } on ImportFileException catch (e) {
-          return e.problem;
+    test(
+      'an empty file, a blank one, a binary one and one in another encoding are refused, each for its own reason',
+      () {
+        ImportFileProblem problem(List<int> bytes) {
+          try {
+            decodeImportFile(bytes);
+          } on ImportFileException catch (e) {
+            return e.problem;
+          }
+          fail('read ${bytes.length} bytes');
         }
-        fail('read ${bytes.length} bytes');
-      }
 
-      expect(problem(const []), ImportFileProblem.empty);
-      expect(problem(utf8.encode(' \r\n\t ')), ImportFileProblem.empty);
-      expect(problem([0xEF, 0xBB, 0xBF]), ImportFileProblem.empty);
-      expect(problem(const [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D]), ImportFileProblem.notText, reason: 'a PNG');
-      expect(problem(Uint8List.fromList([0x50, 0x4B, 0x03, 0x04, 0, 0])), ImportFileProblem.notText, reason: 'a ZIP');
-      expect(problem(const [0x76, 0x6C, 0xE9, 0x73, 0x73]), ImportFileProblem.notText, reason: 'Latin-1 text is not valid UTF-8');
-      expect(problem(List.filled(importMaxBytes + 1, 65)), ImportFileProblem.tooLarge);
-    });
+        expect(problem(const []), ImportFileProblem.empty);
+        expect(problem(utf8.encode(' \r\n\t ')), ImportFileProblem.empty);
+        expect(problem([0xEF, 0xBB, 0xBF]), ImportFileProblem.empty);
+        expect(
+          problem(const [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D]),
+          ImportFileProblem.notText,
+          reason: 'a PNG',
+        );
+        expect(problem(Uint8List.fromList([0x50, 0x4B, 0x03, 0x04, 0, 0])), ImportFileProblem.notText, reason: 'a ZIP');
+        expect(
+          problem(const [0x76, 0x6C, 0xE9, 0x73, 0x73]),
+          ImportFileProblem.notText,
+          reason: 'Latin-1 text is not valid UTF-8',
+        );
+        expect(problem(List.filled(importMaxBytes + 1, 65)), ImportFileProblem.tooLarge);
+      },
+    );
 
     test('every reason is worded for the user, and an unknown error is still explained', () {
       expect(describeFileProblem(l, const ImportFileException(ImportFileProblem.empty)), l.importFileEmpty);
@@ -68,8 +87,14 @@ void main() {
       expect(describeFileProblem(l, const ImportFileException(ImportFileProblem.notText)), l.importFileNotText);
       expect(describeFileProblem(l, const PathAccessException('/x', OSError('denied', 13))), l.importFileNoPermission);
       expect(describeFileProblem(l, const PathNotFoundException('/x', OSError('gone', 2))), l.importFileMissing);
-      expect(describeFileProblem(l, const FileSystemException('read failed', '/x', OSError('Access is denied', 5))), l.importFileNoPermission);
-      expect(describeFileProblem(l, StateError('disk on fire')), allOf(startsWith('Could not read the file'), contains('disk on fire')));
+      expect(
+        describeFileProblem(l, const FileSystemException('read failed', '/x', OSError('Access is denied', 5))),
+        l.importFileNoPermission,
+      );
+      expect(
+        describeFileProblem(l, StateError('disk on fire')),
+        allOf(startsWith('Could not read the file'), contains('disk on fire')),
+      );
     });
   });
 
@@ -84,7 +109,10 @@ void main() {
     });
 
     test('a cut-off text, a JSON without servers and a text that is too large', () {
-      expect(say('IMPORT_JSON_END', {'line': '9', 'column': '1'}), allOf(contains('line 9, column 1'), contains('too early')));
+      expect(
+        say('IMPORT_JSON_END', {'line': '9', 'column': '1'}),
+        allOf(contains('line 9, column 1'), contains('too early')),
+      );
       expect(say('IMPORT_JSON_NO_SERVER', {'found': ''}), isNot(contains('holds')));
       expect(say('IMPORT_JSON_NO_SERVER', {'found': 'outbounds: direct'}), contains('it holds outbounds: direct'));
       expect(say('IMPORT_TOO_LARGE', {'limit': '8'}), contains('8 MB'));
@@ -93,13 +121,15 @@ void main() {
 
   testWidgets('a file another app sent that cannot be read is a red notification that says why', (tester) async {
     final navigator = GlobalKey<NavigatorState>();
-    await tester.pumpWidget(MaterialApp(
-      navigatorKey: navigator,
-      theme: buildTheme(Brightness.dark),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: const Scaffold(body: SizedBox()),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: navigator,
+        theme: buildTheme(Brightness.dark),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: SizedBox()),
+      ),
+    );
     for (final (code, words) in [
       ('empty', 'The file is empty.'),
       ('not_text', 'not text that Wardkeep can read'),
@@ -125,19 +155,23 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final store = AppStore.memory({'onboarded': true, 'profiles': <Object>[]});
-      await tester.pumpWidget(ProviderScope(
-        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(_Engine(answer))],
-        child: MaterialApp(
-          theme: buildTheme(Brightness.dark),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Consumer(
-            builder: (context, _, _) => Scaffold(
-              body: Center(child: TextButton(onPressed: () => showImport(context), child: const Text('open'))),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(_Engine(answer))],
+          child: MaterialApp(
+            theme: buildTheme(Brightness.dark),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Consumer(
+              builder: (context, _, _) => Scaffold(
+                body: Center(
+                  child: TextButton(onPressed: () => showImport(context), child: const Text('open')),
+                ),
+              ),
             ),
           ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
@@ -153,9 +187,13 @@ void main() {
     String message(WidgetTester tester) => tester.widget<Text>(find.byKey(const Key('importMessage'))).data!;
 
     /// The notice's own box (its edge and its fill) round the message.
-    BoxDecoration box(WidgetTester tester) => tester
-        .widget<Container>(find.ancestor(of: find.byKey(const Key('importMessage')), matching: find.byType(Container)).first)
-        .decoration! as BoxDecoration;
+    BoxDecoration box(WidgetTester tester) =>
+        tester
+                .widget<Container>(
+                  find.ancestor(of: find.byKey(const Key('importMessage')), matching: find.byType(Container)).first,
+                )
+                .decoration!
+            as BoxDecoration;
 
     ThemeData theme(WidgetTester tester) => Theme.of(tester.element(find.byKey(const Key('importMessage'))));
 
@@ -171,7 +209,11 @@ void main() {
 
     testWidgets('a JSON syntax error is shown with its line and column, in the user\'s words', (tester) async {
       await open(tester, (_) async {
-        final failure = EngineException('IMPORT_JSON_SYNTAX', 'invalid JSON', {'line': '3', 'column': '26', 'found': "'x'"});
+        final failure = EngineException('IMPORT_JSON_SYNTAX', 'invalid JSON', {
+          'line': '3',
+          'column': '26',
+          'found': "'x'",
+        });
         return ImportResult(const [], const ['invalid JSON'], failure: failure);
       });
       await importText(tester, '{"a" x}');
@@ -181,38 +223,58 @@ void main() {
       final red = theme(tester).colorScheme.error;
       expect((box(tester).border! as Border).top.color, red.withValues(alpha: 0.65));
       expect(box(tester).color, theme(tester).noticeBackground(NoticeTone.error));
-      expect(HSLColor.fromColor(box(tester).color!).hue, closeTo(HSLColor.fromColor(red).hue, 20), reason: 'the fill leans red');
+      expect(
+        HSLColor.fromColor(box(tester).color!).hue,
+        closeTo(HSLColor.fromColor(red).hue, 20),
+        reason: 'the fill leans red',
+      );
       expect(tester.widget<Icon>(find.byIcon(Icons.error_outline_rounded)).color, red);
       expect(find.text('Import'), findsOneWidget, reason: 'the page stays open so the text can be fixed');
     });
 
     testWidgets('a server that is wrong keeps its reason under the message', (tester) async {
       await open(tester, (_) async {
-        final failure = EngineException('IMPORT_NOTHING', 'no valid profiles', {'details': 'bad: missing user id\nworse: no port'});
+        final failure = EngineException('IMPORT_NOTHING', 'no valid profiles', {
+          'details': 'bad: missing user id\nworse: no port',
+        });
         return ImportResult(const [], const ['bad: missing user id', 'worse: no port'], failure: failure);
       });
       await importText(tester, '{}');
       expect(message(tester), startsWith('Nothing imported'));
-      expect(find.descendant(of: find.byKey(const Key('importDetails')), matching: find.text('bad: missing user id')), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('importDetails')), matching: find.text('worse: no port')), findsOneWidget);
+      expect(
+        find.descendant(of: find.byKey(const Key('importDetails')), matching: find.text('bad: missing user id')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: find.byKey(const Key('importDetails')), matching: find.text('worse: no port')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a partial import says how many failed and why', (tester) async {
       await open(tester, (_) async {
-        final profile = ProfileInfo(id: 'a', name: 'A', protocol: 'trojan', server: 'a.example.com', port: 443);
-        return ImportResult([profile], const ['#2: not a config, an outbound or a link']);
+        const profile = ProfileInfo(id: 'a', name: 'A', protocol: 'trojan', server: 'a.example.com', port: 443);
+        return const ImportResult([profile], ['#2: not a config, an outbound or a link']);
       });
       await importText(tester, '[1, 2]');
       expect(message(tester), 'Imported 1, failed 1');
       expect(find.text('#2: not a config, an outbound or a link'), findsOneWidget);
-      expect((box(tester).border! as Border).top.color, connectingAmber.withValues(alpha: 0.65), reason: 'partly worked: amber, not red');
+      expect(
+        (box(tester).border! as Border).top.color,
+        connectingAmber.withValues(alpha: 0.65),
+        reason: 'partly worked: amber, not red',
+      );
     });
 
     testWidgets('when the core cannot be asked at all, the page says so instead of waiting for ever', (tester) async {
       await open(tester, (_) async => throw StateError('lost connection to the core'));
       await importText(tester, '{}');
       expect(message(tester), allOf(startsWith('Nothing imported'), contains('lost connection to the core')));
-      expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Import')).onPressed, isNotNull, reason: 'it can be tried again');
+      expect(
+        tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Import')).onPressed,
+        isNotNull,
+        reason: 'it can be tried again',
+      );
     });
   });
 }

@@ -29,8 +29,11 @@ class ScriptedEngine implements VpnEngine {
   @override
   String get name => 'scripted';
   @override
-  Future<void> connect(ProfileInfo profile,
-      {List<ProfileInfo> fallbacks = const [], ConnectOptions options = const ConnectOptions()}) async {}
+  Future<void> connect(
+    ProfileInfo profile, {
+    List<ProfileInfo> fallbacks = const [],
+    ConnectOptions options = const ConnectOptions(),
+  }) async {}
   @override
   Future<void> disconnect() async {}
   @override
@@ -71,8 +74,13 @@ class ScriptedEngine implements VpnEngine {
   void dispose() => controller.close();
 }
 
-Map<String, dynamic> _p(String id, String name) =>
-    {'id': id, 'name': name, 'protocol': 'shadowsocks', 'server': '$id.example.com', 'port': 8388};
+Map<String, dynamic> _p(String id, String name) => {
+  'id': id,
+  'name': name,
+  'protocol': 'shadowsocks',
+  'server': '$id.example.com',
+  'port': 8388,
+};
 
 void main() {
   testWidgets('a failover shows a toast naming both profiles and follows the switch', (tester) async {
@@ -81,21 +89,25 @@ void main() {
       'profiles': [_p('dead', 'Dead-server'), _p('live', 'PC-dev')],
       'selected': 'dead',
     });
-    await tester.pumpWidget(ProviderScope(
-      overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(engine)],
-      child: const WardkeepApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(engine)],
+        child: const WardkeepApp(),
+      ),
+    );
     await tester.pump();
 
     final since = DateTime.now();
     engine.controller.add(EngineState(status: ConnStatus.connected, activeProfileId: 'dead', connectedSince: since));
     await tester.pump();
-    engine.controller.add(EngineState(
-      status: ConnStatus.connected,
-      activeProfileId: 'live',
-      connectedSince: since,
-      failover: FailoverInfo(from: 'dead', to: 'live', reason: 'timeout', at: DateTime.now()),
-    ));
+    engine.controller.add(
+      EngineState(
+        status: ConnStatus.connected,
+        activeProfileId: 'live',
+        connectedSince: since,
+        failover: FailoverInfo(from: 'dead', to: 'live', reason: 'timeout', at: DateTime.now()),
+      ),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
@@ -109,18 +121,24 @@ void main() {
 
   testWidgets('connecting shows the progress ring, percent and current step', (tester) async {
     final engine = ScriptedEngine();
-    final store = AppStore.memory({'profiles': [_p('live', 'PC-dev')]});
-    await tester.pumpWidget(ProviderScope(
-      overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(engine)],
-      child: const WardkeepApp(),
-    ));
+    final store = AppStore.memory({
+      'profiles': [_p('live', 'PC-dev')],
+    });
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(engine)],
+        child: const WardkeepApp(),
+      ),
+    );
     await tester.pump();
 
-    engine.controller.add(const EngineState(
-      status: ConnStatus.connecting,
-      activeProfileId: 'live',
-      progress: ConnectProgress('handshake', 85, profile: 'PC-dev'),
-    ));
+    engine.controller.add(
+      const EngineState(
+        status: ConnStatus.connecting,
+        activeProfileId: 'live',
+        progress: ConnectProgress('handshake', 85, profile: 'PC-dev'),
+      ),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     // The Connect button is the progress: it says Cancel with the percent and fills as far.
@@ -130,11 +148,13 @@ void main() {
     expect(fill.widthFactor, closeTo(0.85, 0.01));
 
     // A failure takes the bar away and shows the reason.
-    engine.controller.add(const EngineState(
-      status: ConnStatus.error,
-      error: 'Contacting server failed: connection refused',
-      progress: ConnectProgress('handshake', 85, profile: 'PC-dev'),
-    ));
+    engine.controller.add(
+      const EngineState(
+        status: ConnStatus.error,
+        error: 'Contacting server failed: connection refused',
+        progress: ConnectProgress('handshake', 85, profile: 'PC-dev'),
+      ),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Contacting server failed: connection refused'), findsOneWidget);

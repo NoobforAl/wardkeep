@@ -56,9 +56,11 @@ class _WindowFrameState extends State<WindowFrame> with WindowListener {
   void initState() {
     super.initState();
     windowManager.addListener(this);
-    unawaited(windowManager.isMaximized().then((v) {
-      if (mounted) setState(() => _maximized = v);
-    }));
+    unawaited(
+      windowManager.isMaximized().then((v) {
+        if (mounted) setState(() => _maximized = v);
+      }),
+    );
   }
 
   @override
@@ -172,7 +174,10 @@ class _WindowFrameState extends State<WindowFrame> with WindowListener {
       children: [
         Material(
           color: scheme.surface,
-          child: SizedBox(height: _barHeight, child: Row(children: row)),
+          child: SizedBox(
+            height: _barHeight,
+            child: Row(children: row),
+          ),
         ),
         Expanded(child: widget.child),
       ],
@@ -210,14 +215,70 @@ class _GripSpec {
 
 // The corners come last, so they sit above the edges where the two meet.
 const _grips = <_GripSpec>[
-  _GripSpec(ResizeSides(left: true), SystemMouseCursors.resizeLeftRight, left: 0, top: _corner, bottom: _corner, width: _edge),
-  _GripSpec(ResizeSides(right: true), SystemMouseCursors.resizeLeftRight, right: 0, top: _corner, bottom: _corner, width: _edge),
-  _GripSpec(ResizeSides(top: true), SystemMouseCursors.resizeUpDown, top: 0, left: _corner, right: _corner, height: _edge),
-  _GripSpec(ResizeSides(bottom: true), SystemMouseCursors.resizeUpDown, bottom: 0, left: _corner, right: _corner, height: _edge),
-  _GripSpec(ResizeSides(top: true, left: true), SystemMouseCursors.resizeUpLeftDownRight, left: 0, top: 0, width: _corner, height: _corner),
-  _GripSpec(ResizeSides(top: true, right: true), SystemMouseCursors.resizeUpRightDownLeft, right: 0, top: 0, width: _corner, height: _corner),
-  _GripSpec(ResizeSides(bottom: true, left: true), SystemMouseCursors.resizeUpRightDownLeft, left: 0, bottom: 0, width: _corner, height: _corner),
-  _GripSpec(ResizeSides(bottom: true, right: true), SystemMouseCursors.resizeUpLeftDownRight, right: 0, bottom: 0, width: _corner, height: _corner),
+  _GripSpec(
+    ResizeSides(left: true),
+    SystemMouseCursors.resizeLeftRight,
+    left: 0,
+    top: _corner,
+    bottom: _corner,
+    width: _edge,
+  ),
+  _GripSpec(
+    ResizeSides(right: true),
+    SystemMouseCursors.resizeLeftRight,
+    right: 0,
+    top: _corner,
+    bottom: _corner,
+    width: _edge,
+  ),
+  _GripSpec(
+    ResizeSides(top: true),
+    SystemMouseCursors.resizeUpDown,
+    top: 0,
+    left: _corner,
+    right: _corner,
+    height: _edge,
+  ),
+  _GripSpec(
+    ResizeSides(bottom: true),
+    SystemMouseCursors.resizeUpDown,
+    bottom: 0,
+    left: _corner,
+    right: _corner,
+    height: _edge,
+  ),
+  _GripSpec(
+    ResizeSides(top: true, left: true),
+    SystemMouseCursors.resizeUpLeftDownRight,
+    left: 0,
+    top: 0,
+    width: _corner,
+    height: _corner,
+  ),
+  _GripSpec(
+    ResizeSides(top: true, right: true),
+    SystemMouseCursors.resizeUpRightDownLeft,
+    right: 0,
+    top: 0,
+    width: _corner,
+    height: _corner,
+  ),
+  _GripSpec(
+    ResizeSides(bottom: true, left: true),
+    SystemMouseCursors.resizeUpRightDownLeft,
+    left: 0,
+    bottom: 0,
+    width: _corner,
+    height: _corner,
+  ),
+  _GripSpec(
+    ResizeSides(bottom: true, right: true),
+    SystemMouseCursors.resizeUpLeftDownRight,
+    right: 0,
+    bottom: 0,
+    width: _corner,
+    height: _corner,
+  ),
 ];
 
 /// One grip. The window is resized from here instead of by the system's own sizing loop: while the
@@ -311,8 +372,8 @@ class _CaptionButtonState extends State<_CaptionButton> {
     final background = !_hover
         ? Colors.transparent
         : widget.danger
-            ? disconnectRed
-            : scheme.surfaceContainerHigh;
+        ? disconnectRed
+        : scheme.surfaceContainerHigh;
     final foreground = _hover && widget.danger ? Colors.white : scheme.onSurfaceVariant;
     return Tooltip(
       message: widget.tooltip,

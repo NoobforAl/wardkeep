@@ -43,10 +43,20 @@ class SystemNotifications {
   /// Shows [title] and [body]; a tap opens the log page filtered by [conn]. Fails quietly: the app has told
   /// the user in its own window too, when it is open. A [connection] failure is left out on Android while the
   /// VPN service's "Connection lost" says it (that one removes it when it comes later): one notification each.
-  Future<void> show({required String title, required String body, required String conn, bool connection = false}) async {
+  Future<void> show({
+    required String title,
+    required String body,
+    required String conn,
+    bool connection = false,
+  }) async {
     try {
       if (Platform.isAndroid) {
-        await _channel.invokeMethod<void>('show', {'title': title, 'body': body, 'conn': conn, 'connection': connection});
+        await _channel.invokeMethod<void>('show', {
+          'title': title,
+          'body': body,
+          'conn': conn,
+          'connection': connection,
+        });
       } else if (_desktop) {
         if (!_desktopReady) {
           // Windows needs a Start menu shortcut with the app's id for a notification; this makes one if missing.

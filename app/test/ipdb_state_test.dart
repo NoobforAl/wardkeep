@@ -48,7 +48,11 @@ void main() {
 
     final c = ProviderContainer(
       overrides: [
-        storeProvider.overrideWithValue(AppStore.memory({'settings': {'show_exit': false}})),
+        storeProvider.overrideWithValue(
+          AppStore.memory({
+            'settings': {'show_exit': false},
+          }),
+        ),
         engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
         ipDbDirProvider.overrideWithValue(() async => Directory('${tmp.path}/ipdb')),
         ipDbDownloaderProvider.overrideWithValue(

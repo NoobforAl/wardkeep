@@ -74,15 +74,15 @@ class ProfileInfo {
   final Map<String, dynamic> raw;
 
   ProfileInfo copyWith({int? latencyMs}) => ProfileInfo(
-        id: id,
-        name: name,
-        protocol: protocol,
-        server: server,
-        port: port,
-        group: group,
-        latencyMs: latencyMs ?? this.latencyMs,
-        raw: raw,
-      );
+    id: id,
+    name: name,
+    protocol: protocol,
+    server: server,
+    port: port,
+    group: group,
+    latencyMs: latencyMs ?? this.latencyMs,
+    raw: raw,
+  );
 
   /// OpenVPN profiles with `auth-user-pass` need a username and password.
   bool get needsCredentials => (raw['openvpn'] as Map?)?['needs_auth'] == true;
@@ -98,14 +98,14 @@ class ProfileInfo {
   ProfileInfo inGroup(String group) => ProfileInfo.fromJson({...raw, 'group': group});
 
   factory ProfileInfo.fromJson(Map<String, dynamic> j) => ProfileInfo(
-        id: j['id'] as String,
-        name: (j['name'] as String?)?.isNotEmpty == true ? j['name'] as String : '${j['server']}:${j['port']}',
-        protocol: j['protocol'] as String,
-        server: j['server'] as String,
-        port: j['port'] as int,
-        group: j['group'] as String? ?? defaultGroup,
-        raw: j,
-      );
+    id: j['id'] as String,
+    name: (j['name'] as String?)?.isNotEmpty ?? false ? j['name'] as String : '${j['server']}:${j['port']}',
+    protocol: j['protocol'] as String,
+    server: j['server'] as String,
+    port: j['port'] as int,
+    group: j['group'] as String? ?? defaultGroup,
+    raw: j,
+  );
 }
 
 /// How a connection should be made.
@@ -227,7 +227,15 @@ class BypassReport {
 
 /// One connection stage. [percent] runs 0-100.
 class ConnectProgress {
-  const ConnectProgress(this.stage, this.percent, {this.profile, this.detail, this.detailCode, this.detailN = 0, this.detailM = 0});
+  const ConnectProgress(
+    this.stage,
+    this.percent, {
+    this.profile,
+    this.detail,
+    this.detailCode,
+    this.detailN = 0,
+    this.detailM = 0,
+  });
 
   final String stage;
   final int percent;
@@ -244,14 +252,14 @@ class ConnectProgress {
   final int detailM;
 
   factory ConnectProgress.fromJson(Map<String, dynamic> j) => ConnectProgress(
-        j['stage'] as String,
-        (j['percent'] as num).toInt(),
-        profile: j['profile'] as String?,
-        detail: j['detail'] as String?,
-        detailCode: j['detail_code'] as String?,
-        detailN: (j['detail_n'] as num?)?.toInt() ?? 0,
-        detailM: (j['detail_m'] as num?)?.toInt() ?? 0,
-      );
+    j['stage'] as String,
+    (j['percent'] as num).toInt(),
+    profile: j['profile'] as String?,
+    detail: j['detail'] as String?,
+    detailCode: j['detail_code'] as String?,
+    detailN: (j['detail_n'] as num?)?.toInt() ?? 0,
+    detailM: (j['detail_m'] as num?)?.toInt() ?? 0,
+  );
 }
 
 /// An automatic switch made by the core.
@@ -281,14 +289,19 @@ class DataAmount {
 
 /// What the server in use has carried, sent with the state while connected.
 class UsageNow {
-  const UsageNow({required this.id, required this.date, this.today = const DataAmount(), this.total = const DataAmount()});
+  const UsageNow({
+    required this.id,
+    required this.date,
+    this.today = const DataAmount(),
+    this.total = const DataAmount(),
+  });
 
   factory UsageNow.fromJson(Map<String, dynamic> j) => UsageNow(
-        id: j['id'] as String,
-        date: j['date'] as String,
-        today: DataAmount.fromJson(j['today'] as Map<String, dynamic>?),
-        total: DataAmount.fromJson(j['total'] as Map<String, dynamic>?),
-      );
+    id: j['id'] as String,
+    date: j['date'] as String,
+    today: DataAmount.fromJson(j['today'] as Map<String, dynamic>?),
+    total: DataAmount.fromJson(j['total'] as Map<String, dynamic>?),
+  );
 
   /// The server: with "auto", the one the traffic goes through.
   final String id;
@@ -303,9 +316,9 @@ class UsageReport {
   const UsageReport([this.servers = const {}]);
 
   factory UsageReport.fromJson(Map<String, dynamic> j) => UsageReport({
-        for (final e in (j['servers'] as Map<String, dynamic>? ?? const {}).entries)
-          e.key: ServerUsage.fromJson(e.value as Map<String, dynamic>),
-      });
+    for (final e in (j['servers'] as Map<String, dynamic>? ?? const {}).entries)
+      e.key: ServerUsage.fromJson(e.value as Map<String, dynamic>),
+  });
 
   final Map<String, ServerUsage> servers;
 }
@@ -314,13 +327,13 @@ class ServerUsage {
   const ServerUsage({this.total = const DataAmount(), this.since, this.days = const {}});
 
   factory ServerUsage.fromJson(Map<String, dynamic> j) => ServerUsage(
-        total: DataAmount.fromJson(j['total'] as Map<String, dynamic>?),
-        since: DateTime.tryParse(j['since'] as String? ?? ''),
-        days: {
-          for (final e in (j['days'] as Map<String, dynamic>? ?? const {}).entries)
-            e.key: DataAmount.fromJson(e.value as Map<String, dynamic>).total,
-        },
-      );
+    total: DataAmount.fromJson(j['total'] as Map<String, dynamic>?),
+    since: DateTime.tryParse(j['since'] as String? ?? ''),
+    days: {
+      for (final e in (j['days'] as Map<String, dynamic>? ?? const {}).entries)
+        e.key: DataAmount.fromJson(e.value as Map<String, dynamic>).total,
+    },
+  );
 
   final DataAmount total;
   final DateTime? since;
@@ -351,11 +364,11 @@ class DataLimit {
   DataLimit pausedTill(DateTime t) => DataLimit(bytes: bytes, period: period, stop: stop, pausedUntil: t);
 
   Map<String, dynamic> toJson() => {
-        'bytes': bytes,
-        'period': period.name,
-        'action': stop ? 'stop' : 'warn',
-        if (pausedUntil != null) 'paused_until': pausedUntil!.toUtc().toIso8601String(),
-      };
+    'bytes': bytes,
+    'period': period.name,
+    'action': stop ? 'stop' : 'warn',
+    if (pausedUntil != null) 'paused_until': pausedUntil!.toUtc().toIso8601String(),
+  };
 
   /// Null when it is not a limit.
   static DataLimit? fromJson(Map<String, dynamic> j) {
@@ -442,22 +455,21 @@ class EngineState {
     int? downBps,
     int? upTotal,
     int? downTotal,
-  }) =>
-      EngineState(
-        status: status ?? this.status,
-        activeProfileId: activeProfileId ?? this.activeProfileId,
-        connectedSince: connectedSince ?? this.connectedSince,
-        error: error ?? this.error,
-        errorCode: errorCode ?? this.errorCode,
-        upBps: upBps ?? this.upBps,
-        downBps: downBps ?? this.downBps,
-        upTotal: upTotal ?? this.upTotal,
-        downTotal: downTotal ?? this.downTotal,
-        failover: failover,
-        progress: progress,
-        torPath: torPath,
-        usage: usage,
-      );
+  }) => EngineState(
+    status: status ?? this.status,
+    activeProfileId: activeProfileId ?? this.activeProfileId,
+    connectedSince: connectedSince ?? this.connectedSince,
+    error: error ?? this.error,
+    errorCode: errorCode ?? this.errorCode,
+    upBps: upBps ?? this.upBps,
+    downBps: downBps ?? this.downBps,
+    upTotal: upTotal ?? this.upTotal,
+    downTotal: downTotal ?? this.downTotal,
+    failover: failover,
+    progress: progress,
+    torPath: torPath,
+    usage: usage,
+  );
 }
 
 class ImportResult {
@@ -489,13 +501,13 @@ class SubscriptionInfo {
 
   /// The same figures with nothing verified: used when the provider's key changes or its clock was set back.
   SubscriptionInfo unsigned() => SubscriptionInfo(
-        upload: upload,
-        download: download,
-        total: total,
-        expire: expire,
-        updateIntervalHours: updateIntervalHours,
-        title: title,
-      );
+    upload: upload,
+    download: download,
+    total: total,
+    expire: expire,
+    updateIntervalHours: updateIntervalHours,
+    title: title,
+  );
 
   /// The answer carried a valid signature from the provider's key.
   final bool verified;
@@ -533,16 +545,16 @@ class SubscriptionInfo {
   }
 
   Map<String, dynamic> toJson() => {
-        'upload': upload,
-        'download': download,
-        'total': total,
-        if (expire != null) 'expire': expire!.millisecondsSinceEpoch ~/ 1000,
-        'update_interval_hours': updateIntervalHours,
-        'title': title,
-        if (verified) 'verified': true,
-        if (signedAt > 0) 'signed_at': signedAt,
-        if (protocolOrder.isNotEmpty) 'protocol_order': protocolOrder,
-      };
+    'upload': upload,
+    'download': download,
+    'total': total,
+    if (expire != null) 'expire': expire!.millisecondsSinceEpoch ~/ 1000,
+    'update_interval_hours': updateIntervalHours,
+    'title': title,
+    if (verified) 'verified': true,
+    if (signedAt > 0) 'signed_at': signedAt,
+    if (protocolOrder.isNotEmpty) 'protocol_order': protocolOrder,
+  };
 }
 
 class SubscriptionResult {
@@ -627,10 +639,10 @@ class ResolverScanResult {
   bool get works => ms > 0;
 
   factory ResolverScanResult.fromJson(Map<String, dynamic> j) => ResolverScanResult(
-        resolver: j['resolver'] as String,
-        ms: (j['ms'] as num?)?.toInt() ?? 0,
-        error: j['error'] as String? ?? '',
-      );
+    resolver: j['resolver'] as String,
+    ms: (j['ms'] as num?)?.toInt() ?? 0,
+    error: j['error'] as String? ?? '',
+  );
 }
 
 /// A weakness of a protocol or setting the user should know about: easy to recognise, not encrypted, slow.

@@ -10,9 +10,9 @@ import '../../state/country_zones.dart';
 import '../../state/ipdb_state.dart';
 import '../../state/providers.dart';
 import '../insets.dart';
+import '../layout.dart';
 import '../widgets/country_flag.dart';
 import 'ipdb_screen.dart';
-import '../layout.dart';
 
 /// Chooses the countries whose address ranges go around the VPN. A country's ranges come from the
 /// offline country database when it is installed, and otherwise from a small list downloaded for each
@@ -61,20 +61,21 @@ class _BypassCountriesScreenState extends ConsumerState<BypassCountriesScreen> {
     final serverCountry = server == null ? null : ref.watch(profileCountryProvider)(server);
 
     final query = _query.trim().toLowerCase();
-    final shown = [
-      for (final code in countryNames.keys)
-        if (!hasDb || (counts[code] ?? 0) > 0 || chosen.contains(code))
-          if (query.isEmpty ||
-              code.toLowerCase() == query ||
-              context.countryName(code).toLowerCase().contains(query) ||
-              (countryNames[code] ?? '').toLowerCase().contains(query))
-            code,
-    ]..sort((a, b) {
-        // Chosen ones first, then by name in the app's language.
-        final ca = chosen.contains(a), cb = chosen.contains(b);
-        if (ca != cb) return ca ? -1 : 1;
-        return context.countryName(a).compareTo(context.countryName(b));
-      });
+    final shown =
+        [
+          for (final code in countryNames.keys)
+            if (!hasDb || (counts[code] ?? 0) > 0 || chosen.contains(code))
+              if (query.isEmpty ||
+                  code.toLowerCase() == query ||
+                  context.countryName(code).toLowerCase().contains(query) ||
+                  (countryNames[code] ?? '').toLowerCase().contains(query))
+                code,
+        ]..sort((a, b) {
+          // Chosen ones first, then by name in the app's language.
+          final ca = chosen.contains(a), cb = chosen.contains(b);
+          if (ca != cb) return ca ? -1 : 1;
+          return context.countryName(a).compareTo(context.countryName(b));
+        });
 
     String? status(String code) {
       if (hasDb) {
@@ -160,14 +161,16 @@ class _BypassCountriesScreenState extends ConsumerState<BypassCountriesScreen> {
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                if (text != null)
-                                  Text(text, style: failed ? TextStyle(color: scheme.error) : null),
+                                if (text != null) Text(text, style: failed ? TextStyle(color: scheme.error) : null),
                                 if (here) Text(l.bypassCountriesYourServer, style: TextStyle(color: scheme.tertiary)),
                               ],
                             ),
                       trailing: !hasDb && zone?.status == ZoneStatus.loading
                           ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                          : Checkbox(value: on, onChanged: (v) => _toggle(code, v ?? false, hasDb: hasDb)),
+                          : Checkbox(
+                              value: on,
+                              onChanged: (v) => _toggle(code, v ?? false, hasDb: hasDb),
+                            ),
                       // A ticked country whose list failed is tried again by tapping it.
                       onTap: () => failed && on
                           ? ref.read(countryZonesProvider.notifier).ensure(code)

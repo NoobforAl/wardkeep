@@ -50,7 +50,12 @@ class _FakeSystemNotifications extends SystemNotifications {
   Future<void> start(void Function(String conn) openLogs) async {}
 
   @override
-  Future<void> show({required String title, required String body, required String conn, bool connection = false}) async {
+  Future<void> show({
+    required String title,
+    required String body,
+    required String conn,
+    bool connection = false,
+  }) async {
     shown.add((title, body, conn));
     this.connection.add(connection);
   }
@@ -157,7 +162,9 @@ void main() {
       ..add(LogRecord(time: DateTime.now(), level: 'info', source: 'core', msg: 'step 2/6: Preparing configuration'))
       ..add(flow('before'))
       ..add(flow('bridge timed out', level: 'warn'))
-      ..add(LogRecord(time: DateTime.now(), level: 'info', source: 'core', msg: 'connected in 2.8s: 5 steps, 0 retries'));
+      ..add(
+        LogRecord(time: DateTime.now(), level: 'info', source: 'core', msg: 'connected in 2.8s: 5 steps, 0 retries'),
+      );
     for (var i = 0; i < LogsController.maxRecords * 3; i++) {
       engine.records.add(flow('chatter $i', level: i.isEven ? 'debug' : 'info'));
     }
@@ -179,14 +186,16 @@ void main() {
 
   testWidgets('the log page says how many records were dropped', (tester) async {
     final engine = _LogEngine();
-    await tester.pumpWidget(ProviderScope(
-      overrides: [engineProvider.overrideWithValue(engine)],
-      child: const MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: LogsScreen(),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [engineProvider.overrideWithValue(engine)],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LogsScreen(),
+        ),
       ),
-    ));
+    );
     final l = await AppLocalizations.delegate.load(const Locale('en'));
     engine.records.add(flow('first'));
     await tester.pump(LogsController.publishEvery * 2);
@@ -242,24 +251,32 @@ void main() {
     test('a level still running is sent again at start; one that ran out is off', () async {
       final future = DateTime.now().toUtc().add(const Duration(hours: 3)).toIso8601String();
       final engine = _LogEngine();
-      final container = ProviderContainer(overrides: [
-        engineProvider.overrideWithValue(engine),
-        storeProvider.overrideWithValue(AppStore.memory({
-          'settings': {'log_level': 'trace', 'log_until': future},
-        })),
-      ]);
+      final container = ProviderContainer(
+        overrides: [
+          engineProvider.overrideWithValue(engine),
+          storeProvider.overrideWithValue(
+            AppStore.memory({
+              'settings': {'log_level': 'trace', 'log_until': future},
+            }),
+          ),
+        ],
+      );
       addTearDown(container.dispose);
       expect(container.read(settingsProvider).logLevel, 'trace');
       await Future<void>.delayed(Duration.zero);
       expect(engine.loggingCalls.single.$1, 'trace');
 
       final expiredEngine = _LogEngine();
-      final expired = ProviderContainer(overrides: [
-        engineProvider.overrideWithValue(expiredEngine),
-        storeProvider.overrideWithValue(AppStore.memory({
-          'settings': {'log_level': 'trace', 'log_until': '2020-01-01T00:00:00Z', 'notify_os': false},
-        })),
-      ]);
+      final expired = ProviderContainer(
+        overrides: [
+          engineProvider.overrideWithValue(expiredEngine),
+          storeProvider.overrideWithValue(
+            AppStore.memory({
+              'settings': {'log_level': 'trace', 'log_until': '2020-01-01T00:00:00Z', 'notify_os': false},
+            }),
+          ),
+        ],
+      );
       addTearDown(expired.dispose);
       expect(expired.read(settingsProvider).logLevel, '');
       // The old "system notifications" switch was off: the one switch that replaced both stays off.
@@ -271,17 +288,23 @@ void main() {
 
   testWidgets('the settings page warns, then sends the level chosen', (tester) async {
     final engine = _LogEngine();
-    await tester.pumpWidget(ProviderScope(
-      overrides: [engineProvider.overrideWithValue(engine)],
-      child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const SettingsScreen(),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [engineProvider.overrideWithValue(engine)],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SettingsScreen(),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     final l = await AppLocalizations.delegate.load(const Locale('en'));
-    await tester.scrollUntilVisible(find.byKey(const Key('debug-logging')), 200, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('debug-logging')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(find.byKey(const Key('debug-logging')));
     await tester.pumpAndSettle();
     // The core's own level is shown under the setting.
@@ -313,10 +336,12 @@ void main() {
         // The log event goes out before the logging.get answer, and only then: `logs` is a broadcast stream, so
         // an event sent before the test listens would be dropped (it raced the subscription on a fast runner).
         if (request['method'] == 'logging.get') {
-          client.write('${jsonEncode({
-            'event': 'log',
-            'data': {'time': '2026-10-29T01:02:03.456Z', 'level': 'error', 'source': 'core', 'message': 'old core', 'conn': 'c1'},
-          })}\n');
+          client.write(
+            '${jsonEncode({
+              'event': 'log',
+              'data': {'time': '2026-10-29T01:02:03.456Z', 'level': 'error', 'source': 'core', 'message': 'old core', 'conn': 'c1'},
+            })}\n',
+          );
         }
         client.write('${jsonEncode({'id': request['id'], 'result': result})}\n');
       });
@@ -340,24 +365,31 @@ void main() {
   });
 
   group('failures nothing handled', () {
-    Future<(_LogEngine, _FakeSystemNotifications, AppStore)> pumpApp(WidgetTester tester, {Map<String, dynamic>? settings}) async {
+    Future<(_LogEngine, _FakeSystemNotifications, AppStore)> pumpApp(
+      WidgetTester tester, {
+      Map<String, dynamic>? settings,
+    }) async {
       final engine = _LogEngine();
       final notifications = _FakeSystemNotifications();
       final store = AppStore.memory({'onboarded': true, 'settings': ?settings});
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          storeProvider.overrideWithValue(store),
-          engineProvider.overrideWithValue(engine),
-          systemNotificationsProvider.overrideWithValue(notifications),
-        ],
-        child: const WardkeepApp(),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            storeProvider.overrideWithValue(store),
+            engineProvider.overrideWithValue(engine),
+            systemNotificationsProvider.overrideWithValue(notifications),
+          ],
+          child: const WardkeepApp(),
+        ),
+      );
       await tester.pump();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       return (engine, notifications, store);
     }
 
-    testWidgets('are told once per connection and code, with "View logs" opening that connection\'s log', (tester) async {
+    testWidgets('are told once per connection and code, with "View logs" opening that connection\'s log', (
+      tester,
+    ) async {
       final (engine, notifications, _) = await pumpApp(tester);
       final l = await AppLocalizations.delegate.load(const Locale('en'));
 
@@ -399,34 +431,42 @@ void main() {
       expect(find.textContaining('bootstrap stalled', findRichText: true), findsWidgets);
       expect(find.textContaining('other attempt', findRichText: true), findsNothing);
       // Clearing the filter shows every record.
-      await tester.tap(find.descendant(of: find.byKey(const Key('logs-conn-filter')), matching: find.byType(Icon)).last);
+      await tester.tap(
+        find.descendant(of: find.byKey(const Key('logs-conn-filter')), matching: find.byType(Icon)).last,
+      );
       await tester.pumpAndSettle();
       expect(find.textContaining('other attempt', findRichText: true), findsOneWidget);
     });
 
-    testWidgets('a failure of the connection is marked as one (Android leaves it to "Connection lost")', (tester) async {
+    testWidgets('a failure of the connection is marked as one (Android leaves it to "Connection lost")', (
+      tester,
+    ) async {
       final (engine, notifications, _) = await pumpApp(tester);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
       // A running connection that fell to the error state (op connect, from the attempt it belongs to).
-      engine.records.add(LogRecord.fromJson({
-        'level': 'error',
-        'source': 'core',
-        'msg': 'the connection failed: the server did not answer in time',
-        'op': 'connect',
-        'conn': 'c1',
-        'code': 'TIMEOUT',
-        'notify': true,
-      }));
+      engine.records.add(
+        LogRecord.fromJson({
+          'level': 'error',
+          'source': 'core',
+          'msg': 'the connection failed: the server did not answer in time',
+          'op': 'connect',
+          'conn': 'c1',
+          'code': 'TIMEOUT',
+          'notify': true,
+        }),
+      );
       // Something else that failed with nothing to handle it.
-      engine.records.add(LogRecord.fromJson({
-        'level': 'fatal',
-        'source': 'core',
-        'msg': 'panic: boom',
-        'op': 'subscription',
-        'code': 'PANIC',
-        'notify': true,
-      }));
+      engine.records.add(
+        LogRecord.fromJson({
+          'level': 'fatal',
+          'source': 'core',
+          'msg': 'panic: boom',
+          'op': 'subscription',
+          'code': 'PANIC',
+          'notify': true,
+        }),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(notifications.shown.map((n) => n.$3), ['c1', '']);

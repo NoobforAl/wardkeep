@@ -50,15 +50,10 @@ class TrayEntry {
   const TrayEntry.item(this.label, {this.key, this.checked = false, this.enabled = true}) : children = null;
 
   const TrayEntry.submenu(this.label, List<TrayEntry> this.children, {this.enabled = true})
-      : key = null,
-        checked = false;
+    : key = null,
+      checked = false;
 
-  const TrayEntry.separator()
-      : label = '',
-        key = null,
-        checked = false,
-        enabled = false,
-        children = null;
+  const TrayEntry.separator() : label = '', key = null, checked = false, enabled = false, children = null;
 
   final String label;
   final String? key;
@@ -73,12 +68,12 @@ class TrayEntry {
   bool get isSeparator => label.isEmpty && key == null && children == null;
 
   Map<String, Object?> toJson() => {
-        'label': label,
-        if (key != null) 'key': key,
-        if (checked) 'checked': true,
-        if (!enabled) 'enabled': false,
-        if (children != null) 'children': [for (final c in children!) c.toJson()],
-      };
+    'label': label,
+    if (key != null) 'key': key,
+    if (checked) 'checked': true,
+    if (!enabled) 'enabled': false,
+    if (children != null) 'children': [for (final c in children!) c.toJson()],
+  };
 
   @override
   String toString() => toJson().toString();

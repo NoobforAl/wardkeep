@@ -31,7 +31,13 @@ enum IpDbPhase {
 
 /// What an installed database is.
 class IpDbInfo {
-  const IpDbInfo({required this.version, required this.builtAt, required this.v4, required this.v6, required this.bytes});
+  const IpDbInfo({
+    required this.version,
+    required this.builtAt,
+    required this.v4,
+    required this.v6,
+    required this.bytes,
+  });
 
   final String version;
   final DateTime builtAt;
@@ -101,7 +107,10 @@ final ipDbDirProvider = Provider<Future<Directory> Function()>((ref) {
 });
 
 /// Makes the downloader for a folder (replaced in tests, which download from a local server).
-final ipDbDownloaderProvider = Provider<IpDbDownloader Function(Directory)>((ref) => (dir) => IpDbDownloader(dir: dir));
+final ipDbDownloaderProvider = Provider<IpDbDownloader Function(Directory)>(
+  (ref) =>
+      (dir) => IpDbDownloader(dir: dir),
+);
 
 /// Runs the optional offline IP → country database: download (resumable), build, load, delete.
 class IpDbController extends Notifier<IpDbState> {
@@ -159,7 +168,13 @@ class IpDbController extends Notifier<IpDbState> {
       if (!ref.mounted) return;
       state = state.copyWith(phase: IpDbPhase.preparing);
       final built = await downloader.build(_bin(dir).path);
-      final info = IpDbInfo(version: version, builtAt: DateTime.now(), v4: built.v4Ranges, v6: built.v6Ranges, bytes: built.bytes);
+      final info = IpDbInfo(
+        version: version,
+        builtAt: DateTime.now(),
+        v4: built.v4Ranges,
+        v6: built.v6Ranges,
+        bytes: built.bytes,
+      );
       await _meta(dir).writeAsString(jsonEncode(info.toJson()));
       final db = IpCountryDb.fromBytes(await _bin(dir).readAsBytes());
       if (!ref.mounted) return;

@@ -43,8 +43,7 @@ class _SplitTunnelScreenState extends ConsumerState<SplitTunnelScreen> {
   String _query = '';
   bool _showSystem = false;
 
-  void _setMode(String mode) =>
-      ref.read(settingsProvider.notifier).update((s) => s.copyWith(splitMode: mode));
+  void _setMode(String mode) => ref.read(settingsProvider.notifier).update((s) => s.copyWith(splitMode: mode));
 
   void _toggle(String package, bool on) {
     ref.read(settingsProvider.notifier).update((settings) {
@@ -88,9 +87,8 @@ class _SplitTunnelScreenState extends ConsumerState<SplitTunnelScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Text(
               switch (settings.splitMode) {
-                'include' => selected.isEmpty
-                    ? context.l10n.splitHelpOnlyNone
-                    : context.l10n.splitHelpOnly(selected.length),
+                'include' =>
+                  selected.isEmpty ? context.l10n.splitHelpOnlyNone : context.l10n.splitHelpOnly(selected.length),
                 'exclude' => context.l10n.splitHelpBypass(selected.length),
                 _ => context.l10n.splitHelpOffMode,
               },
@@ -122,14 +120,17 @@ class _SplitTunnelScreenState extends ConsumerState<SplitTunnelScreen> {
                 builder: (context, snap) {
                   if (snap.hasError) return Center(child: Text(context.l10n.couldNotListApps('${snap.error}')));
                   if (!snap.hasData) return const Center(child: CircularProgressIndicator());
-                  final apps = snap.data!.where((app) {
-                    if (!_showSystem && app.system && !selected.contains(app.package)) return false;
-                    return _query.isEmpty ||
-                        app.label.toLowerCase().contains(_query) ||
-                        app.package.toLowerCase().contains(_query);
-                  }).toList()
-                    // Selected apps first.
-                    ..sort((a, b) => (selected.contains(b.package) ? 1 : 0) - (selected.contains(a.package) ? 1 : 0));
+                  final apps =
+                      snap.data!.where((app) {
+                          if (!_showSystem && app.system && !selected.contains(app.package)) return false;
+                          return _query.isEmpty ||
+                              app.label.toLowerCase().contains(_query) ||
+                              app.package.toLowerCase().contains(_query);
+                        }).toList()
+                        // Selected apps first.
+                        ..sort(
+                          (a, b) => (selected.contains(b.package) ? 1 : 0) - (selected.contains(a.package) ? 1 : 0),
+                        );
                   return ListView.builder(
                     itemCount: apps.length,
                     itemBuilder: (context, i) {
@@ -165,9 +166,8 @@ class _AppIcon extends StatelessWidget {
       height: 40,
       child: FutureBuilder<Uint8List?>(
         future: AndroidApps.icon(package),
-        builder: (context, snap) => snap.data == null
-            ? const Icon(Icons.android)
-            : Image.memory(snap.data!, gaplessPlayback: true),
+        builder: (context, snap) =>
+            snap.data == null ? const Icon(Icons.android) : Image.memory(snap.data!, gaplessPlayback: true),
       ),
     );
   }

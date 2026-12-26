@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/ipdb.dart';
 import '../../state/ipdb_state.dart';
+import '../motion.dart';
 import '../theme.dart';
 
 /// "12.3 MB"
@@ -42,7 +42,8 @@ class IpDbScreen extends ConsumerWidget {
 
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final l = context.l10n;
-    final ok = await showDialog<bool>(animationStyle: softAnimation, 
+    final ok = await showDialog<bool>(
+      animationStyle: softAnimation,
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l.ipdbDeleteTitle),
@@ -56,7 +57,7 @@ class IpDbScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (ok == true) await ref.read(ipDbProvider.notifier).delete();
+    if (ok ?? false) await ref.read(ipDbProvider.notifier).delete();
   }
 
   @override
@@ -282,7 +283,10 @@ class _Stats extends StatelessWidget {
       spacing: 18,
       runSpacing: 6,
       children: [
-        cell(Icons.downloading_rounded, '${formatBytes(progress.overallReceived)} / ${formatBytes(progress.overallTotal)}'),
+        cell(
+          Icons.downloading_rounded,
+          '${formatBytes(progress.overallReceived)} / ${formatBytes(progress.overallTotal)}',
+        ),
         if (progress.bytesPerSecond > 1) cell(Icons.speed_rounded, '${formatBytes(progress.bytesPerSecond.round())}/s'),
         if (left != null) cell(Icons.timer_outlined, l.ipdbLeft(formatClock(left))),
       ],
@@ -372,7 +376,13 @@ class _Dot extends StatelessWidget {
             child: mark == 2
                 ? Icon(Icons.check_rounded, size: 16, color: color)
                 : (mark == 1
-                      ? Center(child: Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: color)))
+                      ? Center(
+                          child: Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+                          ),
+                        )
                       : null),
           ),
           const SizedBox(height: 6),
@@ -468,7 +478,8 @@ class _RingState extends State<_Ring> with SingleTickerProviderStateMixin {
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
-          if (paused || failed) Icon(paused ? Icons.pause_rounded : Icons.priority_high_rounded, size: 20, color: color),
+          if (paused || failed)
+            Icon(paused ? Icons.pause_rounded : Icons.priority_high_rounded, size: 20, color: color),
         ],
       );
     }
@@ -503,7 +514,14 @@ class _RingState extends State<_Ring> with SingleTickerProviderStateMixin {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.fraction, required this.spin, required this.color, required this.track, required this.dim, required this.glow});
+  _RingPainter({
+    required this.fraction,
+    required this.spin,
+    required this.color,
+    required this.track,
+    required this.dim,
+    required this.glow,
+  });
 
   final double fraction;
 

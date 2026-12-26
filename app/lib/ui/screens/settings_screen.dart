@@ -1,16 +1,17 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../engine/engine.dart';
 import '../../l10n/l10n.dart';
-import '../../state/providers.dart';
 import '../../state/ipdb_state.dart';
+import '../../state/providers.dart';
 import '../insets.dart';
+import '../layout.dart';
+import '../motion.dart';
 import '../widgets/ltr_text.dart';
 import '../widgets/notice.dart';
 import 'bypass_screen.dart';
@@ -21,7 +22,6 @@ import 'network_tiles.dart';
 import 'privacy_screen.dart';
 import 'profiles_screen.dart';
 import 'split_tunnel_screen.dart';
-import '../layout.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -287,7 +287,8 @@ String _loggingSummary(BuildContext context, SettingsState settings, LoggingMode
 /// "Debug logging": off or a level, with what it costs said first.
 Future<void> _pickLogLevel(BuildContext context, WidgetRef ref, String current) async {
   final l = context.l10n;
-  final picked = await showDialog<String>(animationStyle: softAnimation,
+  final picked = await showDialog<String>(
+    animationStyle: softAnimation,
     context: context,
     builder: (context) => SimpleDialog(
       title: Text(l.debugLogging),
@@ -315,7 +316,8 @@ Future<void> _pickLogLevel(BuildContext context, WidgetRef ref, String current) 
 /// The language of the app: the system's, or one of the translations (each shown in its own language).
 Future<void> _pickLanguage(BuildContext context, WidgetRef ref, String current) async {
   final l = context.l10n;
-  final picked = await showDialog<String>(animationStyle: softAnimation, 
+  final picked = await showDialog<String>(
+    animationStyle: softAnimation,
     context: context,
     builder: (context) => SimpleDialog(
       title: Text(l.language),

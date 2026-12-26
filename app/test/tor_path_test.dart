@@ -21,7 +21,10 @@ Future<MockEngine> _connect(WidgetTester tester, String protocol, List<TorHop> p
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [storeProvider.overrideWithValue(AppStore.memory(_data(protocol))), engineProvider.overrideWithValue(engine)],
+      overrides: [
+        storeProvider.overrideWithValue(AppStore.memory(_data(protocol))),
+        engineProvider.overrideWithValue(engine),
+      ],
       child: const WardkeepApp(),
     ),
   );
@@ -70,7 +73,9 @@ void main() {
     await _finish(tester, engine);
   });
 
-  testWidgets('a bridge behind Snowflake is hidden, not unknown, and touching a relay says what it knows', (tester) async {
+  testWidgets('a bridge behind Snowflake is hidden, not unknown, and touching a relay says what it knows', (
+    tester,
+  ) async {
     final engine = await _connect(tester, 'tor', const [
       TorHop(role: 'bridge'),
       TorHop(role: 'middle', country: 'LT'),

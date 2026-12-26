@@ -75,15 +75,33 @@ void main() {
     const start = Rect.fromLTRB(100, 100, 600, 900);
 
     test('each side moves only itself, the opposite side stays', () {
-      expect(resizedBounds(start, const ResizeSides(right: true), const Offset(50, 999)), const Rect.fromLTRB(100, 100, 650, 900));
-      expect(resizedBounds(start, const ResizeSides(left: true), const Offset(-30, 999)), const Rect.fromLTRB(70, 100, 600, 900));
-      expect(resizedBounds(start, const ResizeSides(bottom: true), const Offset(999, 40)), const Rect.fromLTRB(100, 100, 600, 940));
-      expect(resizedBounds(start, const ResizeSides(top: true), const Offset(999, -20)), const Rect.fromLTRB(100, 80, 600, 900));
+      expect(
+        resizedBounds(start, const ResizeSides(right: true), const Offset(50, 999)),
+        const Rect.fromLTRB(100, 100, 650, 900),
+      );
+      expect(
+        resizedBounds(start, const ResizeSides(left: true), const Offset(-30, 999)),
+        const Rect.fromLTRB(70, 100, 600, 900),
+      );
+      expect(
+        resizedBounds(start, const ResizeSides(bottom: true), const Offset(999, 40)),
+        const Rect.fromLTRB(100, 100, 600, 940),
+      );
+      expect(
+        resizedBounds(start, const ResizeSides(top: true), const Offset(999, -20)),
+        const Rect.fromLTRB(100, 80, 600, 900),
+      );
     });
 
     test('a corner moves both of its sides', () {
-      expect(resizedBounds(start, const ResizeSides(bottom: true, right: true), const Offset(10, 20)), const Rect.fromLTRB(100, 100, 610, 920));
-      expect(resizedBounds(start, const ResizeSides(top: true, left: true), const Offset(10, 20)), const Rect.fromLTRB(110, 120, 600, 900));
+      expect(
+        resizedBounds(start, const ResizeSides(bottom: true, right: true), const Offset(10, 20)),
+        const Rect.fromLTRB(100, 100, 610, 920),
+      );
+      expect(
+        resizedBounds(start, const ResizeSides(top: true, left: true), const Offset(10, 20)),
+        const Rect.fromLTRB(110, 120, 600, 900),
+      );
     });
 
     test('never smaller than the minimum, and the dragged side stops while the other stays put', () {
@@ -96,7 +114,10 @@ void main() {
     });
 
     test('no movement changes nothing', () {
-      expect(resizedBounds(start, const ResizeSides(left: true, top: true, right: true, bottom: true), Offset.zero), start);
+      expect(
+        resizedBounds(start, const ResizeSides(left: true, top: true, right: true, bottom: true), Offset.zero),
+        start,
+      );
     });
   });
 }

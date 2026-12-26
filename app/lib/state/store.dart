@@ -10,9 +10,7 @@ class AppStore {
   AppStore._(this._file, this.data);
 
   /// In-memory store for tests.
-  AppStore.memory([Map<String, dynamic>? data])
-      : _file = null,
-        data = data ?? {};
+  AppStore.memory([Map<String, dynamic>? data]) : _file = null, data = data ?? {};
 
   final File? _file;
   final Map<String, dynamic> data;

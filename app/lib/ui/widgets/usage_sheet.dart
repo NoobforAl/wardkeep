@@ -122,13 +122,20 @@ class UsageCard extends ConsumerWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleSmall?.copyWith(letterSpacing: 0, fontWeight: FontWeight.w600, fontFeatures: _tabular),
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        letterSpacing: 0,
+                        fontWeight: FontWeight.w600,
+                        fontFeatures: _tabular,
+                      ),
                     ),
                     Text(
                       detail,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: _tabular),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        fontFeatures: _tabular,
+                      ),
                     ),
                   ],
                 ),
@@ -140,7 +147,9 @@ class UsageCard extends ConsumerWidget {
                   child: SizedBox(
                     width: 54,
                     height: 30,
-                    child: CustomPaint(painter: _BarsPainter(_lastDays(usage, 7, now), scheme.primary, scheme.outlineVariant)),
+                    child: CustomPaint(
+                      painter: _BarsPainter(_lastDays(usage, 7, now), scheme.primary, scheme.outlineVariant),
+                    ),
                   ),
                 ),
               ],
@@ -158,8 +167,9 @@ String _size(BuildContext context, int bytes) =>
 
 const _tabular = [FontFeature.tabularFigures()];
 
-List<int> _lastDays(ProfileUsage usage, int count, DateTime now) =>
-    [for (var i = count - 1; i >= 0; i--) usage.onDay(DateTime(now.year, now.month, now.day - i))];
+List<int> _lastDays(ProfileUsage usage, int count, DateTime now) => [
+  for (var i = count - 1; i >= 0; i--) usage.onDay(DateTime(now.year, now.month, now.day - i)),
+];
 
 /// The share of an allowance as a ring with an icon or the percent in it; without an allowance a quiet ring.
 class UsageRing extends StatelessWidget {
@@ -199,7 +209,10 @@ class UsageRing extends StatelessWidget {
           child: child,
         ),
         child: Center(
-          child: Padding(padding: EdgeInsets.all(size * 0.17), child: FittedBox(fit: BoxFit.scaleDown, child: inner)),
+          child: Padding(
+            padding: EdgeInsets.all(size * 0.17),
+            child: FittedBox(fit: BoxFit.scaleDown, child: inner),
+          ),
         ),
       ),
     );
@@ -491,7 +504,12 @@ class _Stats extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
-                    Expanded(child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                    ),
                     const SizedBox(width: 12),
                     Text(value, style: theme.textTheme.titleMedium),
                   ],
@@ -504,7 +522,9 @@ class _Stats extends StatelessWidget {
         children: [
           for (final (i, (label, value)) in figures.indexed) ...[
             if (i > 0) const SizedBox(width: 8),
-            Expanded(child: _Stat(label: label, value: value)),
+            Expanded(
+              child: _Stat(label: label, value: value),
+            ),
           ],
         ],
       );
@@ -522,11 +542,19 @@ class _Stat extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(14),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
           const SizedBox(height: 4),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -575,7 +603,8 @@ class _DaysChartState extends State<_DaysChart> {
     final small = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
     String name(int i) => i == _DaysChart.days - 1 ? l.usageToday : dates.formatShortMonthDay(_day(i));
     return Semantics(
-      label: '${l.usageLastDays(_DaysChart.days)}: '
+      label:
+          '${l.usageLastDays(_DaysChart.days)}: '
           '${[for (var i = 0; i < values.length; i++) '${name(i)} ${_size(context, values[i])}'].join(', ')}',
       excludeSemantics: true,
       child: Column(
@@ -583,9 +612,19 @@ class _DaysChartState extends State<_DaysChart> {
         children: [
           Row(
             children: [
-              Expanded(child: Text(l.usageLastDays(_DaysChart.days), style: theme.textTheme.titleSmall, overflow: TextOverflow.ellipsis)),
+              Expanded(
+                child: Text(
+                  l.usageLastDays(_DaysChart.days),
+                  style: theme.textTheme.titleSmall,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               const SizedBox(width: 12),
-              Text('${name(shown)}: ${_size(context, values[shown])}', key: const Key('usage-day'), style: small?.copyWith(fontFeatures: _tabular)),
+              Text(
+                '${name(shown)}: ${_size(context, values[shown])}',
+                key: const Key('usage-day'),
+                style: small?.copyWith(fontFeatures: _tabular),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -642,7 +681,13 @@ Future<bool> confirmOverLimit(BuildContext context, WidgetRef ref, ProfileInfo p
     builder: (context) => AlertDialog(
       icon: const Icon(Icons.data_usage_rounded),
       title: Text(l.limitReached),
-      content: Text(l.limitReachedText(profile.name, _size(context, usage!.inPeriod(limit!.period, now)), _size(context, limit.bytes))),
+      content: Text(
+        l.limitReachedText(
+          profile.name,
+          _size(context, usage!.inPeriod(limit!.period, now)),
+          _size(context, limit.bytes),
+        ),
+      ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.actionCancel)),
         TextButton(onPressed: () => Navigator.pop(context, 'change'), child: Text(l.limitChange)),
@@ -669,7 +714,11 @@ Future<void> showLimitEditor(BuildContext context, ProfileInfo profile) => showD
 double? parseAmount(String text) {
   final plain = text.trim().replaceAll(RegExp('[,٫]'), '.').replaceAllMapped(RegExp('[٠-٩۰-۹०-९]'), (m) {
     final c = m[0]!.codeUnitAt(0);
-    return '${c - (c >= 0x966 ? 0x966 : c >= 0x6F0 ? 0x6F0 : 0x660)}';
+    return '${c - (c >= 0x966
+            ? 0x966
+            : c >= 0x6F0
+            ? 0x6F0
+            : 0x660)}';
   });
   final value = double.tryParse(plain);
   return value == null || !value.isFinite || value <= 0 ? null : value;
@@ -734,12 +783,19 @@ class _LimitEditorState extends ConsumerState<_LimitEditor> {
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               onChanged: (_) => _bad ? setState(() => _bad = false) : null,
               onSubmitted: (_) => _save(),
-              decoration: InputDecoration(labelText: l.limitAmount, errorText: _bad ? l.limitBadAmount : null, errorMaxLines: 3),
+              decoration: InputDecoration(
+                labelText: l.limitAmount,
+                errorText: _bad ? l.limitBadAmount : null,
+                errorMaxLines: 3,
+              ),
             ),
             const SizedBox(height: 12),
             SegmentedButton<int>(
               showSelectedIcon: false,
-              segments: const [ButtonSegment(value: _mb, label: Text('MB')), ButtonSegment(value: _gb, label: Text('GB'))],
+              segments: const [
+                ButtonSegment(value: _mb, label: Text('MB')),
+                ButtonSegment(value: _gb, label: Text('GB')),
+              ],
               selected: {_unit},
               onSelectionChanged: (s) => setState(() => _unit = s.first),
             ),
@@ -767,7 +823,12 @@ class _LimitEditorState extends ConsumerState<_LimitEditor> {
                     title: Text(l.limitStop),
                     subtitle: Text(l.limitStopHint),
                   ),
-                  RadioListTile<bool>(contentPadding: EdgeInsets.zero, horizontalTitleGap: 4, value: false, title: Text(l.limitWarn)),
+                  RadioListTile<bool>(
+                    contentPadding: EdgeInsets.zero,
+                    horizontalTitleGap: 4,
+                    value: false,
+                    title: Text(l.limitWarn),
+                  ),
                 ],
               ),
             ),

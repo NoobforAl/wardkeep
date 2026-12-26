@@ -56,17 +56,34 @@ Future<(MockEngine, AppStore)> _open(
     'limits': limits,
     'selected': ?selected,
     'subscriptions': [
-      if (info != null) {'id': 's', 'name': 'Provider', 'url': 'https://p.example/s', 'info': info, 'updated_at': now.toIso8601String()},
+      if (info != null)
+        {
+          'id': 's',
+          'name': 'Provider',
+          'url': 'https://p.example/s',
+          'info': info,
+          'updated_at': now.toIso8601String(),
+        },
     ],
     'profiles': [
-      {'id': 'a', 'name': 'Frankfurt, a rather long server name', 'protocol': 'trojan', 'server': 'a.example.com', 'port': 443, 'password': 'pw', if (info != null) 'group': 's'},
+      {
+        'id': 'a',
+        'name': 'Frankfurt, a rather long server name',
+        'protocol': 'trojan',
+        'server': 'a.example.com',
+        'port': 443,
+        'password': 'pw',
+        if (info != null) 'group': 's',
+      },
       {'id': 'b', 'name': 'Tokyo', 'protocol': 'trojan', 'server': 'b.example.com', 'port': 443, 'password': 'pw'},
     ],
   });
-  await tester.pumpWidget(ProviderScope(
-    overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(engine)],
-    child: const WardkeepApp(),
-  ));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(engine)],
+      child: const WardkeepApp(),
+    ),
+  );
   await tester.pumpAndSettle();
   return (engine, store);
 }
@@ -81,8 +98,19 @@ final _card = find.byKey(const Key('usage-card'));
 void main() {
   setUpAll(() async {
     for (final (family, files) in [
-      ('Inter', [for (final w in [400, 500, 600, 700]) 'assets/fonts/Inter-$w.ttf']),
-      ('Vazirmatn', [for (final f in Directory('assets/fonts').listSync()) if (f.path.contains('Vazirmatn') && f.path.endsWith('.ttf')) f.path]),
+      (
+        'Inter',
+        [
+          for (final w in [400, 500, 600, 700]) 'assets/fonts/Inter-$w.ttf',
+        ],
+      ),
+      (
+        'Vazirmatn',
+        [
+          for (final f in Directory('assets/fonts').listSync())
+            if (f.path.contains('Vazirmatn') && f.path.endsWith('.ttf')) f.path,
+        ],
+      ),
     ]) {
       final loader = FontLoader(family);
       for (final f in files) {

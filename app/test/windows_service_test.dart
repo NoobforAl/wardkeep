@@ -15,7 +15,14 @@ void main() {
   final sep = Platform.pathSeparator;
 
   ProfileInfo profile(Map<String, dynamic> j) => ProfileInfo.fromJson(j);
-  final tor = profile({'id': 'tor1', 'name': 'Tor', 'protocol': 'tor', 'server': '', 'port': 0, 'tor': <String, dynamic>{}});
+  final tor = profile({
+    'id': 'tor1',
+    'name': 'Tor',
+    'protocol': 'tor',
+    'server': '',
+    'port': 0,
+    'tor': <String, dynamic>{},
+  });
 
   test('the service control file is in ProgramData, in a directory of its own', () {
     expect(DaemonEngine.serviceControlFile({'ProgramData': r'D:\PD'}), r'D:\PD\omnitun\control\control.json');
@@ -33,8 +40,14 @@ void main() {
     final on = params(const ConnectOptions(tunMode: true, killSwitch: true));
     expect(on['kill_switch'], isTrue);
     expect(on.containsKey('kill_switch_early'), isFalse);
-    expect(params(const ConnectOptions(tunMode: true, killSwitch: true, killSwitchEarly: true))['kill_switch_early'], isTrue);
-    expect(params(const ConnectOptions(tunMode: true, killSwitchEarly: true)).containsKey('kill_switch_early'), isFalse);
+    expect(
+      params(const ConnectOptions(tunMode: true, killSwitch: true, killSwitchEarly: true))['kill_switch_early'],
+      isTrue,
+    );
+    expect(
+      params(const ConnectOptions(tunMode: true, killSwitchEarly: true)).containsKey('kill_switch_early'),
+      isFalse,
+    );
   });
 
   group('detection', () {
@@ -85,65 +98,86 @@ void main() {
   // rest. Both are daemons started here; the VPN-mode requests carry a Tor
   // profile with the kill switch, which the core refuses before it opens any
   // tunnel, so no adapter is made even if this runs with administrator rights.
-  test('VPN mode goes to the service when there is one, proxy mode to the own daemon', () async {
-    final dir = await Directory.systemTemp.createTemp('wardkeep-svc-route');
-    addTearDown(() => dir.delete(recursive: true).catchError((_) => dir));
-    final serviceFile = '${dir.path}${sep}service.json';
-    final localFile = '${dir.path}${sep}local.json';
-    final fakeService = await DaemonEngine.launch(exe!, controlFile: serviceFile);
-    addTearDown(fakeService.dispose);
+  test(
+    'VPN mode goes to the service when there is one, proxy mode to the own daemon',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('wardkeep-svc-route');
+      addTearDown(() => dir.delete(recursive: true).catchError((_) => dir));
+      final serviceFile = '${dir.path}${sep}service.json';
+      final localFile = '${dir.path}${sep}local.json';
+      final fakeService = await DaemonEngine.launch(exe!, controlFile: serviceFile);
+      addTearDown(fakeService.dispose);
 
-    final engine = CoreEngine(serviceControlFile: serviceFile, localControlFile: localFile);
-    addTearDown(engine.dispose);
-    final states = <EngineState>[];
-    engine.states.listen(states.add);
-    await engine.forms(); // waits until the own daemon is up
-    expect(engine.usingService, isFalse);
+      final engine = CoreEngine(serviceControlFile: serviceFile, localControlFile: localFile);
+      addTearDown(engine.dispose);
+      final states = <EngineState>[];
+      engine.states.listen(states.add);
+      await engine.forms(); // waits until the own daemon is up
+      expect(engine.usingService, isFalse);
 
-    // VPN mode: the service.
-    await engine.connect(tor, options: const ConnectOptions(tunMode: true, killSwitch: true));
-    expect(engine.usingService, isTrue);
-    await Future<void>.delayed(const Duration(milliseconds: 100));
-    expect(states.last.status, ConnStatus.error);
-    expect(states.last.error, contains('kill switch'));
+      // VPN mode: the service.
+      await engine.connect(tor, options: const ConnectOptions(tunMode: true, killSwitch: true));
+      expect(engine.usingService, isTrue);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(states.last.status, ConnStatus.error);
+      expect(states.last.error, contains('kill switch'));
 
-    // Proxy mode: back to the own daemon (with a server nothing listens on).
-    final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
-    final port = socket.port;
-    await socket.close();
-    final dead = profile({'id': 'dead1', 'name': 'dead', 'protocol': 'shadowsocks', 'server': '127.0.0.1', 'port': port, 'method': 'aes-128-gcm', 'password': 'x'});
-    await engine.connect(dead, options: ConnectOptions(systemProxy: false, listenPort: port + 1, autoFailover: false));
-    expect(engine.usingService, isFalse);
-    await engine.disconnect();
+      // Proxy mode: back to the own daemon (with a server nothing listens on).
+      final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final port = socket.port;
+      await socket.close();
+      final dead = profile({
+        'id': 'dead1',
+        'name': 'dead',
+        'protocol': 'shadowsocks',
+        'server': '127.0.0.1',
+        'port': port,
+        'method': 'aes-128-gcm',
+        'password': 'x',
+      });
+      await engine.connect(
+        dead,
+        options: ConnectOptions(systemProxy: false, listenPort: port + 1, autoFailover: false),
+      );
+      expect(engine.usingService, isFalse);
+      await engine.disconnect();
 
-    // VPN mode again: the service is still used.
-    await engine.connect(tor, options: const ConnectOptions(tunMode: true, killSwitch: true));
-    expect(engine.usingService, isTrue);
-  }, skip: !Platform.isWindows
-      ? 'the service exists on Windows only'
-      : exe == null
-          ? 'wardkeep-svc not built'
-          : false, timeout: const Timeout(Duration(seconds: 90)));
+      // VPN mode again: the service is still used.
+      await engine.connect(tor, options: const ConnectOptions(tunMode: true, killSwitch: true));
+      expect(engine.usingService, isTrue);
+    },
+    skip: !Platform.isWindows
+        ? 'the service exists on Windows only'
+        : exe == null
+        ? 'wardkeep-svc not built'
+        : false,
+    timeout: const Timeout(Duration(seconds: 90)),
+  );
 
-  test('without a service VPN mode stays on the own daemon', () async {
-    final dir = await Directory.systemTemp.createTemp('wardkeep-svc-noroute');
-    addTearDown(() => dir.delete(recursive: true).catchError((_) => dir));
-    final engine = CoreEngine(
-      serviceControlFile: '${dir.path}${sep}missing.json',
-      localControlFile: '${dir.path}${sep}local.json',
-    );
-    addTearDown(engine.dispose);
-    final states = <EngineState>[];
-    engine.states.listen(states.add);
-    await engine.forms();
-    await engine.connect(tor, options: const ConnectOptions(tunMode: true, killSwitch: true));
-    expect(engine.usingService, isFalse);
-    await Future<void>.delayed(const Duration(milliseconds: 100));
-    expect(states.last.status, ConnStatus.error);
-    expect(states.last.error, contains('kill switch'));
-  }, skip: !Platform.isWindows
-      ? 'the service exists on Windows only'
-      : exe == null
-          ? 'wardkeep-svc not built'
-          : false, timeout: const Timeout(Duration(seconds: 60)));
+  test(
+    'without a service VPN mode stays on the own daemon',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('wardkeep-svc-noroute');
+      addTearDown(() => dir.delete(recursive: true).catchError((_) => dir));
+      final engine = CoreEngine(
+        serviceControlFile: '${dir.path}${sep}missing.json',
+        localControlFile: '${dir.path}${sep}local.json',
+      );
+      addTearDown(engine.dispose);
+      final states = <EngineState>[];
+      engine.states.listen(states.add);
+      await engine.forms();
+      await engine.connect(tor, options: const ConnectOptions(tunMode: true, killSwitch: true));
+      expect(engine.usingService, isFalse);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(states.last.status, ConnStatus.error);
+      expect(states.last.error, contains('kill switch'));
+    },
+    skip: !Platform.isWindows
+        ? 'the service exists on Windows only'
+        : exe == null
+        ? 'wardkeep-svc not built'
+        : false,
+    timeout: const Timeout(Duration(seconds: 60)),
+  );
 }

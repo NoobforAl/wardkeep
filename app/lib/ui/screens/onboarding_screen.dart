@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/providers.dart';
+import '../motion.dart';
 
 /// Shown on the first start (when there are no servers yet): what the app does,
 /// how to add a server, and what the system will ask for. Skippable at any time.

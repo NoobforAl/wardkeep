@@ -539,87 +539,90 @@ class EarthBackdropState extends State<EarthBackdrop> with TickerProviderStateMi
         return Listener(
           onPointerSignal: _wheel,
           // The button sits beside the gesture area, not in it: the gesture area takes every touch.
-          child: Stack(fit: StackFit.expand, children: [
-          RawGestureDetector(
-          behavior: HitTestBehavior.opaque,
-          gestures: {
-            _EagerScale: GestureRecognizerFactoryWithHandlers<_EagerScale>(
-              _EagerScale.new,
-              (r) => r
-                ..onStart = _scaleStart
-                ..onUpdate = _scaleUpdate
-                ..onEnd = _scaleEnd,
-            ),
-          },
-          // Zoomed in, the Earth stays inside the circle it has at the normal zoom, so it neither draws over the
-          // page around it nor shows the square edge of its box: the view moves closer, the outline stays round.
-          child: ClipOval(
-          clipper: const _GlobeOutline(),
-          clipBehavior: _userZoom > 1 ? Clip.antiAlias : Clip.none,
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // The Earth itself: redrawn only when the view changes (a flight, a turn).
-              RepaintBoundary(
-                child: AnimatedBuilder(
-                  animation: _fly,
-                  builder: (context, _) => _GlobeLayer(
-                    // While the connection animation runs over the Earth, the still Earth is kept as one
-                    // picture instead of being drawn dot by dot on every frame.
-                    settle: _animating,
-                    painter: _GlobePainter(
-                      scene: _shown(),
-                      // Pull back in the middle of a flight, then settle: the camera "travels".
-                      zoom: _zoom(),
-                      ocean: dark ? const Color(0xFF0B1422) : const Color(0xFFD3DCE8),
-                      oceanDeep: dark ? const Color(0xFF060A12) : const Color(0xFFC3CEDD),
-                      land: dark ? const Color(0xFF7FA3D6) : const Color(0xFF4B6A99),
-                      rim: dark ? const Color(0xFF86A8D8) : const Color(0xFF6E8CB8),
+              RawGestureDetector(
+                behavior: HitTestBehavior.opaque,
+                gestures: {
+                  _EagerScale: GestureRecognizerFactoryWithHandlers<_EagerScale>(
+                    _EagerScale.new,
+                    (r) => r
+                      ..onStart = _scaleStart
+                      ..onUpdate = _scaleUpdate
+                      ..onEnd = _scaleEnd,
+                  ),
+                },
+                // Zoomed in, the Earth stays inside the circle it has at the normal zoom, so it neither draws over the
+                // page around it nor shows the square edge of its box: the view moves closer, the outline stays round.
+                child: ClipOval(
+                  clipper: const _GlobeOutline(),
+                  clipBehavior: _userZoom > 1 ? Clip.antiAlias : Clip.none,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // The Earth itself: redrawn only when the view changes (a flight, a turn).
+                      RepaintBoundary(
+                        child: AnimatedBuilder(
+                          animation: _fly,
+                          builder: (context, _) => _GlobeLayer(
+                            // While the connection animation runs over the Earth, the still Earth is kept as one
+                            // picture instead of being drawn dot by dot on every frame.
+                            settle: _animating,
+                            painter: _GlobePainter(
+                              scene: _shown(),
+                              // Pull back in the middle of a flight, then settle: the camera "travels".
+                              zoom: _zoom(),
+                              ocean: dark ? const Color(0xFF0B1422) : const Color(0xFFD3DCE8),
+                              oceanDeep: dark ? const Color(0xFF060A12) : const Color(0xFFC3CEDD),
+                              land: dark ? const Color(0xFF7FA3D6) : const Color(0xFF4B6A99),
+                              rim: dark ? const Color(0xFF86A8D8) : const Color(0xFF6E8CB8),
+                            ),
+                          ),
+                        ),
+                      ),
+                      // The connection animation, on its own layer so the Earth is not redrawn for it.
+                      if (_animating)
+                        RepaintBoundary(
+                          child: AnimatedBuilder(
+                            animation: Listenable.merge([_fly, _clock]),
+                            builder: (context, _) => CustomPaint(
+                              painter: _FlowPainter(
+                                scene: _shown(),
+                                zoom: _zoom(),
+                                seconds: _clock.value,
+                                connecting: widget.connecting,
+                                tint: _tint,
+                                up: _upStep,
+                                down: _downStep,
+                                arc: _arc,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              // Back to the place the Earth is showing; there only once it has been turned or zoomed.
+              Positioned(
+                right: 2,
+                bottom: 2,
+                child: AnimatedOpacity(
+                  opacity: _away ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: IgnorePointer(
+                    ignoring: !_away,
+                    child: IconButton.filledTonal(
+                      tooltip: context.l10n.globeRecenter,
+                      onPressed: recentre,
+                      icon: const Icon(Icons.my_location_rounded, size: 20),
                     ),
                   ),
                 ),
               ),
-              // The connection animation, on its own layer so the Earth is not redrawn for it.
-              if (_animating)
-                RepaintBoundary(
-                  child: AnimatedBuilder(
-                    animation: Listenable.merge([_fly, _clock]),
-                    builder: (context, _) => CustomPaint(
-                      painter: _FlowPainter(
-                        scene: _shown(),
-                        zoom: _zoom(),
-                        seconds: _clock.value,
-                        connecting: widget.connecting,
-                        tint: _tint,
-                        up: _upStep,
-                        down: _downStep,
-                        arc: _arc,
-                      ),
-                    ),
-                  ),
-                ),
             ],
           ),
-          ),
-          ),
-          // Back to the place the Earth is showing; there only once it has been turned or zoomed.
-          Positioned(
-            right: 2,
-            bottom: 2,
-            child: AnimatedOpacity(
-              opacity: _away ? 1 : 0,
-              duration: const Duration(milliseconds: 200),
-              child: IgnorePointer(
-                ignoring: !_away,
-                child: IconButton.filledTonal(
-                  tooltip: context.l10n.globeRecenter,
-                  onPressed: recentre,
-                  icon: const Icon(Icons.my_location_rounded, size: 20),
-                ),
-              ),
-            ),
-          ),
-          ]),
         );
       },
     );
@@ -668,7 +671,10 @@ class _GlobeLayerState extends State<_GlobeLayer> {
       ..translate(_margin, _margin);
     painter.paint(canvas, size);
     final picture = recorder.endRecording();
-    final image = picture.toImageSync(((size.width + 2 * _margin) * ratio).ceil(), ((size.height + 2 * _margin) * ratio).ceil());
+    final image = picture.toImageSync(
+      ((size.width + 2 * _margin) * ratio).ceil(),
+      ((size.height + 2 * _margin) * ratio).ceil(),
+    );
     picture.dispose();
     setState(() {
       _image?.dispose();
@@ -731,7 +737,11 @@ class _ImagePainter extends CustomPainter {
     canvas
       ..save()
       ..scale(1 / ratio);
-    canvas.drawImage(image, Offset(-_GlobeLayerState._margin * ratio, -_GlobeLayerState._margin * ratio), Paint()..filterQuality = FilterQuality.none);
+    canvas.drawImage(
+      image,
+      Offset(-_GlobeLayerState._margin * ratio, -_GlobeLayerState._margin * ratio),
+      Paint()..filterQuality = FilterQuality.none,
+    );
     canvas.restore();
   }
 
@@ -810,7 +820,6 @@ class _GlobePainter extends CustomPainter {
   final double zoom;
   final Color ocean, oceanDeep, land, rim;
 
-
   @override
   void paint(Canvas canvas, Size size) {
     final radius = size.shortestSide / 2 * zoom;
@@ -820,7 +829,8 @@ class _GlobePainter extends CustomPainter {
     canvas.drawCircle(
       center,
       radius,
-      Paint()..shader = ui.Gradient.radial(center + Offset(-radius * 0.35, -radius * 0.4), radius * 1.5, [ocean, oceanDeep]),
+      Paint()
+        ..shader = ui.Gradient.radial(center + Offset(-radius * 0.35, -radius * 0.4), radius * 1.5, [ocean, oceanDeep]),
     );
 
     final projection = _Projection(scene, size, zoom);
@@ -910,7 +920,8 @@ class _GlobePainter extends CustomPainter {
       canvas.drawCircle(
         p,
         glow,
-        Paint()..shader = ui.Gradient.radial(p, glow, [color.withValues(alpha: 0.7 * alpha), color.withValues(alpha: 0)]),
+        Paint()
+          ..shader = ui.Gradient.radial(p, glow, [color.withValues(alpha: 0.7 * alpha), color.withValues(alpha: 0)]),
       );
       canvas.drawCircle(
         p,

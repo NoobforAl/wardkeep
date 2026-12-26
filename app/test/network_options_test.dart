@@ -18,13 +18,20 @@ final _profile = ProfileInfo.fromJson({
 });
 
 Widget _app(Widget home, {ProviderContainer? container}) => UncontrolledProviderScope(
-      container: container ?? ProviderContainer(overrides: [storeProvider.overrideWithValue(AppStore.memory({})), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))]),
-      child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: home),
+  container:
+      container ??
+      ProviderContainer(
+        overrides: [
+          storeProvider.overrideWithValue(AppStore.memory({})),
+          engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+        ],
       ),
-    );
+  child: MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(body: home),
+  ),
+);
 
 void main() {
   test('IPv6 and the MTU are sent to the core only when the user changed them', () {
@@ -46,14 +53,21 @@ void main() {
     expect(old.mtu, 0);
   });
 
-  testWidgets('the MTU dialog takes a number in range, empty or Reset for the default, and says what is wrong', (tester) async {
+  testWidgets('the MTU dialog takes a number in range, empty or Reset for the default, and says what is wrong', (
+    tester,
+  ) async {
     int? result = -1;
-    await tester.pumpWidget(_app(Builder(
-      builder: (context) => TextButton(
-        onPressed: () async => result = await showDialog<int>(context: context, builder: (_) => const MtuDialog(1280)),
-        child: const Text('open'),
+    await tester.pumpWidget(
+      _app(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () async =>
+                result = await showDialog<int>(context: context, builder: (_) => const MtuDialog(1280)),
+            child: const Text('open'),
+          ),
+        ),
       ),
-    )));
+    );
     Future<void> openDialog() async {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
@@ -94,12 +108,21 @@ void main() {
   });
 
   testWidgets('the settings rows change the settings, and the MTU row waits for VPN mode', (tester) async {
-    final container = ProviderContainer(overrides: [storeProvider.overrideWithValue(AppStore.memory({})), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))]);
+    final container = ProviderContainer(
+      overrides: [
+        storeProvider.overrideWithValue(AppStore.memory({})),
+        engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+      ],
+    );
     addTearDown(container.dispose);
-    await tester.pumpWidget(_app(
-      Consumer(builder: (context, ref, _) => ListView(children: networkTiles(context, ref, ref.watch(settingsProvider)))),
-      container: container,
-    ));
+    await tester.pumpWidget(
+      _app(
+        Consumer(
+          builder: (context, ref, _) => ListView(children: networkTiles(context, ref, ref.watch(settingsProvider))),
+        ),
+        container: container,
+      ),
+    );
     expect(find.text('Default'), findsOneWidget);
     // proxy mode: the MTU row is disabled, the IPv6 switch is not
     await tester.tap(find.text('MTU'));

@@ -28,10 +28,12 @@ void main() {
   late AppStore store;
   late ProviderContainer c;
 
-  ProviderContainer make() => ProviderContainer(overrides: [
-        storeProvider.overrideWithValue(store),
-        engineProvider.overrideWithValue(engine),
-      ]);
+  ProviderContainer make() => ProviderContainer(
+    overrides: [
+      storeProvider.overrideWithValue(store),
+      engineProvider.overrideWithValue(engine),
+    ],
+  );
 
   setUp(() {
     engine = SubEngine();
@@ -43,7 +45,9 @@ void main() {
   test('adding a subscription stores it and groups its profiles', () async {
     c.read(profilesProvider.notifier).addAll([_p('manual')]);
     engine.next = [_p('a'), _p('b')];
-    final n = await c.read(subscriptionsProvider.notifier).add(
+    final n = await c
+        .read(subscriptionsProvider.notifier)
+        .add(
           url: 'https://prov.example/sub',
           auth: const SubscriptionAuth(type: 'bearer', token: 't'),
         );
@@ -134,9 +138,13 @@ void main() {
 
   test('OpenVPN credentials are saved, persisted and survive a refresh', () async {
     ProfileInfo ovpn() => ProfileInfo.fromJson({
-          'id': 'o', 'name': 'VPN', 'protocol': 'openvpn', 'server': 'vpn.x', 'port': 1194,
-          'openvpn': {'needs_auth': true, 'ca': 'x'},
-        });
+      'id': 'o',
+      'name': 'VPN',
+      'protocol': 'openvpn',
+      'server': 'vpn.x',
+      'port': 1194,
+      'openvpn': {'needs_auth': true, 'ca': 'x'},
+    });
     engine.next = [ovpn()];
     await c.read(subscriptionsProvider.notifier).add(url: 'https://prov.example/sub');
     var p = c.read(profilesProvider).single;

@@ -83,7 +83,9 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
           ),
           IconButton(
             tooltip: context.l10n.actionCopyAll,
-            onPressed: logs.isEmpty ? null : () => Clipboard.setData(ClipboardData(text: logs.map((record) => record.toLine()).join('\n'))),
+            onPressed: logs.isEmpty
+                ? null
+                : () => Clipboard.setData(ClipboardData(text: logs.map((record) => record.toLine()).join('\n'))),
             icon: const Icon(Icons.copy_all),
           ),
           IconButton(
@@ -119,7 +121,8 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
               child: Text(
                 l.logsDropped(dropped, LogsController.maxRecords),
                 key: const Key('logs-dropped'),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
           Expanded(
@@ -170,8 +173,7 @@ class _LogLine extends StatelessWidget {
             ),
             TextSpan(text: ' ${record.source}: ', style: dim),
             TextSpan(text: record.msg),
-            for (final (key, value) in record.fields)
-              TextSpan(text: '  $key=$value', style: dim),
+            for (final (key, value) in record.fields) TextSpan(text: '  $key=$value', style: dim),
             if (translated != null && translated != record.msg) TextSpan(text: '\n  $translated', style: dim),
             if (record.stack.isNotEmpty) TextSpan(text: '\n${record.stack}', style: dim),
           ],

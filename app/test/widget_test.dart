@@ -8,10 +8,12 @@ import 'package:wardkeep/state/providers.dart';
 
 void main() {
   testWidgets('import a link, then connect and disconnect', (tester) async {
-    await tester.pumpWidget(ProviderScope(
-      overrides: [engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
-      child: const WardkeepApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
+        child: const WardkeepApp(),
+      ),
+    );
 
     // The first start opens with a short introduction.
     await tester.pumpAndSettle();

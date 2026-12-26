@@ -14,7 +14,8 @@ class ProfileGroup {
 
   Map<String, dynamic> toJson() => {'id': id, 'name': name};
 
-  factory ProfileGroup.fromJson(Map<String, dynamic> j) => ProfileGroup(id: j['id'] as String, name: j['name'] as String);
+  factory ProfileGroup.fromJson(Map<String, dynamic> j) =>
+      ProfileGroup(id: j['id'] as String, name: j['name'] as String);
 }
 
 /// The first line of a group's text file. An import that starts with it puts what it brings into the group of
@@ -22,7 +23,8 @@ class ProfileGroup {
 const groupFileHeader = '# Wardkeep group: ';
 
 /// The text of a group's file: the header, then one share link per line (the core reads such a list as it is).
-String groupFileText(String name, Iterable<String> links) => '$groupFileHeader${name.replaceAll(RegExp(r'[\r\n]+'), ' ')}\n${links.join('\n')}\n';
+String groupFileText(String name, Iterable<String> links) =>
+    '$groupFileHeader${name.replaceAll(RegExp(r'[\r\n]+'), ' ')}\n${links.join('\n')}\n';
 
 /// The group name a text starts with, or null when it has no [groupFileHeader] as its first line.
 String? groupNameInText(String text) {

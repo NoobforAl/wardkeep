@@ -97,10 +97,12 @@ class CoreEngine implements VpnEngine {
     }
     _subs
       ..clear()
-      ..add(engine.states.listen((next) {
-        _last = next;
-        _states.add(next);
-      }))
+      ..add(
+        engine.states.listen((next) {
+          _last = next;
+          _states.add(next);
+        }),
+      )
       ..add(engine.logs.listen(_logs.add));
     _inner = engine;
     final logging = _logging;
@@ -119,10 +121,12 @@ class CoreEngine implements VpnEngine {
       }
       // One watcher per connection, and only the engine in use is replaced.
       if (_watched.add(engine)) {
-        unawaited(engine.closed.then((_) {
-          _watched.remove(engine);
-          if (!_disposed && identical(_inner, engine)) _ready = _reconnect();
-        }));
+        unawaited(
+          engine.closed.then((_) {
+            _watched.remove(engine);
+            if (!_disposed && identical(_inner, engine)) _ready = _reconnect();
+          }),
+        );
       }
     }
   }
@@ -155,7 +159,7 @@ class CoreEngine implements VpnEngine {
   }
 
   Future<VpnEngine> _reconnect() async {
-    for (var attempt = 0;; attempt++) {
+    for (var attempt = 0; ; attempt++) {
       await Future<void>.delayed(_retryDelays[attempt.clamp(0, _retryDelays.length - 1)]);
       if (_disposed) throw StateError('disposed');
       try {
@@ -165,7 +169,13 @@ class CoreEngine implements VpnEngine {
         return engine;
       } catch (e) {
         if (attempt == 2) {
-          _states.add(const EngineState(status: ConnStatus.error, error: 'Lost connection to the core service', errorCode: 'CORE_LOST'));
+          _states.add(
+            const EngineState(
+              status: ConnStatus.error,
+              error: 'Lost connection to the core service',
+              errorCode: 'CORE_LOST',
+            ),
+          );
         }
         _logs.add(LogRecord.app('reconnect failed: $e', level: 'warn'));
       }
@@ -225,29 +235,36 @@ class CoreEngine implements VpnEngine {
       try {
         granted = await _channel.invokeMethod<bool>('prepareVpn') ?? false;
       } on PlatformException catch (e) {
-        _states.add(EngineState(
-          status: ConnStatus.error,
-          activeProfileId: profile.id,
-          error: e.message ?? e.code,
-          progress: permission,
-        ));
+        _states.add(
+          EngineState(
+            status: ConnStatus.error,
+            activeProfileId: profile.id,
+            error: e.message ?? e.code,
+            progress: permission,
+          ),
+        );
         return;
       }
       if (!granted) {
-        _states.add(EngineState(
-          status: ConnStatus.error,
-          activeProfileId: profile.id,
-          error: 'VPN permission was not granted',
-          errorCode: 'NO_PERMISSION',
-          progress: permission,
-        ));
+        _states.add(
+          EngineState(
+            status: ConnStatus.error,
+            activeProfileId: profile.id,
+            error: 'VPN permission was not granted',
+            errorCode: 'NO_PERMISSION',
+            progress: permission,
+          ),
+        );
         return;
       }
     }
     if (Platform.isAndroid && options.tunMode) {
       // Android's "Always-on VPN" restarts the tunnel by itself, with this request.
       try {
-        await _channel.invokeMethod<void>('saveLastConnect', jsonEncode(DaemonEngine.startParams(profile, fallbacks, options)));
+        await _channel.invokeMethod<void>(
+          'saveLastConnect',
+          jsonEncode(DaemonEngine.startParams(profile, fallbacks, options)),
+        );
       } on PlatformException {
         // Only always-on VPN loses out.
       }

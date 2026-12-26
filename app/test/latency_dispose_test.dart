@@ -16,9 +16,9 @@ class _Host extends ConsumerStatefulWidget {
 class _HostState extends ConsumerState<_Host> {
   @override
   Widget build(BuildContext context) => TextButton(
-        onPressed: () => testAllLatencies(ref),
-        child: const Text('test'),
-      );
+    onPressed: () => testAllLatencies(ref),
+    child: const Text('test'),
+  );
 }
 
 /// Measuring every server takes seconds; the user may leave the screen meanwhile. The results
@@ -29,24 +29,35 @@ void main() {
       'onboarded': true,
       'profiles': [
         for (var i = 0; i < 6; i++)
-          {'id': 'p$i', 'name': 'Server $i', 'protocol': 'trojan', 'server': 's$i.example.com', 'port': 443, 'password': 'pw'},
+          {
+            'id': 'p$i',
+            'name': 'Server $i',
+            'protocol': 'trojan',
+            'server': 's$i.example.com',
+            'port': 443,
+            'password': 'pw',
+          },
       ],
     });
     final shown = ValueNotifier(true);
     addTearDown(shown.dispose);
     late ProviderContainer container;
-    await tester.pumpWidget(ProviderScope(
-      overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine())],
-      child: Builder(builder: (context) {
-        container = ProviderScope.containerOf(context);
-        return MaterialApp(
-          home: ValueListenableBuilder<bool>(
-            valueListenable: shown,
-            builder: (_, show, _) => show ? const _Host() : const SizedBox(),
-          ),
-        );
-      }),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine())],
+        child: Builder(
+          builder: (context) {
+            container = ProviderScope.containerOf(context);
+            return MaterialApp(
+              home: ValueListenableBuilder<bool>(
+                valueListenable: shown,
+                builder: (_, show, _) => show ? const _Host() : const SizedBox(),
+              ),
+            );
+          },
+        ),
+      ),
+    );
 
     await tester.tap(find.text('test'));
     await tester.pump(const Duration(milliseconds: 50));

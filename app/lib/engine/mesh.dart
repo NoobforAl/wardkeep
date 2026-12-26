@@ -38,7 +38,8 @@ class MeshDevice {
   final String owner;
 
   /// The address to show first: IPv4 if there is one.
-  String get address => addresses.firstWhere((a) => !a.contains(':'), orElse: () => addresses.isEmpty ? '' : addresses.first);
+  String get address =>
+      addresses.firstWhere((a) => !a.contains(':'), orElse: () => addresses.isEmpty ? '' : addresses.first);
 
   factory MeshDevice.fromJson(Map<String, dynamic> j) {
     final seen = (j['last_seen'] as num?)?.toInt() ?? 0;

@@ -157,4 +157,6 @@ class CountryZonesController extends Notifier<Map<String, ZoneState>> {
   }
 }
 
-final countryZonesProvider = NotifierProvider<CountryZonesController, Map<String, ZoneState>>(CountryZonesController.new);
+final countryZonesProvider = NotifierProvider<CountryZonesController, Map<String, ZoneState>>(
+  CountryZonesController.new,
+);

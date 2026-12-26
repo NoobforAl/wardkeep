@@ -20,32 +20,34 @@ void main() {
     calls.clear();
     maximized = false;
     TestWidgetsFlutterBinding.ensureInitialized();
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('window_manager'), (call) async {
-      calls.add(call.method);
-      switch (call.method) {
-        case 'getBounds':
-          return {'x': bounds.left, 'y': bounds.top, 'width': bounds.width, 'height': bounds.height};
-        case 'setBounds':
-          final a = call.arguments as Map;
-          setTo = Rect.fromLTWH(
-            (a['x'] as num).toDouble(),
-            (a['y'] as num).toDouble(),
-            (a['width'] as num).toDouble(),
-            (a['height'] as num).toDouble(),
-          );
-          bounds = setTo!;
-        case 'isFullScreen':
-          return false;
-        case 'isMaximized':
-          return maximized;
-        case 'maximize':
-          maximized = true;
-        case 'unmaximize':
-          maximized = false;
-      }
-      return null;
-    });
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('window_manager'),
+      (call) async {
+        calls.add(call.method);
+        switch (call.method) {
+          case 'getBounds':
+            return {'x': bounds.left, 'y': bounds.top, 'width': bounds.width, 'height': bounds.height};
+          case 'setBounds':
+            final a = call.arguments as Map;
+            setTo = Rect.fromLTWH(
+              (a['x'] as num).toDouble(),
+              (a['y'] as num).toDouble(),
+              (a['width'] as num).toDouble(),
+              (a['height'] as num).toDouble(),
+            );
+            bounds = setTo!;
+          case 'isFullScreen':
+            return false;
+          case 'isMaximized':
+            return maximized;
+          case 'maximize':
+            maximized = true;
+          case 'unmaximize':
+            maximized = false;
+        }
+        return null;
+      },
+    );
     // The pointer's place on the screen, which the grips read while they resize the window.
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('dev.leanflutter.plugins/screen_retriever'),
@@ -57,7 +59,12 @@ void main() {
     theme: buildTheme(brightness),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: Scaffold(body: WindowFrame(controls: controls, child: const Center(child: Text('page')))),
+    home: Scaffold(
+      body: WindowFrame(
+        controls: controls,
+        child: const Center(child: Text('page')),
+      ),
+    ),
   );
 
   test('each system gets its own buttons', () {
@@ -116,7 +123,10 @@ void main() {
       final cursors = [
         for (final r in tester.widgetList<MouseRegion>(find.byType(MouseRegion))) r.cursor,
       ];
-      expect(cursors.where((c) => c == SystemMouseCursors.resizeLeftRight || c == SystemMouseCursors.resizeUpDown), isEmpty);
+      expect(
+        cursors.where((c) => c == SystemMouseCursors.resizeLeftRight || c == SystemMouseCursors.resizeUpDown),
+        isEmpty,
+      );
     });
   });
 

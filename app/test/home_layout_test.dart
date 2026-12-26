@@ -47,13 +47,25 @@ void main() {
       final store = AppStore.memory({
         'onboarded': true,
         'profiles': [
-          {'id': 'a', 'name': 'A server with a rather long name', 'protocol': 'trojan', 'server': 'a.example.com', 'port': 443, 'password': 'pw'},
+          {
+            'id': 'a',
+            'name': 'A server with a rather long name',
+            'protocol': 'trojan',
+            'server': 'a.example.com',
+            'port': 443,
+            'password': 'pw',
+          },
         ],
       });
-      await tester.pumpWidget(ProviderScope(
-        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
-        child: const WardkeepApp(),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            storeProvider.overrideWithValue(store),
+            engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+          ],
+          child: const WardkeepApp(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       void check(String state) {
@@ -62,7 +74,11 @@ void main() {
         final status = tester.getRect(find.textContaining(RegExp('Not connected|Connected')).first);
         final button = tester.getRect(find.byType(InkWell).last);
         expect(screen.contains(button.center), isTrue, reason: '$state: the button is off screen');
-        expect(status.bottom <= button.top, isTrue, reason: '$state: the status is behind the panel ($status vs $button)');
+        expect(
+          status.bottom <= button.top,
+          isTrue,
+          reason: '$state: the status is behind the panel ($status vs $button)',
+        );
         expect(status.top >= 0, isTrue, reason: '$state: the status is above the screen');
       }
 
@@ -93,13 +109,25 @@ void main() {
         'onboarded': true,
         'settings': {'remote_dns': 'tls://1.1.1.1'},
         'profiles': [
-          {'id': 'a', 'name': 'A server', 'protocol': 'trojan', 'server': 'a.example.com', 'port': 443, 'password': 'pw'},
+          {
+            'id': 'a',
+            'name': 'A server',
+            'protocol': 'trojan',
+            'server': 'a.example.com',
+            'port': 443,
+            'password': 'pw',
+          },
         ],
       });
-      await tester.pumpWidget(ProviderScope(
-        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
-        child: const WardkeepApp(),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            storeProvider.overrideWithValue(store),
+            engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+          ],
+          child: const WardkeepApp(),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Connect'));
       // Frame by frame: the lines appear one after the other, each with its animation.
@@ -138,10 +166,15 @@ void main() {
         {'id': 'a', 'name': 'A server', 'protocol': 'trojan', 'server': 'a.example.com', 'port': 443, 'password': 'pw'},
       ],
     });
-    await tester.pumpWidget(ProviderScope(
-      overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
-      child: const WardkeepApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storeProvider.overrideWithValue(store),
+          engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+        ],
+        child: const WardkeepApp(),
+      ),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Connect'));
     await tester.pump();
@@ -151,7 +184,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       final speed = find.byType(Wrap).last;
       final clip = tester.getRect(find.ancestor(of: speed, matching: find.byType(AnimatedSize)).first);
-      final pills = tester.getRect(find.textContaining('B/s').first).expandToInclude(tester.getRect(find.textContaining('B/s').last));
+      final pills = tester
+          .getRect(find.textContaining('B/s').first)
+          .expandToInclude(tester.getRect(find.textContaining('B/s').last));
       widths.add(pills.width);
       // 32 before the first number (padding, icon, gap), 10 after the last.
       expect(pills.left - 32, greaterThanOrEqualTo(clip.left - 0.5));
@@ -180,19 +215,35 @@ void main() {
         final store = AppStore.memory({
           'onboarded': true,
           'profiles': [
-            {'id': 'a', 'name': 'A server with a rather long name', 'protocol': 'trojan', 'server': 'a.example.com', 'port': 443, 'password': 'pw'},
-            {'id': 't', 'name': 'Tor (snowflake)', 'protocol': 'tor', 'server': '', 'port': 0, 'tor': {'builtin': 'snowflake'}},
+            {
+              'id': 'a',
+              'name': 'A server with a rather long name',
+              'protocol': 'trojan',
+              'server': 'a.example.com',
+              'port': 443,
+              'password': 'pw',
+            },
+            {
+              'id': 't',
+              'name': 'Tor (snowflake)',
+              'protocol': 'tor',
+              'server': '',
+              'port': 0,
+              'tor': {'builtin': 'snowflake'},
+            },
           ],
         });
-        await tester.pumpWidget(ProviderScope(
-          overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine())],
-          child: MaterialApp(
-            theme: buildTheme(Brightness.dark),
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            home: screen,
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine())],
+            child: MaterialApp(
+              theme: buildTheme(Brightness.dark),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              home: screen,
+            ),
           ),
-        ));
+        );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());
@@ -205,22 +256,31 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
-      await tester.pumpWidget(ProviderScope(
-        overrides: [storeProvider.overrideWithValue(AppStore.memory()), engineProvider.overrideWithValue(MockEngine())],
-        child: MaterialApp(
-          theme: buildTheme(Brightness.dark),
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: Consumer(
-            builder: (context, _, _) => TextButton(onPressed: () => showImport(context), child: const Text('open')),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            storeProvider.overrideWithValue(AppStore.memory()),
+            engineProvider.overrideWithValue(MockEngine()),
+          ],
+          child: MaterialApp(
+            theme: buildTheme(Brightness.dark),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: Consumer(
+              builder: (context, _, _) => TextButton(onPressed: () => showImport(context), child: const Text('open')),
+            ),
           ),
         ),
-      ));
+      );
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       // The page scrolls instead of overflowing, and the Import button is pinned under it.
-      await tester.scrollUntilVisible(find.byKey(const Key('importFormats')), 100, scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('importFormats')),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(tester.getRect(find.widgetWithText(FilledButton, 'Import')).bottom <= size.height, isTrue);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());

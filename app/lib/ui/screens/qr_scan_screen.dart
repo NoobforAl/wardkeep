@@ -11,13 +11,12 @@ import '../../l10n/l10n.dart';
 /// [onCode] gets the text of a QR code, [onError] a short code for a camera that
 /// cannot be used (no permission, no camera), and [onTorch] a function that
 /// switches the torch once the camera is open. Tests pass a fake.
-typedef QrCameraBuilder =
-    Widget Function(
-      BuildContext context, {
-      required ValueChanged<String> onCode,
-      required ValueChanged<String> onError,
-      required ValueChanged<Future<void> Function()> onTorch,
-    });
+typedef QrCameraBuilder = Widget Function(
+  BuildContext context, {
+  required ValueChanged<String> onCode,
+  required ValueChanged<String> onError,
+  required ValueChanged<Future<void> Function()> onTorch,
+});
 
 /// Scans a QR code and pops with its text (a share link or subscription URL).
 ///

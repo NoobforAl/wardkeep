@@ -14,12 +14,18 @@ import 'package:wardkeep/ui/widgets/profile_subtitle.dart';
 import 'package:wardkeep/ui/widgets/usage_sheet.dart';
 
 EngineState _on(String id, {int today = 0, int total = 0, ConnStatus status = ConnStatus.connected}) => EngineState(
-      status: status,
-      activeProfileId: id,
-      usage: UsageNow(id: id, date: dayKey(DateTime.now()), today: DataAmount(0, today), total: DataAmount(0, total)),
-    );
+  status: status,
+  activeProfileId: id,
+  usage: UsageNow(id: id, date: dayKey(DateTime.now()), today: DataAmount(0, today), total: DataAmount(0, total)),
+);
 
-final _profile = ProfileInfo.fromJson({'id': 'a', 'name': 'A', 'protocol': 'trojan', 'server': 'a.example', 'port': 443});
+final _profile = ProfileInfo.fromJson({
+  'id': 'a',
+  'name': 'A',
+  'protocol': 'trojan',
+  'server': 'a.example',
+  'port': 443,
+});
 
 /// Lets a test hand the app any engine state.
 class _Feeder extends MockEngine {
@@ -39,10 +45,12 @@ class _Feeder extends MockEngine {
 
 void main() {
   ProviderContainer make(AppStore store, _Feeder engine) {
-    final c = ProviderContainer(overrides: [
-      storeProvider.overrideWithValue(store),
-      engineProvider.overrideWithValue(engine),
-    ]);
+    final c = ProviderContainer(
+      overrides: [
+        storeProvider.overrideWithValue(store),
+        engineProvider.overrideWithValue(engine),
+      ],
+    );
     addTearDown(c.dispose);
     c.read(connectionProvider);
     c.read(profileUsageProvider);
@@ -52,35 +60,41 @@ void main() {
   Future<void> settle() => Future<void>.delayed(Duration.zero);
 
   group('the count', () {
-    test('comes from the core, also for what went through while the app was closed, on top of what old versions counted', () async {
-      final yesterday = dayKey(DateTime.now().subtract(const Duration(days: 1)));
-      final store = AppStore.memory({
-        'usage': {
-          'a': {'up': 1000, 'down': 2000},
-        },
-      });
-      final engine = _Feeder()..carried['a'] = ServerUsage(total: const DataAmount(10, 90), days: {yesterday: 100});
-      final c = make(store, engine);
-      expect(c.read(usageOfProvider('a')), 3000);
-      await settle();
-      expect(c.read(usageOfProvider('a')), 3100);
+    test(
+      'comes from the core, also for what went through while the app was closed, on top of what old versions counted',
+      () async {
+        final yesterday = dayKey(DateTime.now().subtract(const Duration(days: 1)));
+        final store = AppStore.memory({
+          'usage': {
+            'a': {'up': 1000, 'down': 2000},
+          },
+        });
+        final engine = _Feeder()..carried['a'] = ServerUsage(total: const DataAmount(10, 90), days: {yesterday: 100});
+        final c = make(store, engine);
+        expect(c.read(usageOfProvider('a')), 3000);
+        await settle();
+        expect(c.read(usageOfProvider('a')), 3100);
 
-      engine.carried['a'] = ServerUsage(total: const DataAmount(10, 140), days: {yesterday: 100, dayKey(DateTime.now()): 50});
-      engine.controller.add(_on('a', today: 50, total: 150));
-      await settle();
-      expect(c.read(usageOfProvider('a')), 3150);
-      final a = c.read(profileUsageProvider)['a']!;
-      expect(a.onDay(DateTime.now()), 50);
-      expect(a.days[yesterday], 100);
+        engine.carried['a'] = ServerUsage(
+          total: const DataAmount(10, 140),
+          days: {yesterday: 100, dayKey(DateTime.now()): 50},
+        );
+        engine.controller.add(_on('a', today: 50, total: 150));
+        await settle();
+        expect(c.read(usageOfProvider('a')), 3150);
+        final a = c.read(profileUsageProvider)['a']!;
+        expect(a.onDay(DateTime.now()), 50);
+        expect(a.days[yesterday], 100);
 
-      await c.read(profileUsageProvider.notifier).reset({'a'});
-      expect(c.read(usageOfProvider('a')), 0);
-      expect(engine.carried, isEmpty);
-      expect(store.read<Map<String, dynamic>>('usage'), isEmpty, reason: 'and the reset is remembered');
-    });
+        await c.read(profileUsageProvider.notifier).reset({'a'});
+        expect(c.read(usageOfProvider('a')), 0);
+        expect(engine.carried, isEmpty);
+        expect(store.read<Map<String, dynamic>>('usage'), isEmpty, reason: 'and the reset is remembered');
+      },
+    );
 
     test('a month is the calendar month', () {
-      final u = ProfileUsage(days: const {'2026-11-30': 1, '2026-12-01': 10, '2026-12-27': 100});
+      const u = ProfileUsage(days: {'2026-11-30': 1, '2026-12-01': 10, '2026-12-27': 100});
       expect(u.inMonth(DateTime(2026, 12, 27)), 110);
       expect(u.onDay(DateTime(2026, 12, 27)), 100);
       expect(u.inMonth(DateTime(2027)), 0);
@@ -107,7 +121,12 @@ void main() {
 
     test('and the count go when the user deletes the server', () async {
       final engine = _Feeder()..carried['a'] = const ServerUsage(total: DataAmount(1, 1));
-      final c = make(AppStore.memory({'profiles': [_profile.raw]}), engine);
+      final c = make(
+        AppStore.memory({
+          'profiles': [_profile.raw],
+        }),
+        engine,
+      );
       await settle();
       c.read(limitsProvider.notifier).set('a', limit);
       c.read(profilesProvider.notifier).remove('a');
@@ -119,9 +138,9 @@ void main() {
 
     test('a used-up one blocks until its period ends or it is paused; one that only warns never does', () {
       final now = DateTime(2026, 12, 31, 12);
-      final used = ProfileUsage(days: const {'2026-12-31': 100});
+      const used = ProfileUsage(days: {'2026-12-31': 100});
       expect(limitBlocks(limit, used, now), isTrue);
-      expect(limitBlocks(limit, ProfileUsage(days: const {'2026-12-31': 99}), now), isFalse);
+      expect(limitBlocks(limit, const ProfileUsage(days: {'2026-12-31': 99}), now), isFalse);
       expect(limitBlocks(limit, used, DateTime(2027)), isFalse);
       expect(limitBlocks(const DataLimit(bytes: 100, period: LimitPeriod.day, stop: false), used, now), isFalse);
       final paused = limit.pausedTill(limit.resetsAt(now));
@@ -132,11 +151,16 @@ void main() {
 
     test('Automatic starts on a server with data left, when there is one', () {
       ProfileInfo p(String id, int ms) =>
-          ProfileInfo.fromJson({'id': id, 'name': id, 'protocol': 'trojan', 'server': '$id.example', 'port': 443}).copyWith(latencyMs: ms);
+          ProfileInfo.fromJson({'id': id, 'name': id, 'protocol': 'trojan', 'server': '$id.example', 'port': 443})
+              .copyWith(latencyMs: ms);
       final plan = planConnection([p('fast', 10), p('slow', 90)], null, (_) => null, spent: {'fast'})!;
       expect(plan.primary.id, 'slow');
       expect(plan.fallbacks.single.id, 'fast');
-      expect(planConnection([p('fast', 10), p('slow', 90)], 'fast', (_) => null, spent: {'fast'})!.primary.id, 'fast', reason: 'the user picked it');
+      expect(
+        planConnection([p('fast', 10), p('slow', 90)], 'fast', (_) => null, spent: {'fast'})!.primary.id,
+        'fast',
+        reason: 'the user picked it',
+      );
     });
 
     test('amounts are read as people type them', () {
@@ -153,14 +177,14 @@ void main() {
 
   group('under the server name', () {
     Widget app(ProviderContainer c, {Locale locale = const Locale('en')}) => UncontrolledProviderScope(
-          container: c,
-          child: MaterialApp(
-            locale: locale,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: Scaffold(body: ProfileSubtitle(_profile)),
-          ),
-        );
+      container: c,
+      child: MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: ProfileSubtitle(_profile)),
+      ),
+    );
 
     testWidgets('shows the address alone until data went through, then how much, in KB, MB or GB', (tester) async {
       final store = AppStore.memory({
@@ -168,7 +192,9 @@ void main() {
           'a': {'up': 1, 'down': 1},
         },
       });
-      final c = ProviderContainer(overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(_Feeder())]);
+      final c = ProviderContainer(
+        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(_Feeder())],
+      );
       addTearDown(c.dispose);
       await tester.pumpWidget(app(c));
       expect(find.text('a.example:443'), findsOneWidget);
@@ -194,7 +220,9 @@ void main() {
           'a': {'up': 0, 'down': 3 * 1024 * 1024},
         },
       });
-      final c = ProviderContainer(overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(_Feeder())]);
+      final c = ProviderContainer(
+        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(_Feeder())],
+      );
       addTearDown(c.dispose);
       await tester.pumpWidget(app(c, locale: const Locale('ru')));
       expect(find.textContaining('3.0 MB'), findsOneWidget);

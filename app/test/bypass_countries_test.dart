@@ -66,16 +66,21 @@ void main() {
     final db = await _build(
       tmp,
       '1.0.0.0,1.255.255.255,AA\n'
-      '10.0.0.5,10.0.0.12,AA\n'
-      '10.0.0.13,10.0.0.13,BB\n'
-      '203.0.113.0,203.0.113.255,AA\n',
+          '10.0.0.5,10.0.0.12,AA\n'
+          '10.0.0.13,10.0.0.13,BB\n'
+          '203.0.113.0,203.0.113.255,AA\n',
       '2001:db8::,2001:db8:0:ff:ffff:ffff:ffff:ffff,AA\n2a07:d880::,2a07:d883:ffff:ffff:ffff:ffff:ffff:ffff,BB\n',
     );
     final aa = db.cidrsOf('AA');
     expect(aa, contains('1.0.0.0/8'));
     expect(aa, contains('203.0.113.0/24'));
     // 10.0.0.5-12 is not aligned: 5/32, 6/31, 8/30, 12/32.
-    expect(aa.where((c) => c.startsWith('10.0.0.')).toList(), ['10.0.0.5/32', '10.0.0.6/31', '10.0.0.8/30', '10.0.0.12/32']);
+    expect(aa.where((c) => c.startsWith('10.0.0.')).toList(), [
+      '10.0.0.5/32',
+      '10.0.0.6/31',
+      '10.0.0.8/30',
+      '10.0.0.12/32',
+    ]);
     expect(aa, contains('2001:db8::/56'), reason: '256 consecutive /64 blocks are one /56');
     expect(db.cidrsOf('BB'), containsAll(['10.0.0.13/32', '2a07:d880::/30']));
     expect(db.cidrsOf('ZZ'), isEmpty);
@@ -107,7 +112,10 @@ void main() {
     final db = await _build(tmp, '${rows.join('\n')}\n', '');
     for (final cc in ['AA', 'BB']) {
       final covered = _expand(db.cidrsOf(cc));
-      final want = {for (final e in owner.entries) if (e.value == cc) e.key};
+      final want = {
+        for (final e in owner.entries)
+          if (e.value == cc) e.key,
+      };
       expect(covered.length, want.length, reason: '$cc: the blocks cover a different number of addresses');
       expect(covered.containsAll(want), isTrue, reason: '$cc: an address is missing');
     }
@@ -115,11 +123,17 @@ void main() {
 
   testWidgets('chosen countries become lines for the core, only while the database is installed', (tester) async {
     final db = await tester.runAsync(() => _build(tmp, '1.0.0.0,1.0.0.255,AA\n203.0.113.0,203.0.113.255,BB\n', ''));
-    ProviderContainer container(IpCountryDb? withDb, List<String> chosen) => ProviderContainer(overrides: [
-      storeProvider.overrideWithValue(AppStore.memory({'settings': {'bypass_countries': chosen, 'show_exit': false}})),
-      engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
-      ipDbProvider.overrideWith(() => _FixedDb(withDb)),
-    ]);
+    ProviderContainer container(IpCountryDb? withDb, List<String> chosen) => ProviderContainer(
+      overrides: [
+        storeProvider.overrideWithValue(
+          AppStore.memory({
+            'settings': {'bypass_countries': chosen, 'show_exit': false},
+          }),
+        ),
+        engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+        ipDbProvider.overrideWith(() => _FixedDb(withDb)),
+      ],
+    );
 
     final without = container(null, ['AA']);
     addTearDown(without.dispose);
@@ -139,51 +153,61 @@ void main() {
     await tester.pump(const Duration(seconds: 1)); // the store writes after a short delay
   });
 
-  testWidgets('the picker lists the countries of the database, toggles one and saves it; without it every country is offered',
-      (tester) async {
-    final db = await tester.runAsync(() => _build(tmp, '1.0.0.0,1.0.0.255,AU\n203.0.113.0,203.0.113.255,DE\n', ''));
-    Future<ProviderContainer> show(IpCountryDb? withDb) async {
-      final c = ProviderContainer(overrides: [
-        storeProvider.overrideWithValue(AppStore.memory({'settings': {'show_exit': false}})),
-        engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
-        ipDbProvider.overrideWith(() => _FixedDb(withDb)),
-      ]);
-      addTearDown(c.dispose);
-      await tester.pumpWidget(UncontrolledProviderScope(
-        container: c,
-        child: MaterialApp(
-          theme: buildTheme(Brightness.dark),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: const BypassCountriesScreen(),
-        ),
-      ));
+  testWidgets(
+    'the picker lists the countries of the database, toggles one and saves it; without it every country is offered',
+    (tester) async {
+      final db = await tester.runAsync(() => _build(tmp, '1.0.0.0,1.0.0.255,AU\n203.0.113.0,203.0.113.255,DE\n', ''));
+      Future<ProviderContainer> show(IpCountryDb? withDb) async {
+        final c = ProviderContainer(
+          overrides: [
+            storeProvider.overrideWithValue(
+              AppStore.memory({
+                'settings': {'show_exit': false},
+              }),
+            ),
+            engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+            ipDbProvider.overrideWith(() => _FixedDb(withDb)),
+          ],
+        );
+        addTearDown(c.dispose);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: c,
+            child: MaterialApp(
+              theme: buildTheme(Brightness.dark),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const BypassCountriesScreen(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        return c;
+      }
+
+      var c = await show(db);
+      expect(find.text('Germany'), findsOneWidget);
+      expect(find.text('Australia'), findsOneWidget);
+      expect(find.text('France'), findsNothing, reason: 'a country with no ranges is not offered');
+      await tester.tap(find.text('Germany'));
       await tester.pumpAndSettle();
-      return c;
-    }
+      expect(c.read(settingsProvider).bypassCountries, ['DE']);
+      await tester.tap(find.text('Germany'));
+      await tester.pumpAndSettle();
+      expect(c.read(settingsProvider).bypassCountries, isEmpty);
+      await tester.enterText(find.byType(TextField), 'austr');
+      await tester.pumpAndSettle();
+      expect(find.text('Australia'), findsOneWidget);
+      expect(find.text('Germany'), findsNothing);
 
-    var c = await show(db);
-    expect(find.text('Germany'), findsOneWidget);
-    expect(find.text('Australia'), findsOneWidget);
-    expect(find.text('France'), findsNothing, reason: 'a country with no ranges is not offered');
-    await tester.tap(find.text('Germany'));
-    await tester.pumpAndSettle();
-    expect(c.read(settingsProvider).bypassCountries, ['DE']);
-    await tester.tap(find.text('Germany'));
-    await tester.pumpAndSettle();
-    expect(c.read(settingsProvider).bypassCountries, isEmpty);
-    await tester.enterText(find.byType(TextField), 'austr');
-    await tester.pumpAndSettle();
-    expect(find.text('Australia'), findsOneWidget);
-    expect(find.text('Germany'), findsNothing);
-
-    // Without the database every country is offered (each downloads its own small list), and the
-    // database is offered as the more exact option.
-    c = await show(null);
-    expect(find.textContaining('a few kilobytes'), findsOneWidget);
-    expect(find.text('Get the country database'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'franc');
-    await tester.pumpAndSettle();
-    expect(find.text('France'), findsOneWidget, reason: 'a country with no ranges in any database is still offered');
-  });
+      // Without the database every country is offered (each downloads its own small list), and the
+      // database is offered as the more exact option.
+      c = await show(null);
+      expect(find.textContaining('a few kilobytes'), findsOneWidget);
+      expect(find.text('Get the country database'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'franc');
+      await tester.pumpAndSettle();
+      expect(find.text('France'), findsOneWidget, reason: 'a country with no ranges in any database is still offered');
+    },
+  );
 }

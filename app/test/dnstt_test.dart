@@ -129,8 +129,20 @@ void main() {
   });
 
   test('a DNS tunnel is chosen by hand, like Tor: not by Automatic, and no country is guessed for it', () {
-    final trojan = ProfileInfo.fromJson({'id': 'a', 'name': 'DE one', 'protocol': 'trojan', 'server': 'a.example', 'port': 443});
-    final tunnel = ProfileInfo.fromJson({'id': 'd', 'name': 'DE tunnel', 'protocol': 'dnstt', 'server': 't.example.com', 'port': 53});
+    final trojan = ProfileInfo.fromJson({
+      'id': 'a',
+      'name': 'DE one',
+      'protocol': 'trojan',
+      'server': 'a.example',
+      'port': 443,
+    });
+    final tunnel = ProfileInfo.fromJson({
+      'id': 'd',
+      'name': 'DE tunnel',
+      'protocol': 'dnstt',
+      'server': 't.example.com',
+      'port': 53,
+    });
     expect(planConnection([tunnel, trojan], null, (_) => null)!.primary.id, 'a');
     expect(planConnection([tunnel, trojan], null, (_) => null)!.fallbacks.map((p) => p.id), isNot(contains('d')));
     expect(planConnection([tunnel, trojan], 'd', (_) => null)!.primary.id, 'd'); // when the user picks it

@@ -76,8 +76,10 @@ class _SplashCoverState extends State<SplashCover> with SingleTickerProviderStat
     unawaited(_controller.animateTo(1, duration: Duration(milliseconds: ms)));
   }
 
-  CurvedAnimation _part(double begin, double end, Curve curve) =>
-      CurvedAnimation(parent: _controller, curve: Interval(begin, end, curve: curve));
+  CurvedAnimation _part(double begin, double end, Curve curve) => CurvedAnimation(
+    parent: _controller,
+    curve: Interval(begin, end, curve: curve),
+  );
 
   @override
   void didChangeDependencies() {
@@ -92,9 +94,11 @@ class _SplashCoverState extends State<SplashCover> with SingleTickerProviderStat
     final pixels = (SplashCover.side * MediaQuery.devicePixelRatioOf(context)).round();
     final image = _image = SplashCover._prepared ?? ResizeImage(SplashCover.asset, width: pixels, height: pixels);
     // Starts once the picture is decoded (at once when it was prepared), so the light does not run over nothing.
-    unawaited(precacheImage(image, context).whenComplete(() {
-      if (mounted) _controller.forward();
-    }));
+    unawaited(
+      precacheImage(image, context).whenComplete(() {
+        if (mounted) _controller.forward();
+      }),
+    );
   }
 
   @override
@@ -124,77 +128,77 @@ class _SplashCoverState extends State<SplashCover> with SingleTickerProviderStat
             return IgnorePointer(
               ignoring: _controller.value > 0.8, // the app can be used while the ground fades away
               child: GestureDetector(
-               behavior: HitTestBehavior.opaque,
-               onTap: _skip,
-               child: Opacity(
-                opacity: 1 - _fadeGround.value,
-                child: ColoredBox(
-                  color: ground,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // A soft light behind the shield.
-                      Opacity(
-                        opacity: _glow.value * shown,
-                        child: Container(
-                          width: side * 2.6,
-                          height: side * 2.6,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(
-                              colors: [colors.primary.withValues(alpha: 0.22), colors.primary.withValues(alpha: 0)],
+                behavior: HitTestBehavior.opaque,
+                onTap: _skip,
+                child: Opacity(
+                  opacity: 1 - _fadeGround.value,
+                  child: ColoredBox(
+                    color: ground,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // A soft light behind the shield.
+                        Opacity(
+                          opacity: _glow.value * shown,
+                          child: Container(
+                            width: side * 2.6,
+                            height: side * 2.6,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: RadialGradient(
+                                colors: [colors.primary.withValues(alpha: 0.22), colors.primary.withValues(alpha: 0)],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      Opacity(
-                        opacity: shown,
-                        child: Transform.scale(
-                          scale: 1 + 0.06 * _fadeShield.value,
-                          child: ShaderMask(
-                            blendMode: BlendMode.srcATop,
-                            shaderCallback: (bounds) {
-                              final sheen = -0.25 + 1.5 * _sheen.value;
-                              double at(double v) => v.clamp(0.0, 1.0);
-                              return LinearGradient(
-                                begin: const Alignment(-1, -0.7),
-                                end: const Alignment(1, 0.7),
-                                colors: [
-                                  Colors.white.withValues(alpha: 0),
-                                  Colors.white.withValues(alpha: 0.5),
-                                  Colors.white.withValues(alpha: 0),
-                                ],
-                                stops: [at(sheen - 0.12), at(sheen), at(sheen + 0.12)],
-                              ).createShader(bounds);
-                            },
-                            child: Image(
-                              image: _image ?? SplashCover.asset,
-                              width: side,
-                              height: side,
-                              semanticLabel: 'Wardkeep',
+                        Opacity(
+                          opacity: shown,
+                          child: Transform.scale(
+                            scale: 1 + 0.06 * _fadeShield.value,
+                            child: ShaderMask(
+                              blendMode: BlendMode.srcATop,
+                              shaderCallback: (bounds) {
+                                final sheen = -0.25 + 1.5 * _sheen.value;
+                                double at(double v) => v.clamp(0.0, 1.0);
+                                return LinearGradient(
+                                  begin: const Alignment(-1, -0.7),
+                                  end: const Alignment(1, 0.7),
+                                  colors: [
+                                    Colors.white.withValues(alpha: 0),
+                                    Colors.white.withValues(alpha: 0.5),
+                                    Colors.white.withValues(alpha: 0),
+                                  ],
+                                  stops: [at(sheen - 0.12), at(sheen), at(sheen + 0.12)],
+                                ).createShader(bounds);
+                              },
+                              child: Image(
+                                image: _image ?? SplashCover.asset,
+                                width: side,
+                                height: side,
+                                semanticLabel: 'Wardkeep',
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      // The name, under the shield (the shield stays in the middle, where the launch screen has it).
-                      Transform.translate(
-                        offset: Offset(0, side / 2 + 36 + 10 * (1 - _name.value)),
-                        child: Opacity(
-                          opacity: _name.value * shown,
-                          child: Text(
-                            'Wardkeep',
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 1.2,
-                              color: colors.onSurface,
+                        // The name, under the shield (the shield stays in the middle, where the launch screen has it).
+                        Transform.translate(
+                          offset: Offset(0, side / 2 + 36 + 10 * (1 - _name.value)),
+                          child: Opacity(
+                            opacity: _name.value * shown,
+                            child: Text(
+                              'Wardkeep',
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 1.2,
+                                color: colors.onSurface,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
               ),
             );
           },

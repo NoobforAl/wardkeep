@@ -22,10 +22,12 @@ void main() {
         {'id': 'b', 'name': 'Server B', 'protocol': 'trojan', 'server': 'b.example.com', 'port': 443, 'password': 'pw'},
       ],
     });
-    await tester.pumpWidget(ProviderScope(
-      overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(engine)],
-      child: const WardkeepApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(engine)],
+        child: const WardkeepApp(),
+      ),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Connect').last); // on a wide window the rail's label comes first
     await tester.pump();
@@ -45,9 +47,11 @@ void main() {
     final total = built.values.fold<int>(0, (a, b) => a + b);
     final top = built.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     // ignore: avoid_print
-    print('${size.width.toInt()}x${size.height.toInt()}: ${(total / ticks).toStringAsFixed(1)} widgets built per tick, '
-        '${(watch.elapsedMicroseconds / ticks / 1000).toStringAsFixed(2)} ms per tick; most built: '
-        '${top.take(8).map((e) => '${e.key} ${(e.value / ticks).toStringAsFixed(1)}').join(', ')}');
+    print(
+      '${size.width.toInt()}x${size.height.toInt()}: ${(total / ticks).toStringAsFixed(1)} widgets built per tick, '
+      '${(watch.elapsedMicroseconds / ticks / 1000).toStringAsFixed(2)} ms per tick; most built: '
+      '${top.take(8).map((e) => '${e.key} ${(e.value / ticks).toStringAsFixed(1)}').join(', ')}',
+    );
 
     await tester.tap(find.text('Disconnect'));
     await tester.pump(const Duration(milliseconds: 400));

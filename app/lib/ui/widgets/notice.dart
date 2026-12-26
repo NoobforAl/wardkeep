@@ -11,8 +11,10 @@ extension NoticeColors on ThemeData {
 
   /// Its background: the colour tinted into the surface, so it reads as red (or amber) on a dark theme and on
   /// a light one, and the text on it keeps the normal text colour and its contrast.
-  Color noticeBackground(NoticeTone tone) =>
-      Color.alphaBlend(noticeColor(tone).withValues(alpha: colorScheme.brightness == Brightness.dark ? 0.2 : 0.14), colorScheme.surface);
+  Color noticeBackground(NoticeTone tone) => Color.alphaBlend(
+    noticeColor(tone).withValues(alpha: colorScheme.brightness == Brightness.dark ? 0.2 : 0.14),
+    colorScheme.surface,
+  );
 }
 
 /// A failure told on the page itself (where a snackbar would be hidden, as under a bottom sheet): an icon, the
@@ -55,13 +57,21 @@ class Notice extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsetsDirectional.only(top: 1, end: 10),
-              child: Icon(tone == NoticeTone.error ? Icons.error_outline_rounded : Icons.warning_amber_rounded, color: color, size: 22),
+              child: Icon(
+                tone == NoticeTone.error ? Icons.error_outline_rounded : Icons.warning_amber_rounded,
+                color: color,
+                size: 22,
+              ),
             ),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(message, key: messageKey, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface)),
+                  Text(
+                    message,
+                    key: messageKey,
+                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface),
+                  ),
                   if (details.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
@@ -72,7 +82,10 @@ class Notice extends StatelessWidget {
                           if (detailsTitle != null)
                             Text(detailsTitle!, style: theme.textTheme.labelLarge?.copyWith(color: color)),
                           for (final line in details)
-                            SelectableText(line, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                            SelectableText(
+                              line,
+                              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                            ),
                         ],
                       ),
                     ),
@@ -107,13 +120,20 @@ SnackBar noticeSnackBar(
   return SnackBar(
     duration: const Duration(seconds: 8),
     backgroundColor: theme.noticeBackground(tone),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: color.withValues(alpha: 0.65))),
-    action: actionLabel == null || onAction == null ? null : SnackBarAction(label: actionLabel, textColor: color, onPressed: onAction),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+      side: BorderSide(color: color.withValues(alpha: 0.65)),
+    ),
+    action: actionLabel == null || onAction == null
+        ? null
+        : SnackBarAction(label: actionLabel, textColor: color, onPressed: onAction),
     content: Row(
       children: [
         Icon(tone == NoticeTone.error ? Icons.error_outline_rounded : Icons.warning_amber_rounded, color: color),
         const SizedBox(width: 10),
-        Expanded(child: Text(message, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface))),
+        Expanded(
+          child: Text(message, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface)),
+        ),
       ],
     ),
   );

@@ -70,7 +70,10 @@ class DevicesScreen extends ConsumerWidget {
         if (status.self != null) _DeviceTile(device: status.self!, self: true, busyId: devices.busyId),
         for (final d in status.devices) _DeviceTile(device: d, busyId: devices.busyId),
         if (status.devices.isEmpty)
-          Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(l.devicesEmpty, textAlign: TextAlign.center))),
+          Padding(
+            padding: const EdgeInsets.all(32),
+            child: Center(child: Text(l.devicesEmpty, textAlign: TextAlign.center)),
+          ),
       ],
     );
   }
@@ -143,7 +146,11 @@ class _DeviceTile extends ConsumerWidget {
       leading: Stack(
         clipBehavior: Clip.none,
         children: [
-          Icon(_osIcon(device.os), size: 32, color: online ? scheme.onSurface : scheme.onSurfaceVariant.withValues(alpha: 0.5)),
+          Icon(
+            _osIcon(device.os),
+            size: 32,
+            color: online ? scheme.onSurface : scheme.onSurfaceVariant.withValues(alpha: 0.5),
+          ),
           PositionedDirectional(
             end: -2,
             bottom: -2,
@@ -166,7 +173,8 @@ class _DeviceTile extends ConsumerWidget {
         children: [
           for (final line in lines) LtrText(line, overflow: TextOverflow.ellipsis),
           Text(status),
-          if (action != null) Padding(padding: const EdgeInsets.only(top: 6), child: busyId == device.id ? const _Busy() : action),
+          if (action != null)
+            Padding(padding: const EdgeInsets.only(top: 6), child: busyId == device.id ? const _Busy() : action),
         ],
       ),
       trailing: PopupMenuButton<String>(
@@ -175,7 +183,8 @@ class _DeviceTile extends ConsumerWidget {
           final text = choice == 'name' ? (device.dnsName.isEmpty ? device.name : device.dnsName) : device.address;
           await Clipboard.setData(ClipboardData(text: text));
           if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.deviceCopied), duration: const Duration(seconds: 2)));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(l.deviceCopied), duration: const Duration(seconds: 2)));
           }
         },
         itemBuilder: (_) => [
@@ -191,6 +200,8 @@ class _Busy extends StatelessWidget {
   const _Busy();
 
   @override
-  Widget build(BuildContext context) =>
-      const Align(alignment: AlignmentDirectional.centerStart, child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)));
+  Widget build(BuildContext context) => const Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+  );
 }

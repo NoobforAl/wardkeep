@@ -38,7 +38,9 @@ Map<String, double> boundsToJson(Rect r) => {'x': r.left, 'y': r.top, 'w': r.wid
 /// The inverse of [boundsToJson]; null for anything that is not a rectangle.
 Rect? boundsFromJson(Object? j) {
   if (j is! Map) return null;
-  final raw = [for (final k in const ['x', 'y', 'w', 'h']) j[k]];
+  final raw = [
+    for (final k in const ['x', 'y', 'w', 'h']) j[k],
+  ];
   if (raw.any((e) => e is! num || !e.toDouble().isFinite)) return null;
   final values = [for (final e in raw) (e as num).toDouble()];
   return Rect.fromLTWH(values[0], values[1], values[2], values[3]);

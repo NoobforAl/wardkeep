@@ -51,7 +51,10 @@ class _PagePanel extends StatelessWidget {
         color: scheme.surface,
         child: Align(
           alignment: Alignment.topCenter,
-          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: _shellPageWidth), child: child),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _shellPageWidth),
+            child: child,
+          ),
         ),
       );
     }

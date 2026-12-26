@@ -22,8 +22,10 @@ class ShareScreen extends ConsumerStatefulWidget {
 
 class _ShareScreenState extends ConsumerState<ShareScreen> {
   late final Future<String> _link = ref.read(engineProvider).exportLink(widget.profile);
-  late final Future<List<WarningSpec>> _warnings =
-      ref.read(engineProvider).warnings(widget.profile).catchError((_) => const <WarningSpec>[]);
+  late final Future<List<WarningSpec>> _warnings = ref
+      .read(engineProvider)
+      .warnings(widget.profile)
+      .catchError((_) => const <WarningSpec>[]);
 
   @override
   Widget build(BuildContext context) {

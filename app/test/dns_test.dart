@@ -27,19 +27,21 @@ final _profile = ProfileInfo.fromJson({
   'port': 443,
 });
 
-ProviderContainer _container() => ProviderContainer(overrides: [
-      storeProvider.overrideWithValue(AppStore.memory({})),
-      engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
-    ]);
+ProviderContainer _container() => ProviderContainer(
+  overrides: [
+    storeProvider.overrideWithValue(AppStore.memory({})),
+    engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+  ],
+);
 
 Widget _app(ProviderContainer c, Widget home) => UncontrolledProviderScope(
-      container: c,
-      child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: home,
-      ),
-    );
+  container: c,
+  child: MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: home,
+  ),
+);
 
 void main() {
   group('reading stamps', () {
@@ -82,7 +84,15 @@ void main() {
 
   group('the resolver setting', () {
     test('URLs, bare IPs and resolver stamps are accepted; relays and junk are not', () {
-      for (final ok in ['https://1.1.1.1/dns-query', 'tls://9.9.9.9', 'tcp://8.8.8.8', 'udp://8.8.8.8', '1.1.1.1', quad9, cloudflareDoh]) {
+      for (final ok in [
+        'https://1.1.1.1/dns-query',
+        'tls://9.9.9.9',
+        'tcp://8.8.8.8',
+        'udp://8.8.8.8',
+        '1.1.1.1',
+        quad9,
+        cloudflareDoh,
+      ]) {
         expect(checkDnsSetting(ok).ok, isTrue, reason: ok);
       }
       expect(checkDnsSetting(relayBerlin).problem, DnsProblem.relayAsResolver);
@@ -102,7 +112,11 @@ void main() {
       expect(describeDns(quad9), 'DNSCrypt · quad9.net');
       expect(describeDns(quad9, relayBerlin), 'DNSCrypt · quad9.net (anonymized)');
       expect(describeDns(quad9, relayBerlin, 'anonymisé'), 'DNSCrypt · quad9.net (anonymisé)');
-      expect(describeDns(cloudflareDoh, relayBerlin), 'DoH · dns.cloudflare.com', reason: 'a relay only applies to DNSCrypt');
+      expect(
+        describeDns(cloudflareDoh, relayBerlin),
+        'DoH · dns.cloudflare.com',
+        reason: 'a relay only applies to DNSCrypt',
+      );
       expect(describeDns('tls://1.1.1.1'), 'tls://1.1.1.1');
       expect(isDefaultDns(SettingsState.defaultRemoteDns), isTrue);
       expect(isDefaultDns(''), isTrue);
@@ -193,7 +207,9 @@ void main() {
       expect(c.read(settingsProvider).remoteDns, SettingsState.defaultRemoteDns);
     });
 
-    testWidgets('Anonymized needs a DNSCrypt resolver; turning it on picks a relay of another operator', (tester) async {
+    testWidgets('Anonymized needs a DNSCrypt resolver; turning it on picks a relay of another operator', (
+      tester,
+    ) async {
       final c = await open(tester);
       final toggle = find.byKey(const ValueKey('dns-anonymized'));
       expect(tester.widget<SwitchListTile>(toggle).onChanged, isNull, reason: 'the default is not DNSCrypt');
@@ -231,7 +247,9 @@ void main() {
       expect(c.read(settingsProvider).dnsRelay, '');
     });
 
-    testWidgets('a custom address: errors are named, Save stays off until it is valid, then it is stored', (tester) async {
+    testWidgets('a custom address: errors are named, Save stays off until it is valid, then it is stored', (
+      tester,
+    ) async {
       final c = await open(tester);
       final field = find.byKey(const ValueKey('dns-custom-field'));
       final save = find.byKey(const ValueKey('dns-custom-save'));

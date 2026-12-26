@@ -9,22 +9,22 @@ import '../../engine/engine.dart';
 import '../../l10n/errors.dart';
 import '../../l10n/l10n.dart';
 import '../../state/dns_state.dart';
+import '../../state/geo_data.dart';
 import '../../state/location.dart';
 import '../../state/providers.dart';
 import '../layout.dart';
 import '../motion.dart';
 import '../theme.dart';
 import '../widgets/country_flag.dart';
-import '../../state/geo_data.dart';
 import '../widgets/credentials_dialog.dart';
 import '../widgets/earth_globe.dart';
 import '../widgets/hop_info.dart';
 import '../widgets/star_field.dart';
 import '../widgets/usage_sheet.dart';
-import 'dns_screen.dart';
 import 'devices_screen.dart';
-import 'location_screen.dart';
+import 'dns_screen.dart';
 import 'import_screen.dart';
+import 'location_screen.dart';
 import 'profiles_screen.dart';
 import 'settings_screen.dart';
 
@@ -43,8 +43,7 @@ class HomeScreen extends ConsumerWidget {
     ref.listen(connectionProvider.select((s) => s.failover), (prev, next) {
       if (next == null || next.at == prev?.at) return;
       final profiles = ref.read(profilesProvider);
-      String name(String id) =>
-          profiles.where((p) => p.id == id).firstOrNull?.name ?? id;
+      String name(String id) => profiles.where((p) => p.id == id).firstOrNull?.name ?? id;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           duration: const Duration(seconds: 6),
@@ -82,10 +81,14 @@ class HomeScreen extends ConsumerWidget {
           child: LayoutBuilder(
             builder: (context, box) {
               if (wide) return _WideBody(scheme: scheme);
-              final geometry = _Geometry(box, MediaQuery.paddingOf(context).top, MediaQuery.textScalerOf(context),
-                  connected: conn.status == ConnStatus.connected,
-                  route: conn.status == ConnStatus.connected && conn.torPath.isNotEmpty,
-                  dns: !isDefaultDns(ref.watch(settingsProvider.select((s) => s.remoteDns))));
+              final geometry = _Geometry(
+                box,
+                MediaQuery.paddingOf(context).top,
+                MediaQuery.textScalerOf(context),
+                connected: conn.status == ConnStatus.connected,
+                route: conn.status == ConnStatus.connected && conn.torPath.isNotEmpty,
+                dns: !isDefaultDns(ref.watch(settingsProvider.select((s) => s.remoteDns))),
+              );
               // The globe and the status sit at fixed places. Where they do not fit (a short screen,
               // a landscape phone, large text) the page scrolls instead of hiding behind the panel. It is as
               // tall as the status really is: a long country name takes two lines, which no estimate knows.
@@ -148,19 +151,21 @@ class HomeScreen extends ConsumerWidget {
       bottomNavigationBar: wide
           ? null
           : SafeArea(
-        child: Center(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _columnWidth),
-            // A long error, large text or a small screen must not push the page off: the panel
-            // takes at most half the height and scrolls.
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.5),
-              child: SingleChildScrollView(child: _BottomPanel(state: conn, scheme: scheme)),
+              child: Center(
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _columnWidth),
+                  // A long error, large text or a small screen must not push the page off: the panel
+                  // takes at most half the height and scrolls.
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.5),
+                    child: SingleChildScrollView(
+                      child: _BottomPanel(state: conn, scheme: scheme),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -171,15 +176,11 @@ const _columnWidth = 480.0;
 /// server needs one.
 Future<void> _toggle(BuildContext context, WidgetRef ref) async {
   final ctrl = ref.read(connectionProvider.notifier);
-  if (ref.read(connectionPlanProvider) == null ||
-      ref.read(connectionProvider).status == ConnStatus.disconnecting) {
+  if (ref.read(connectionPlanProvider) == null || ref.read(connectionProvider).status == ConnStatus.disconnecting) {
     return;
   }
   final profile = ref.read(selectedProfileProvider);
-  if (!ctrl.isActive &&
-      profile != null &&
-      profile.needsCredentials &&
-      !profile.hasCredentials) {
+  if (!ctrl.isActive && profile != null && profile.needsCredentials && !profile.hasCredentials) {
     if (!await askCredentials(context, ref, profile)) return;
   }
   if (!ctrl.isActive && profile != null && context.mounted && !await confirmOverLimit(context, ref, profile)) return;
@@ -198,11 +199,20 @@ String? _exitCode(WidgetRef ref, EngineState conn) {
 /// Where things sit: the globe and the status block under it form one group, centred (a little
 /// above the middle) between the top bar and the bottom panel.
 class _Geometry {
-  factory _Geometry(BoxConstraints box, double safeTop, TextScaler text, {required bool connected, bool route = false, bool dns = false}) {
+  factory _Geometry(
+    BoxConstraints box,
+    double safeTop,
+    TextScaler text, {
+    required bool connected,
+    bool route = false,
+    bool dns = false,
+  }) {
     // The status block: a title and a chip, or (connected) also the clock, the speed and a DNS server
     // of the user's own; as large as the text is.
     const topBar = 54.0, minGlobe = 56.0;
-    final status = ((connected ? 192.0 : 100.0) + (route ? _TorRoute.height + 40 : 0) + (connected && dns ? 32 : 0)) * math.min(text.scale(1), 1.6);
+    final status =
+        ((connected ? 192.0 : 100.0) + (route ? _TorRoute.height + 40 : 0) + (connected && dns ? 32 : 0)) *
+        math.min(text.scale(1), 1.6);
     final region = box.maxHeight - safeTop - topBar;
     final gap = region < 330 ? 10.0 : 22.0; // on a short screen the globe and its status huddle
     final diameter = math.max(minGlobe, math.min(math.min(box.maxWidth * 0.74, 400.0), region - gap - status));
@@ -255,7 +265,10 @@ class _WideBodyState extends State<_WideBody> {
           backgroundColor: scheme.surface.withValues(alpha: 0.8),
           leading: Padding(
             padding: const EdgeInsets.only(top: 12, bottom: 20),
-            child: Tooltip(message: l.appName, child: Icon(Icons.shield_rounded, color: scheme.primary, size: 28)),
+            child: Tooltip(
+              message: l.appName,
+              child: Icon(Icons.shield_rounded, color: scheme.primary, size: 28),
+            ),
           ),
           destinations: [
             NavigationRailDestination(
@@ -365,7 +378,11 @@ class _ConnectionPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 24),
-              SizedBox(width: globe, height: globe, child: _Earth(state: state)),
+              SizedBox(
+                width: globe,
+                height: globe,
+                child: _Earth(state: state),
+              ),
             ],
           ),
         );
@@ -397,7 +414,9 @@ class _Earth extends ConsumerWidget {
       exitCode = _exitCode(ref, state);
     } else if (state.status == ConnStatus.connecting) {
       final primary = ref.watch(connectionPlanProvider)?.primary;
-      if (primary != null && primary.protocol != 'tor' && !primary.isMesh) exitCode = ref.watch(profileCountryProvider)(primary);
+      if (primary != null && primary.protocol != 'tor' && !primary.isMesh) {
+        exitCode = ref.watch(profileCountryProvider)(primary);
+      }
     }
 
     // A Tor circuit: the route runs through its relays (bridge or entry, middle) to the exit relay.
@@ -547,8 +566,7 @@ class _HeroState extends ConsumerState<_Hero> {
                     padding: const EdgeInsets.only(top: 8),
                     child: SoftText(
                       [
-                        progressDetail(context.l10n, progress) ??
-                            stageLabel(context.l10n, progress.stage),
+                        progressDetail(context.l10n, progress) ?? stageLabel(context.l10n, progress.stage),
                         ?progress.profile,
                       ].join(' · '),
                       ms: 350,
@@ -612,7 +630,10 @@ class _HeroState extends ConsumerState<_Hero> {
             ms: 700,
             child: conn.torPath.isEmpty
                 ? const SizedBox.shrink()
-                : Padding(padding: const EdgeInsets.only(top: 12), child: _TorRoute(hops: conn.torPath)),
+                : Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: _TorRoute(hops: conn.torPath),
+                  ),
           ),
           SoftAppear(
             show: connected && conn.connectedSince != null,
@@ -829,8 +850,7 @@ class _TrafficRow extends StatelessWidget {
           Text(
             _fmt(bps),
             textDirection: TextDirection.ltr,
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: scheme.onSurfaceVariant),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
       ),
@@ -869,14 +889,10 @@ class _BottomPanel extends ConsumerWidget {
     final countryOf = ref.watch(profileCountryProvider);
 
     final active = switch (state.status) {
-      ConnStatus.connected ||
-      ConnStatus.connecting ||
-      ConnStatus.noInternet => true,
+      ConnStatus.connected || ConnStatus.connecting || ConnStatus.noInternet => true,
       _ => false,
     };
-    final connected =
-        state.status == ConnStatus.connected ||
-        state.status == ConnStatus.noInternet;
+    final connected = state.status == ConnStatus.connected || state.status == ConnStatus.noInternet;
     final busy = state.status == ConnStatus.disconnecting;
 
     // What the row says: the choice, not the server it ended up on.
@@ -901,7 +917,9 @@ class _BottomPanel extends ConsumerWidget {
       decoration: BoxDecoration(
         color: scheme.surfaceContainer,
         borderRadius: floating ? BorderRadius.circular(24) : const BorderRadius.vertical(top: Radius.circular(32)),
-        border: floating ? Border.all(color: scheme.outlineVariant) : Border(top: BorderSide(color: scheme.outlineVariant)),
+        border: floating
+            ? Border.all(color: scheme.outlineVariant)
+            : Border(top: BorderSide(color: scheme.outlineVariant)),
       ),
       padding: EdgeInsets.fromLTRB(16, compact ? 10 : 14, 16, compact ? 10 : 14),
       child: Column(
@@ -990,12 +1008,8 @@ class _BottomPanel extends ConsumerWidget {
             _MainButton(
               label: connected
                   ? context.l10n.buttonDisconnect
-                  : (active
-                        ? context.l10n.buttonCancel
-                        : context.l10n.buttonConnect),
-              kind: connected
-                  ? _ButtonKind.stop
-                  : (active ? _ButtonKind.cancel : _ButtonKind.go),
+                  : (active ? context.l10n.buttonCancel : context.l10n.buttonConnect),
+              kind: connected ? _ButtonKind.stop : (active ? _ButtonKind.cancel : _ButtonKind.go),
               onPressed: busy ? null : () => _toggle(context, ref),
               progress: state.status == ConnStatus.connecting ? state.progress?.percent : null,
             ),
@@ -1049,8 +1063,7 @@ class _MainButton extends StatelessWidget {
             tween: Tween(end: fill == null ? 1 : 0),
             duration: duration,
             curve: softCurve,
-            builder: (context, goNow, _) =>
-                _buttonBody(context, fillNow, fgNow ?? fg, goNow, percent),
+            builder: (context, goNow, _) => _buttonBody(context, fillNow, fgNow ?? fg, goNow, percent),
           ),
         ),
       ),

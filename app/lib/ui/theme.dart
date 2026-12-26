@@ -140,7 +140,9 @@ ThemeData buildTheme(Brightness brightness) {
       ),
     ),
     // Buttons are 16 sp, like the main one.
-    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(shape: shape, textStyle: text.titleMedium)),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(shape: shape, textStyle: text.titleMedium),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: scheme.surfaceContainerHigh,
@@ -204,8 +206,8 @@ Color statusColor(ConnStatus status, ColorScheme scheme) {
   return switch (status) {
     // Darker in the light theme, where the pale glow colours would not read.
     ConnStatus.connected => scheme.brightness == Brightness.dark ? connectedGreen : scheme.secondary,
-    ConnStatus.connecting || ConnStatus.disconnecting =>
-      scheme.brightness == Brightness.dark ? connectingAmber : scheme.tertiary,
+    ConnStatus.connecting ||
+    ConnStatus.disconnecting => scheme.brightness == Brightness.dark ? connectingAmber : scheme.tertiary,
     ConnStatus.error => scheme.error,
     ConnStatus.noInternet => scheme.outline,
     ConnStatus.disconnected => scheme.outline,

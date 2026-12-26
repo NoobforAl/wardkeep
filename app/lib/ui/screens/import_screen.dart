@@ -84,7 +84,13 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final target = _noticeKey.currentContext;
       if (target != null && target.mounted) {
-        unawaited(Scrollable.ensureVisible(target, duration: soft(context, 300), alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd));
+        unawaited(
+          Scrollable.ensureVisible(
+            target,
+            duration: soft(context, 300),
+            alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+          ),
+        );
       }
     });
   }
@@ -131,9 +137,11 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
 
   /// Opens the subscription form in place of this page, optionally prefilled.
   void _openSubscription([String url = '']) {
-    unawaited(Navigator.of(context).pushReplacement<void, void>(
-      AppRoute<void>(builder: (_) => SubscriptionScreen(initialUrl: url)),
-    ));
+    unawaited(
+      Navigator.of(context).pushReplacement<void, void>(
+        AppRoute<void>(builder: (_) => SubscriptionScreen(initialUrl: url)),
+      ),
+    );
   }
 
   Future<void> _import() async {
@@ -159,7 +167,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       _say(context.l10n.importNothing(describeError(context.l10n, e)));
       return;
     }
-    final added = ref.read(profilesProvider.notifier).addAll(ref.read(groupsProvider.notifier).place(_controller.text, result.profiles));
+    final added = ref
+        .read(profilesProvider.notifier)
+        .addAll(ref.read(groupsProvider.notifier).place(_controller.text, result.profiles));
     if (!mounted) return;
     if (result.profiles.isNotEmpty && result.errors.isEmpty) {
       final messenger = ScaffoldMessenger.of(context);
@@ -190,82 +200,87 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       appBar: AppBar(title: Text(l.importTitle)),
       // The Import button is part of the body, not a Scaffold footer: the body shrinks above the keyboard,
       // a footer would stay behind it.
-      body: Column(children: [
-        Expanded(
-          child: LayoutBuilder(builder: (context, box) {
-            final wide = box.maxWidth >= _twoColumns;
-            final header = Text(
-              l.importDescription,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-            );
-            final methods = _Methods(
-              busy: _busy,
-              onScanQr: QrScanScreen.supported ? _scanQr : null,
-              onPaste: _paste,
-              onOpenFile: _openFile,
-              onSubscription: _openSubscription,
-              onTor: _addTor,
-            );
-            final form = Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _field(context),
-                // A failure is a red notice on the page itself; an import that worked in part is amber.
-                if (_message != null)
-                  Padding(
-                    key: _noticeKey,
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Notice(
-                      message: _message!,
-                      details: _details,
-                      detailsTitle: l.importDetails,
-                      tone: _partial ? NoticeTone.warning : NoticeTone.error,
-                      messageKey: const Key('importMessage'),
-                      detailsKey: const Key('importDetails'),
-                    ),
-                  ),
-                const SizedBox(height: 8),
-                const _Formats(),
-              ],
-            );
-            return SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: wide
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        header,
-                        const SizedBox(height: 16),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: methods),
-                            const SizedBox(width: 20),
-                            Expanded(child: form),
-                          ],
+      body: Column(
+        children: [
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final wide = box.maxWidth >= _twoColumns;
+                final header = Text(
+                  l.importDescription,
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                );
+                final methods = _Methods(
+                  busy: _busy,
+                  onScanQr: QrScanScreen.supported ? _scanQr : null,
+                  onPaste: _paste,
+                  onOpenFile: _openFile,
+                  onSubscription: _openSubscription,
+                  onTor: _addTor,
+                );
+                final form = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _field(context),
+                    // A failure is a red notice on the page itself; an import that worked in part is amber.
+                    if (_message != null)
+                      Padding(
+                        key: _noticeKey,
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Notice(
+                          message: _message!,
+                          details: _details,
+                          detailsTitle: l.importDetails,
+                          tone: _partial ? NoticeTone.warning : NoticeTone.error,
+                          messageKey: const Key('importMessage'),
+                          detailsKey: const Key('importDetails'),
                         ),
-                      ],
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [header, const SizedBox(height: 16), methods, const SizedBox(height: 20), form],
-                    ),
-            );
-          }),
-        ),
-        PinnedAction(
-          child: ValueListenableBuilder<TextEditingValue>(
-            valueListenable: _controller,
-            builder: (context, value, _) => FilledButton.icon(
-              onPressed: _busy || value.text.trim().isEmpty ? null : _import,
-              icon: _busy
-                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.download_rounded),
-              label: Text(l.actionImport),
+                      ),
+                    const SizedBox(height: 8),
+                    const _Formats(),
+                  ],
+                );
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  child: wide
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            header,
+                            const SizedBox(height: 16),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: methods),
+                                const SizedBox(width: 20),
+                                Expanded(child: form),
+                              ],
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [header, const SizedBox(height: 16), methods, const SizedBox(height: 20), form],
+                        ),
+                );
+              },
             ),
           ),
-        ),
-      ]),
+          PinnedAction(
+            child: ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _controller,
+              builder: (context, value, _) => FilledButton.icon(
+                onPressed: _busy || value.text.trim().isEmpty ? null : _import,
+                icon: _busy
+                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.download_rounded),
+                label: Text(l.actionImport),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -336,68 +351,102 @@ class _Methods extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return LayoutBuilder(builder: (context, box) {
-      final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
-      final grid = box.maxWidth / scale >= 320;
-      _MethodCard card(Key key, IconData icon, String title, String hint, VoidCallback? onTap) =>
-          _MethodCard(key: key, icon: icon, title: title, hint: hint, onTap: busy ? null : onTap, stacked: grid);
-      final cards = <Widget>[
-        if (onScanQr != null) card(const Key('importScanQr'), Icons.qr_code_scanner_rounded, l.importScanQrTitle, l.importScanQrHint, onScanQr),
-        card(const Key('importPaste'), Icons.content_paste_rounded, l.importPasteTitle, l.importPasteHint, onPaste),
-        card(const Key('importOpenFile'), Icons.file_open_outlined, l.importOpenFile, _breakable(l.importOpenFileHint), onOpenFile),
-        card(const Key('importSubscription'), Icons.add_link_rounded, l.importSubscriptionTitle, l.importSubscriptionHint, onSubscription),
-      ];
-      final tor = PopupMenuButton<String>(
-        key: const Key('importTor'),
-        enabled: !busy,
-        tooltip: l.importAddTor,
-        onSelected: onTor,
-        itemBuilder: (_) => [
-          iconMenuItem('', Icons.bolt_rounded, l.importTorDirect),
-          iconMenuItem('snowflake', Icons.ac_unit_rounded, l.importTorSnowflake),
-          iconMenuItem('obfs4', Icons.shield_outlined, l.importTorObfs4),
-        ],
-        // The menu button handles the tap; the card only shows what it is.
-        child: IgnorePointer(
-          child: _MethodCard(
-            icon: Icons.security_rounded,
-            title: l.importTor,
-            hint: l.importTorHint,
-            onTap: busy ? null : () {},
-            stacked: grid && cards.length.isOdd,
+    return LayoutBuilder(
+      builder: (context, box) {
+        final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        final grid = box.maxWidth / scale >= 320;
+        _MethodCard card(Key key, IconData icon, String title, String hint, VoidCallback? onTap) =>
+            _MethodCard(key: key, icon: icon, title: title, hint: hint, onTap: busy ? null : onTap, stacked: grid);
+        final cards = <Widget>[
+          if (onScanQr != null)
+            card(
+              const Key('importScanQr'),
+              Icons.qr_code_scanner_rounded,
+              l.importScanQrTitle,
+              l.importScanQrHint,
+              onScanQr,
+            ),
+          card(const Key('importPaste'), Icons.content_paste_rounded, l.importPasteTitle, l.importPasteHint, onPaste),
+          card(
+            const Key('importOpenFile'),
+            Icons.file_open_outlined,
+            l.importOpenFile,
+            _breakable(l.importOpenFileHint),
+            onOpenFile,
           ),
-        ),
-      );
-      cards.add(tor);
-      const gap = 12.0;
-      if (!grid) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final (i, c) in cards.indexed) ...[if (i > 0) const SizedBox(height: gap), c],
+          card(
+            const Key('importSubscription'),
+            Icons.add_link_rounded,
+            l.importSubscriptionTitle,
+            l.importSubscriptionHint,
+            onSubscription,
+          ),
+        ];
+        final tor = PopupMenuButton<String>(
+          key: const Key('importTor'),
+          enabled: !busy,
+          tooltip: l.importAddTor,
+          onSelected: onTor,
+          itemBuilder: (_) => [
+            iconMenuItem('', Icons.bolt_rounded, l.importTorDirect),
+            iconMenuItem('snowflake', Icons.ac_unit_rounded, l.importTorSnowflake),
+            iconMenuItem('obfs4', Icons.shield_outlined, l.importTorObfs4),
           ],
+          // The menu button handles the tap; the card only shows what it is.
+          child: IgnorePointer(
+            child: _MethodCard(
+              icon: Icons.security_rounded,
+              title: l.importTor,
+              hint: l.importTorHint,
+              onTap: busy ? null : () {},
+              stacked: grid && cards.length.isOdd,
+            ),
+          ),
         );
-      }
-      // Two to a row, each row as tall as its taller card; an odd one out takes the whole last row.
-      final rows = <Widget>[];
-      for (var i = 0; i < cards.length; i += 2) {
-        if (i > 0) rows.add(const SizedBox(height: gap));
-        rows.add(i + 1 < cards.length
-            ? IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [Expanded(child: cards[i]), const SizedBox(width: gap), Expanded(child: cards[i + 1])],
-                ),
-              )
-            : cards[i]);
-      }
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows);
-    });
+        cards.add(tor);
+        const gap = 12.0;
+        if (!grid) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, c) in cards.indexed) ...[if (i > 0) const SizedBox(height: gap), c],
+            ],
+          );
+        }
+        // Two to a row, each row as tall as its taller card; an odd one out takes the whole last row.
+        final rows = <Widget>[];
+        for (var i = 0; i < cards.length; i += 2) {
+          if (i > 0) rows.add(const SizedBox(height: gap));
+          rows.add(
+            i + 1 < cards.length
+                ? IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: cards[i]),
+                        const SizedBox(width: gap),
+                        Expanded(child: cards[i + 1]),
+                      ],
+                    ),
+                  )
+                : cards[i],
+          );
+        }
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows);
+      },
+    );
   }
 }
 
 class _MethodCard extends StatelessWidget {
-  const _MethodCard({super.key, required this.icon, required this.title, required this.hint, required this.onTap, required this.stacked});
+  const _MethodCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.hint,
+    required this.onTap,
+    required this.stacked,
+  });
 
   final IconData icon;
   final String title, hint;
@@ -441,7 +490,13 @@ class _MethodCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [badge, const SizedBox(height: 10), words],
                   )
-                : Row(children: [badge, const SizedBox(width: 14), Expanded(child: words)]),
+                : Row(
+                    children: [
+                      badge,
+                      const SizedBox(width: 14),
+                      Expanded(child: words),
+                    ],
+                  ),
           ),
         ),
       ),
@@ -460,18 +515,18 @@ class _Formats extends StatelessWidget {
     final scheme = theme.colorScheme;
     final small = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
     Widget item(String text) => Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: 2, end: 8),
-                child: Icon(Icons.check_rounded, size: 16, color: scheme.primary),
-              ),
-              Expanded(child: Text(text, style: small)),
-            ],
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: 2, end: 8),
+            child: Icon(Icons.check_rounded, size: 16, color: scheme.primary),
           ),
-        );
+          Expanded(child: Text(text, style: small)),
+        ],
+      ),
+    );
     return ExpansionTile(
       key: const Key('importFormats'),
       tilePadding: EdgeInsets.zero,

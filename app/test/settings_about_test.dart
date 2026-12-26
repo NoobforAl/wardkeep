@@ -13,18 +13,20 @@ Future<void> _pumpSettings(WidgetTester tester, {Locale? locale}) async {
   tester.view.physicalSize = const Size(412, 915);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(ProviderScope(
-    overrides: [
-      storeProvider.overrideWithValue(AppStore.memory({'onboarded': true})),
-      engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
-    ],
-    child: MaterialApp(
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: const SettingsScreen(),
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        storeProvider.overrideWithValue(AppStore.memory({'onboarded': true})),
+        engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+      ],
+      child: MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const SettingsScreen(),
+      ),
     ),
-  ));
+  );
   await tester.pumpAndSettle();
   final about = find.byKey(const Key('settings-about'));
   await tester.scrollUntilVisible(about, 300, scrollable: find.byType(Scrollable).first);
@@ -32,13 +34,15 @@ Future<void> _pumpSettings(WidgetTester tester, {Locale? locale}) async {
 }
 
 void main() {
-  setUp(() => PackageInfo.setMockInitialValues(
-        appName: 'Wardkeep',
-        packageName: 'dev.omnitun.app',
-        version: '0.3.0',
-        buildNumber: '2001',
-        buildSignature: '',
-      ));
+  setUp(
+    () => PackageInfo.setMockInitialValues(
+      appName: 'Wardkeep',
+      packageName: 'dev.omnitun.app',
+      version: '0.3.0',
+      buildNumber: '2001',
+      buildSignature: '',
+    ),
+  );
 
   testWidgets('the app info is centered at the end of settings, not in a card: name, version, license', (tester) async {
     await _pumpSettings(tester);
@@ -64,7 +68,11 @@ void main() {
     expect(find.byType(PrivacyScreen), findsOneWidget);
     final l = await AppLocalizations.delegate.load(const Locale('en'));
     expect(find.text(l.privacyIntro), findsOneWidget);
-    await tester.scrollUntilVisible(find.textContaining('November 1, 2026'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.textContaining('November 1, 2026'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text(l.privacyChanges), findsOneWidget);
   });
 
@@ -73,12 +81,14 @@ void main() {
       tester.view.physicalSize = const Size(320, 568);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(MaterialApp(
-        locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const PrivacyScreen(),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const PrivacyScreen(),
+        ),
+      );
       await tester.pumpAndSettle();
       final l = await AppLocalizations.delegate.load(locale);
       final last = find.textContaining(l.privacyUpdated('').trim().replaceAll(RegExp(r'[:：]$'), ''));

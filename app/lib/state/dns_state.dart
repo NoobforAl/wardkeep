@@ -165,7 +165,9 @@ DnsCheck parseDnsStamp(String input) {
       break;
   }
   if (reader.failed || !reader.atEnd) return const DnsCheck.bad(DnsProblem.damaged);
-  return DnsCheck.ok(stamp: DnsStamp(kind: kind, props: props, address: address, name: name));
+  return DnsCheck.ok(
+    stamp: DnsStamp(kind: kind, props: props, address: address, name: name),
+  );
 }
 
 String _hostOnly(String hostPort) {
@@ -246,9 +248,9 @@ List<DnsListEntry> get dnsCryptChoices => kDnsCryptResolvers;
 
 /// The text before the first `-` or `.` of a list name, without the `anon-`/`doh-` marker: the operator.
 String dnsOperatorOf(String name) {
-  final bare = name.replaceFirst(RegExp(r'^(anon-|doh-)'), '').replaceFirst('dnscry.pt-anon-', 'dnscry-');
+  final bare = name.replaceFirst(RegExp('^(anon-|doh-)'), '').replaceFirst('dnscry.pt-anon-', 'dnscry-');
   // Numbered nodes (scaleway, scaleway2) belong to one operator.
-  return bare.split(RegExp(r'[-.]')).first.toLowerCase().replaceAll(RegExp(r'\d+$'), '');
+  return bare.split(RegExp('[-.]')).first.toLowerCase().replaceAll(RegExp(r'\d+$'), '');
 }
 
 /// The relay to use with [resolver] when the person turns "Anonymized" on: from another operator
@@ -256,7 +258,10 @@ String dnsOperatorOf(String name) {
 /// in another country. Null when the list has nothing suitable.
 DnsListEntry? pickRelayFor(DnsListEntry resolver, [List<DnsListEntry> relays = kDnsRelays]) {
   final op = dnsOperatorOf(resolver.name);
-  final other = [for (final r in relays) if (dnsOperatorOf(r.name) != op) r];
+  final other = [
+    for (final r in relays)
+      if (dnsOperatorOf(r.name) != op) r,
+  ];
   if (other.isEmpty) return null;
   return other.where((r) => r.country.isNotEmpty && r.country != resolver.country).firstOrNull ?? other.first;
 }

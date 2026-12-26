@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import '../motion.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,8 +15,9 @@ import '../../state/country_zones.dart';
 import '../../state/ipdb_state.dart';
 import '../../state/providers.dart';
 import '../insets.dart';
-import 'bypass_countries_screen.dart';
 import '../layout.dart';
+import '../motion.dart';
+import 'bypass_countries_screen.dart';
 
 /// Lists of domains, addresses and ranges that go around the VPN (or, in
 /// "only these" mode, the only ones that use it).
@@ -57,7 +57,11 @@ class BypassScreen extends ConsumerWidget {
   }
 
   Future<void> _fromUrl(BuildContext context) async {
-    final url = await showDialog<String>(animationStyle: softAnimation, context: context, builder: (_) => const _UrlDialog());
+    final url = await showDialog<String>(
+      animationStyle: softAnimation,
+      context: context,
+      builder: (_) => const _UrlDialog(),
+    );
     if (url == null || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     final l = context.l10n;
@@ -261,7 +265,10 @@ class _UrlDialogState extends State<_UrlDialog> {
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.actionCancel)),
-        FilledButton(onPressed: () => Navigator.pop(context, _controller.text.trim()), child: Text(context.l10n.actionDownload)),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _controller.text.trim()),
+          child: Text(context.l10n.actionDownload),
+        ),
       ],
     );
   }
@@ -350,7 +357,10 @@ class _BypassEditScreenState extends ConsumerState<BypassEditScreen> {
       appBar: AppBar(
         title: Text(widget.existing == null ? context.l10n.bypassNewList : context.l10n.bypassEditList),
         actions: [
-          TextButton(onPressed: report == null || report.entries == 0 ? null : _save, child: Text(context.l10n.actionSave)),
+          TextButton(
+            onPressed: report == null || report.entries == 0 ? null : _save,
+            child: Text(context.l10n.actionSave),
+          ),
         ],
       ),
       body: Center(
@@ -377,7 +387,7 @@ class _BypassEditScreenState extends ConsumerState<BypassEditScreen> {
                   alignLabelWithHint: true,
                   labelText: context.l10n.bypassEntriesLabel,
                   hintText: 'example.com\nfull:www.example.org\nkeyword:bank\n203.0.113.0/24',
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
@@ -387,29 +397,33 @@ class _BypassEditScreenState extends ConsumerState<BypassEditScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-              if (_checkError != null)
-                Text(_checkError!, style: TextStyle(color: scheme.error))
-              else if (report != null) ...[
-                Text(
-                  report.entries == 0
-                      ? context.l10n.bypassNoUsable
-                      : context.l10n.bypassSummary(
-                          context.l10n.entriesCount(report.entries),
-                          context.l10n.bypassNames(report.domains),
-                          context.l10n.bypassRanges(report.ranges),
+                    if (_checkError != null)
+                      Text(_checkError!, style: TextStyle(color: scheme.error))
+                    else if (report != null) ...[
+                      Text(
+                        report.entries == 0
+                            ? context.l10n.bypassNoUsable
+                            : context.l10n.bypassSummary(
+                                context.l10n.entriesCount(report.entries),
+                                context.l10n.bypassNames(report.domains),
+                                context.l10n.bypassRanges(report.ranges),
+                              ),
+                      ),
+                      if (report.issues.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          context.l10n.bypassIgnored(report.issues.length),
+                          style: TextStyle(color: scheme.error),
                         ),
-                ),
-                if (report.issues.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    context.l10n.bypassIgnored(report.issues.length),
-                    style: TextStyle(color: scheme.error),
-                  ),
-                  for (final i in report.issues.take(8))
-                    Text('  ${i.line}: ${i.text} — ${bypassIssueText(context.l10n, i)}', style: Theme.of(context).textTheme.bodySmall),
-                  if (report.issues.length > 8) Text('  ${context.l10n.bypassMoreIssues(report.issues.length - 8)}'),
-                ],
-              ],
+                        for (final i in report.issues.take(8))
+                          Text(
+                            '  ${i.line}: ${i.text} — ${bypassIssueText(context.l10n, i)}',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        if (report.issues.length > 8)
+                          Text('  ${context.l10n.bypassMoreIssues(report.issues.length - 8)}'),
+                      ],
+                    ],
                   ],
                 ),
               ),

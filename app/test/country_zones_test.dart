@@ -18,7 +18,7 @@ class _Sources {
   final answers = <String, String>{}; // path -> body; a path that is not here is a 404
   final hits = <String>[];
   late final HttpServer server;
-  var bigBody = false;
+  bool bigBody = false;
 
   Future<void> start() async {
     server = await HttpServer.bind('127.0.0.1', 0);
@@ -37,10 +37,11 @@ class _Sources {
   String url(String path) => 'http://127.0.0.1:${server.port}$path';
 
   /// For the downloader: two places per family, the first one under /a, the second under /b.
-  List<List<String>> Function(String) get urls => (cc) => [
-    [url('/a/v4/$cc'), url('/b/v4/$cc')],
-    [url('/a/v6/$cc'), url('/b/v6/$cc')],
-  ];
+  List<List<String>> Function(String) get urls =>
+      (cc) => [
+        [url('/a/v4/$cc'), url('/b/v4/$cc')],
+        [url('/a/v6/$cc'), url('/b/v6/$cc')],
+      ];
 }
 
 void main() {
@@ -65,7 +66,9 @@ void main() {
   group('the list of a country', () {
     test('only blocks are taken from a downloaded text; comments and rubbish are dropped', () {
       expect(
-        parseZone('# Country: Iran\n2.57.3.0/24\n\n  5.160.0.0/20  # a comment\nnot a block\n2001:790::/32\n1.2.3.4\n<html>\n'),
+        parseZone(
+          '# Country: Iran\n2.57.3.0/24\n\n  5.160.0.0/20  # a comment\nnot a block\n2001:790::/32\n1.2.3.4\n<html>\n',
+        ),
         ['2.57.3.0/24', '5.160.0.0/20', '2001:790::/32'],
       );
       expect(parseZone(''), isEmpty);
@@ -99,20 +102,32 @@ void main() {
   });
 
   ProviderContainer container({Map<String, Object?> settings = const {}, bool failFirst = false}) {
-    final c = ProviderContainer(overrides: [
-      storeProvider.overrideWithValue(AppStore.memory({'settings': {'show_exit': false, ...settings}})),
-      engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
-      ipDbProvider.overrideWith(_NoDb.new),
-      countryZonesDirProvider.overrideWithValue(() async => Directory('${tmp.path}/zones')),
-      countryZonesDownloaderProvider.overrideWithValue(CountryZonesDownloader(urls: src.urls, timeout: const Duration(seconds: 5))),
-    ]);
+    final c = ProviderContainer(
+      overrides: [
+        storeProvider.overrideWithValue(
+          AppStore.memory({
+            'settings': {'show_exit': false, ...settings},
+          }),
+        ),
+        engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+        ipDbProvider.overrideWith(_NoDb.new),
+        countryZonesDirProvider.overrideWithValue(() async => Directory('${tmp.path}/zones')),
+        countryZonesDownloaderProvider.overrideWithValue(
+          CountryZonesDownloader(urls: src.urls, timeout: const Duration(seconds: 5)),
+        ),
+      ],
+    );
     addTearDown(c.dispose);
     return c;
   }
 
   test('a ticked country is downloaded once, kept on disk, and found again at the next start', () async {
     src.answers['/a/v4/ir'] = '2.57.3.0/24\n5.160.0.0/20\n';
-    final c = container(settings: {'bypass_countries': ['IR']});
+    final c = container(
+      settings: {
+        'bypass_countries': ['IR'],
+      },
+    );
     c.listen(countryZonesProvider, (_, _) {});
     expect(c.read(bypassCountryTextProvider), '', reason: 'nothing downloaded yet');
     await c.read(countryZonesProvider.notifier).ensure('ir');
@@ -125,7 +140,11 @@ void main() {
 
     // A later start: the list comes from the disk, with no download.
     src.hits.clear();
-    final again = container(settings: {'bypass_countries': ['IR']});
+    final again = container(
+      settings: {
+        'bypass_countries': ['IR'],
+      },
+    );
     again.listen(countryZonesProvider, (_, _) {});
     for (var i = 0; i < 50 && again.read(countryZonesProvider).isEmpty; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 40));
@@ -135,7 +154,11 @@ void main() {
   });
 
   test('a failed download is shown as failed, adds nothing to the bypass, and works when tried again', () async {
-    final c = container(settings: {'bypass_countries': ['IR']});
+    final c = container(
+      settings: {
+        'bypass_countries': ['IR'],
+      },
+    );
     c.listen(countryZonesProvider, (_, _) {});
     await c.read(countryZonesProvider.notifier).ensure('IR');
     expect(c.read(countryZonesProvider)['IR']!.status, ZoneStatus.failed);
@@ -150,35 +173,51 @@ void main() {
     late _FakeDownloader fake;
     Future<ProviderContainer> show(WidgetTester tester, {Map<String, Object?> store = const {}}) async {
       fake = _FakeDownloader();
-      final c = ProviderContainer(overrides: [
-        storeProvider.overrideWithValue(AppStore.memory({
-          'settings': {'show_exit': false},
-          'profiles': [
-            {'id': 's', 'name': 'Berlin', 'protocol': 'trojan', 'server': 'de1.example.com', 'port': 443, 'password': 'pw', 'country': 'DE'},
-          ],
-          'selected': 's',
-          ...store,
-        })),
-        engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
-        ipDbProvider.overrideWith(_NoDb.new),
-        countryZonesDirProvider.overrideWithValue(() async => Directory('${tmp.path}/zones')),
-        countryZonesDownloaderProvider.overrideWithValue(fake),
-      ]);
+      final c = ProviderContainer(
+        overrides: [
+          storeProvider.overrideWithValue(
+            AppStore.memory({
+              'settings': {'show_exit': false},
+              'profiles': [
+                {
+                  'id': 's',
+                  'name': 'Berlin',
+                  'protocol': 'trojan',
+                  'server': 'de1.example.com',
+                  'port': 443,
+                  'password': 'pw',
+                  'country': 'DE',
+                },
+              ],
+              'selected': 's',
+              ...store,
+            }),
+          ),
+          engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero)),
+          ipDbProvider.overrideWith(_NoDb.new),
+          countryZonesDirProvider.overrideWithValue(() async => Directory('${tmp.path}/zones')),
+          countryZonesDownloaderProvider.overrideWithValue(fake),
+        ],
+      );
       addTearDown(c.dispose);
-      await tester.pumpWidget(UncontrolledProviderScope(
-        container: c,
-        child: MaterialApp(
-          theme: buildTheme(Brightness.dark),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: const BypassCountriesScreen(),
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: MaterialApp(
+            theme: buildTheme(Brightness.dark),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const BypassCountriesScreen(),
+          ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
       return c;
     }
 
-    testWidgets('every country is offered; ticking one downloads its list, and the range count appears', (tester) async {
+    testWidgets('every country is offered; ticking one downloads its list, and the range count appears', (
+      tester,
+    ) async {
       src.answers['/a/v4/ir'] = '2.57.3.0/24\n5.160.0.0/20\n';
       final c = await show(tester);
       fake.lists['IR'] = ['2.57.3.0/24', '5.160.0.0/20'];
@@ -215,7 +254,9 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     });
 
-    testWidgets('ticking the country of the selected server says that its traffic would skip the VPN too', (tester) async {
+    testWidgets('ticking the country of the selected server says that its traffic would skip the VPN too', (
+      tester,
+    ) async {
       await show(tester);
       fake.lists['DE'] = ['3.0.0.0/15'];
       await tester.enterText(find.byType(TextField), 'germany');

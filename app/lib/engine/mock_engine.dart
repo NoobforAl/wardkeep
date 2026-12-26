@@ -37,8 +37,7 @@ class MockEngine implements VpnEngine {
     _states.add(s);
   }
 
-  void _log(String line) =>
-      _logs.add(LogRecord(time: DateTime.now(), level: 'info', source: 'core', msg: line));
+  void _log(String line) => _logs.add(LogRecord(time: DateTime.now(), level: 'info', source: 'core', msg: line));
 
   @override
   String get name => 'preview (mock)';
@@ -61,18 +60,22 @@ class MockEngine implements VpnEngine {
       await Future<void>.delayed(connectDelay ~/ 5);
       if (_state.status != ConnStatus.connecting) return;
     }
-    _emit(EngineState(
-      status: ConnStatus.connected,
-      activeProfileId: profile.id,
-      connectedSince: DateTime.now(),
-      progress: ConnectProgress('connected', 100, profile: profile.name),
-      torPath: profile.protocol == 'tor' ? torPath : const [],
-    ));
+    _emit(
+      EngineState(
+        status: ConnStatus.connected,
+        activeProfileId: profile.id,
+        connectedSince: DateTime.now(),
+        progress: ConnectProgress('connected', 100, profile: profile.name),
+        torPath: profile.protocol == 'tor' ? torPath : const [],
+      ),
+    );
     _log('connected, health probe ok');
     _traffic?.cancel();
     _traffic = Timer.periodic(const Duration(seconds: 1), (_) {
       final up = _rng.nextInt(200000), down = _rng.nextInt(2000000);
-      _emit(_state.copyWith(upBps: up, downBps: down, upTotal: _state.upTotal + up, downTotal: _state.downTotal + down));
+      _emit(
+        _state.copyWith(upBps: up, downBps: down, upTotal: _state.upTotal + up, downTotal: _state.downTotal + down),
+      );
     });
   }
 
@@ -93,14 +96,16 @@ class MockEngine implements VpnEngine {
     for (final line in text.split('\n').map((l) => l.trim()).where((l) => l.isNotEmpty)) {
       if (line.startsWith('tor://')) {
         final kind = line.substring(6).replaceAll('/', '');
-        profiles.add(ProfileInfo.fromJson({
-          'id': 'tor-$kind',
-          'name': kind.isEmpty ? 'Tor' : 'Tor ($kind)',
-          'protocol': 'tor',
-          'server': '',
-          'port': 0,
-          'tor': {'builtin': kind},
-        }));
+        profiles.add(
+          ProfileInfo.fromJson({
+            'id': 'tor-$kind',
+            'name': kind.isEmpty ? 'Tor' : 'Tor ($kind)',
+            'protocol': 'tor',
+            'server': '',
+            'port': 0,
+            'tor': {'builtin': kind},
+          }),
+        );
         continue;
       }
       final uri = Uri.tryParse(line);
@@ -114,13 +119,15 @@ class MockEngine implements VpnEngine {
         'wg' => 'wireguard',
         final s => s,
       };
-      profiles.add(ProfileInfo(
-        id: '${uri.scheme}-${uri.host}-${uri.port}-${profiles.length}',
-        name: uri.fragment.isEmpty ? '${uri.host}:${uri.port}' : Uri.decodeComponent(uri.fragment),
-        protocol: protocol,
-        server: uri.host,
-        port: uri.port,
-      ));
+      profiles.add(
+        ProfileInfo(
+          id: '${uri.scheme}-${uri.host}-${uri.port}-${profiles.length}',
+          name: uri.fragment.isEmpty ? '${uri.host}:${uri.port}' : Uri.decodeComponent(uri.fragment),
+          protocol: protocol,
+          server: uri.host,
+          port: uri.port,
+        ),
+      );
     }
     return ImportResult(profiles, errors);
   }
@@ -148,7 +155,13 @@ class MockEngine implements VpnEngine {
         FormFieldSpec(key: 'server', label: 'Server', kind: 'text', required: true),
         FormFieldSpec(key: 'port', label: 'Port', kind: 'int'),
         FormFieldSpec(key: 'password', label: 'Password', kind: 'secret', required: true),
-        FormFieldSpec(key: 'tls.fingerprint', label: 'Fingerprint', kind: 'choice', choices: ['', 'chrome', 'firefox'], advanced: true),
+        FormFieldSpec(
+          key: 'tls.fingerprint',
+          label: 'Fingerprint',
+          kind: 'choice',
+          choices: ['', 'chrome', 'firefox'],
+          advanced: true,
+        ),
       ],
     ),
     ProtocolFormSpec(
@@ -190,16 +203,43 @@ class MockEngine implements VpnEngine {
     state: 'Running',
     network: 'home',
     domain: 'home.example',
-    self: const MeshDevice(id: 's', name: 'phone', dnsName: 'phone.home.example', os: 'android', addresses: ['100.64.0.1'], online: true),
+    self: const MeshDevice(
+      id: 's',
+      name: 'phone',
+      dnsName: 'phone.home.example',
+      os: 'android',
+      addresses: ['100.64.0.1'],
+      online: true,
+    ),
     devices: [
       const MeshDevice(
-        id: 'a', name: 'home-pc', dnsName: 'home-pc.home.example', os: 'windows', addresses: ['100.64.0.2', 'fd7a::2'],
-        online: true, exitOption: true, owner: 'Alice',
+        id: 'a',
+        name: 'home-pc',
+        dnsName: 'home-pc.home.example',
+        os: 'windows',
+        addresses: ['100.64.0.2', 'fd7a::2'],
+        online: true,
+        exitOption: true,
+        owner: 'Alice',
       ),
-      const MeshDevice(id: 'b', name: 'laptop', dnsName: 'laptop.home.example', os: 'linux', addresses: ['100.64.0.3'], online: true, owner: 'Alice'),
+      const MeshDevice(
+        id: 'b',
+        name: 'laptop',
+        dnsName: 'laptop.home.example',
+        os: 'linux',
+        addresses: ['100.64.0.3'],
+        online: true,
+        owner: 'Alice',
+      ),
       MeshDevice(
-        id: 'c', name: 'tablet', dnsName: 'tablet.home.example', os: 'android', addresses: ['100.64.0.4'], exitOption: true,
-        lastSeen: DateTime(2026, 10, 1, 12), owner: 'Alice',
+        id: 'c',
+        name: 'tablet',
+        dnsName: 'tablet.home.example',
+        os: 'android',
+        addresses: ['100.64.0.4'],
+        exitOption: true,
+        lastSeen: DateTime(2026, 10, 1, 12),
+        owner: 'Alice',
       ),
     ],
   );
@@ -215,7 +255,9 @@ class MockEngine implements VpnEngine {
     if (_state.status != ConnStatus.connected) throw EngineException('NOT_RUNNING', 'no mesh profile is connected');
     final target = mesh.devices.where((d) => d.id == id).firstOrNull;
     if (id.isNotEmpty && target == null) throw EngineException('MESH_FAILED', 'peer not found: $id');
-    if (target != null && !target.exitOption) throw EngineException('MESH_FAILED', 'peer does not offer exit node: $id');
+    if (target != null && !target.exitOption) {
+      throw EngineException('MESH_FAILED', 'peer does not offer exit node: $id');
+    }
     if (target != null && !target.online) throw EngineException('MESH_FAILED', 'the device is offline');
     mesh = MeshStatus(
       state: mesh.state,
@@ -225,8 +267,16 @@ class MockEngine implements VpnEngine {
       devices: [
         for (final d in mesh.devices)
           MeshDevice(
-            id: d.id, name: d.name, dnsName: d.dnsName, os: d.os, addresses: d.addresses, online: d.online,
-            exitOption: d.exitOption, exit: d.id == id && id.isNotEmpty, lastSeen: d.lastSeen, owner: d.owner,
+            id: d.id,
+            name: d.name,
+            dnsName: d.dnsName,
+            os: d.os,
+            addresses: d.addresses,
+            online: d.online,
+            exitOption: d.exitOption,
+            exit: d.id == id && id.isNotEmpty,
+            lastSeen: d.lastSeen,
+            owner: d.owner,
           ),
       ],
     );

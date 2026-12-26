@@ -39,10 +39,10 @@ class ProfileUsage {
   Map<String, dynamic> toJson() => {'up': up, 'down': down, if (since != null) 'since': since!.toIso8601String()};
 
   factory ProfileUsage.fromJson(Map<String, dynamic> j) => ProfileUsage(
-        up: (j['up'] as num?)?.toInt() ?? 0,
-        down: (j['down'] as num?)?.toInt() ?? 0,
-        since: DateTime.tryParse(j['since'] as String? ?? ''),
-      );
+    up: (j['up'] as num?)?.toInt() ?? 0,
+    down: (j['down'] as num?)?.toInt() ?? 0,
+    since: DateTime.tryParse(j['since'] as String? ?? ''),
+  );
 
   /// All of [parts] together.
   static ProfileUsage sum(Iterable<ProfileUsage> parts) {
@@ -58,7 +58,8 @@ class ProfileUsage {
 }
 
 /// A calendar day as the core writes it: 2026-12-27.
-String dayKey(DateTime d) => '${'${d.year}'.padLeft(4, '0')}-${'${d.month}'.padLeft(2, '0')}-${'${d.day}'.padLeft(2, '0')}';
+String dayKey(DateTime d) =>
+    '${'${d.year}'.padLeft(4, '0')}-${'${d.month}'.padLeft(2, '0')}-${'${d.day}'.padLeft(2, '0')}';
 
 /// Data used per server. The core counts and saves it (core/usage), so it is right too when the VPN ran without
 /// the app; this keeps the app's copy up to date. What versions before that counted themselves is still in the
@@ -123,10 +124,16 @@ class UsageController extends Notifier<Map<String, ProfileUsage>> {
   /// Starts counting servers from zero again.
   Future<void> reset(Set<String> ids) async {
     if (_old.keys.any(ids.contains)) {
-      _old = {for (final e in _old.entries) if (!ids.contains(e.key)) e.key: e.value};
+      _old = {
+        for (final e in _old.entries)
+          if (!ids.contains(e.key)) e.key: e.value,
+      };
       ref.read(storeProvider).write(_key, {for (final e in _old.entries) e.key: e.value.toJson()});
     }
-    state = {for (final e in state.entries) if (!ids.contains(e.key)) e.key: e.value};
+    state = {
+      for (final e in state.entries)
+        if (!ids.contains(e.key)) e.key: e.value,
+    };
     try {
       final report = await ref.read(engineProvider).resetUsage([...ids]);
       if (ref.mounted) _apply(report);
@@ -139,7 +146,9 @@ class UsageController extends Notifier<Map<String, ProfileUsage>> {
 final profileUsageProvider = NotifierProvider<UsageController, Map<String, ProfileUsage>>(UsageController.new);
 
 /// Bytes counted for one server (0 when nothing yet).
-final usageOfProvider = Provider.family<int, String>((ref, id) => ref.watch(profileUsageProvider.select((m) => m[id]?.total ?? 0)));
+final usageOfProvider = Provider.family<int, String>(
+  (ref, id) => ref.watch(profileUsageProvider.select((m) => m[id]?.total ?? 0)),
+);
 
 /// The user's own data limits, by server. The core holds them to it; it gets every change, and all of them again
 /// before each connection.
@@ -159,7 +168,8 @@ class LimitsController extends Notifier<Map<String, DataLimit>> {
   }
 
   /// Sets the limit of a server, or removes it (null).
-  void set(String id, DataLimit? limit) => _save({...state, id: ?limit}..removeWhere((k, _) => k == id && limit == null));
+  void set(String id, DataLimit? limit) =>
+      _save({...state, id: ?limit}..removeWhere((k, _) => k == id && limit == null));
 
   /// The servers were deleted.
   void forget(Set<String> ids) {
