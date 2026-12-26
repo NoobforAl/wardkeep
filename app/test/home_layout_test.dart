@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wardkeep/engine/mock_engine.dart';
@@ -24,6 +27,15 @@ const _screens = <(String, Size, double)>[
 ];
 
 void main() {
+  // The app's own font: the test font is much wider, and lines would wrap that do not in the app.
+  setUpAll(() async {
+    final inter = FontLoader('Inter');
+    for (final weight in [400, 500, 600, 700]) {
+      inter.addFont(Future.value(ByteData.sublistView(File('assets/fonts/Inter-$weight.ttf').readAsBytesSync())));
+    }
+    await inter.load();
+  });
+
   for (final (name, size, scale) in _screens) {
     testWidgets('home screen on a $name: nothing overflows, status and button are in view', (tester) async {
       tester.view.physicalSize = size;
@@ -67,6 +79,90 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
   }
+
+  // With a DNS server of the user's own, the connected screen has one line more: the speed must not end up behind the
+  // panel. (A page taller than the screen scrolls, so there it only has to be reachable.)
+  for (final (name, size, scale) in _screens) {
+    testWidgets('connected with a custom DNS server on a $name: the speed is not cut off', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      final store = AppStore.memory({
+        'onboarded': true,
+        'settings': {'remote_dns': 'tls://1.1.1.1'},
+        'profiles': [
+          {'id': 'a', 'name': 'A server', 'protocol': 'trojan', 'server': 'a.example.com', 'port': 443, 'password': 'pw'},
+        ],
+      });
+      await tester.pumpWidget(ProviderScope(
+        overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
+        child: const WardkeepApp(),
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Connect'));
+      // Frame by frame: the lines appear one after the other, each with its animation.
+      for (var i = 0; i < 50; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.textContaining('DNS: '), findsOneWidget);
+      final scroll = find.ancestor(of: find.textContaining('DNS: '), matching: find.byType(Scrollable)).first;
+      // Not a drag: a finger on the globe turns it.
+      final position = tester.state<ScrollableState>(scroll).position;
+      // With large text a wider number can move to a second line, which appears softly: wait until the size is settled.
+      double hidden() {
+        position.jumpTo(position.maxScrollExtent);
+        return tester.getRect(find.textContaining('B/s').last).bottom - (tester.getRect(scroll).bottom - 6);
+      }
+
+      for (var i = 0; i < 40 && hidden() > 0; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(hidden(), lessThanOrEqualTo(0));
+      await tester.tap(find.text('Disconnect'));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1)); // the store's delayed write
+    });
+  }
+
+  // The numbers change every second; the block they are in changes its size softly, and must not cut them off meanwhile.
+  testWidgets('the speed is never cut off while its numbers change', (tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final store = AppStore.memory({
+      'onboarded': true,
+      'profiles': [
+        {'id': 'a', 'name': 'A server', 'protocol': 'trojan', 'server': 'a.example.com', 'port': 443, 'password': 'pw'},
+      ],
+    });
+    await tester.pumpWidget(ProviderScope(
+      overrides: [storeProvider.overrideWithValue(store), engineProvider.overrideWithValue(MockEngine(connectDelay: Duration.zero))],
+      child: const WardkeepApp(),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Connect'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
+    final widths = <double>{};
+    for (var i = 0; i < 100; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      final speed = find.byType(Wrap).last;
+      final clip = tester.getRect(find.ancestor(of: speed, matching: find.byType(AnimatedSize)).first);
+      final pills = tester.getRect(find.textContaining('B/s').first).expandToInclude(tester.getRect(find.textContaining('B/s').last));
+      widths.add(pills.width);
+      // 32 before the first number (padding, icon, gap), 10 after the last.
+      expect(pills.left - 32, greaterThanOrEqualTo(clip.left - 0.5));
+      expect(pills.right + 10, lessThanOrEqualTo(clip.right + 0.5));
+    }
+    expect(widths.length, greaterThan(1), reason: 'the numbers never changed their width: nothing was tested');
+    await tester.tap(find.text('Disconnect'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
 
   // The other screens, on the screens most likely to overflow.
   for (final (name, size, scale) in _screens.where((s) => s.$2.width < 400)) {

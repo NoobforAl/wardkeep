@@ -13,6 +13,7 @@ import 'bypass_countries.dart';
 import 'ipdb_state.dart';
 import 'location.dart';
 import 'store.dart';
+import 'usage.dart';
 
 /// Overridden in main() with the store loaded from disk.
 final storeProvider = Provider<AppStore>((ref) => AppStore.memory());
@@ -75,24 +76,20 @@ class ProfilesController extends Notifier<List<ProfileInfo>> {
     return fresh.length;
   }
 
-  void remove(String id) {
-    _save(state.where((p) => p.id != id).toList());
-    _fixSelection();
-  }
+  void remove(String id) => removeMany({id});
 
   /// Deletes several servers at once (one save, one check of the selection).
   void removeMany(Set<String> ids) {
     if (ids.isEmpty) return;
     _save(state.where((p) => !ids.contains(p.id)).toList());
     _fixSelection();
+    ref.read(limitsProvider.notifier).forget(ids);
+    unawaited(ref.read(profileUsageProvider.notifier).reset(ids));
   }
 
   /// Deletes every server (all subscriptions' too) except the built-in Tor ones, which are the
   /// app's own default and never come from the user's files.
-  void clearAll() {
-    _save(state.where((p) => p.protocol == 'tor').toList());
-    _fixSelection();
-  }
+  void clearAll() => removeMany({for (final p in state) if (p.protocol != 'tor') p.id});
 
   /// When the chosen server is gone, or Auto has nothing left to start on, choose the default.
   void _fixSelection() {
@@ -118,6 +115,7 @@ class ProfilesController extends Notifier<List<ProfileInfo>> {
     next[at] = edited.group == keep.group ? edited : edited.inGroup(keep.group);
     // Another profile with the ID the edit now has would be a duplicate.
     _save([for (var i = 0; i < next.length; i++) if (i == at || next[i].id != edited.id) next[i]]);
+    ref.read(limitsProvider.notifier).moved(oldId, edited.id);
     if (edited.id != oldId && ref.read(selectedProfileIdProvider) == oldId) {
       ref.read(selectedProfileIdProvider.notifier).select(edited.id);
     }
@@ -355,6 +353,7 @@ final connectionPlanProvider = Provider<ConnectionPlan?>((ref) {
     ref.watch(profilesProvider),
     ref.watch(selectedProfileIdProvider),
     ref.watch(profileCountryProvider),
+    spent: ref.watch(spentServersProvider),
   );
 });
 
@@ -404,6 +403,11 @@ class ConnectionController extends Notifier<EngineState> {
     final plan = ref.read(connectionPlanProvider);
     if (plan == null) return;
     final settings = ref.read(settingsProvider);
+    try {
+      await ref.read(limitsProvider.notifier).sync();
+    } on EngineException catch (_) {
+      // The core that cannot be told of a limit cannot connect either: connect says why.
+    }
     await engine.connect(
       plan.primary,
       fallbacks: plan.fallbacks,

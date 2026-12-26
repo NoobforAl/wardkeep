@@ -217,6 +217,45 @@ void main() {
     );
   }, skip: exe == null ? 'wardkeep-svc not built' : false, timeout: const Timeout(Duration(seconds: 60)));
 
+  test('the core takes data limits, refuses a server over its limit, and reports usage', () async {
+    final dir = await Directory.systemTemp.createTemp('wardkeep-test');
+    // What an earlier connection left: 100 bytes today.
+    final now = DateTime.now();
+    final today = '${now.year}-${'${now.month}'.padLeft(2, '0')}-${'${now.day}'.padLeft(2, '0')}';
+    final engine = await DaemonEngine.launch(exe!, controlFile: '${dir.path}${Platform.pathSeparator}control.json', dataDir: dir.path);
+    addTearDown(() async {
+      engine.dispose();
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await dir.delete(recursive: true).catchError((_) => dir);
+    });
+    final server = (await engine.importText('trojan://pw@example.com:443#Remote')).profiles.single;
+    File('${dir.path}${Platform.pathSeparator}usage.json').writeAsStringSync(jsonEncode({
+      'servers': {
+        server.id: {
+          'total': {'up': 40, 'down': 60},
+          'days': {
+            today: {'up': 40, 'down': 60},
+          },
+        },
+      },
+    }));
+    final report = await engine.usage();
+    expect(report.servers[server.id]!.total.total, 100);
+    expect(report.servers[server.id]!.days, {today: 100});
+
+    await engine.setLimits({server.id: const DataLimit(bytes: 100, period: LimitPeriod.day)});
+    final last = engine.states.firstWhere((s) => s.status == ConnStatus.error || s.status == ConnStatus.noInternet);
+    await engine.connect(server, options: const ConnectOptions(systemProxy: false, listenPort: 0));
+    final state = await last.timeout(const Duration(seconds: 20));
+    if (state.status == ConnStatus.noInternet || state.errorCode == 'NO_NETWORK') {
+      markTestSkipped('no network available for the pre-connect check');
+      return;
+    }
+    expect(state.errorCode, 'DATA_LIMIT');
+    expect((await engine.resetUsage([server.id])).servers, isEmpty);
+    await expectLater(engine.setLimits({'x': const DataLimit(bytes: 0)}), throwsA(isA<EngineException>()));
+  }, skip: exe == null ? 'wardkeep-svc not built' : false, timeout: const Timeout(Duration(seconds: 60)));
+
   test('the exit lookup refuses without a tunnel (it would describe this device, not the VPN)', () async {
     final dir = await Directory.systemTemp.createTemp('wardkeep-test');
     final engine = await DaemonEngine.launch(exe!, controlFile: '${dir.path}${Platform.pathSeparator}control.json');

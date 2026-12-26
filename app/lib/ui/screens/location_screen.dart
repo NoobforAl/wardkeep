@@ -10,13 +10,13 @@ import '../../l10n/l10n.dart';
 import '../../state/countries.dart';
 import '../../state/location.dart';
 import '../../state/providers.dart';
-import '../../state/usage.dart';
 import '../widgets/profile_subtitle.dart';
 import '../widgets/action_sheet.dart';
 import '../widgets/menu_item.dart';
 import '../widgets/country_flag.dart';
 import '../widgets/credentials_dialog.dart';
 import '../widgets/protocol_badge.dart';
+import '../widgets/usage_sheet.dart';
 import 'profile_editor_screen.dart';
 import 'import_screen.dart';
 import 'profiles_screen.dart';
@@ -352,7 +352,7 @@ class _ServerRow extends ConsumerWidget {
         if (profile.id != defaultId) ActionItem('default', Icons.star_outline_rounded, l.menuSetDefault),
         if (!tor && !mesh) ActionItem('country', Icons.public_rounded, l.menuSetCountry),
         if (profile.needsCredentials) ActionItem('credentials', Icons.key_outlined, l.menuCredentials),
-        if (ref.read(usageOfProvider(profile.id)) > 0) ActionItem('usage', Icons.restart_alt_rounded, l.menuResetUsage),
+        ActionItem('usage', Icons.data_usage_rounded, l.usageTitle),
         ActionItem('delete', Icons.delete_outline_rounded, l.actionDelete, danger: true),
       ],
     );
@@ -368,7 +368,7 @@ class _ServerRow extends ConsumerWidget {
       case 'credentials':
         await askCredentials(context, ref, profile);
       case 'usage':
-        ref.read(profileUsageProvider.notifier).reset(profile.id);
+        unawaited(showUsage(context, profile: profile));
       case 'delete':
         ref.read(profilesProvider.notifier).remove(profile.id);
       case 'default':

@@ -52,7 +52,14 @@ bool _automatic(ProfileInfo p) => p.protocol != 'tor' && p.protocol != 'dnstt' &
 
 /// The order in which [profiles] are tried for [choice], or null without profiles.
 /// [countryOf] gives the country of a profile (null = unknown).
-ConnectionPlan? planConnection(List<ProfileInfo> profiles, String? choice, String? Function(ProfileInfo) countryOf) {
+///
+/// Servers in [spent] have used up their data: Automatic and a country try them only after all others.
+ConnectionPlan? planConnection(
+  List<ProfileInfo> profiles,
+  String? choice,
+  String? Function(ProfileInfo) countryOf, {
+  Set<String> spent = const {},
+}) {
   if (profiles.isEmpty) return null;
 
   final specific = profiles.where((p) => p.id == choice).firstOrNull;
@@ -67,7 +74,8 @@ ConnectionPlan? planConnection(List<ProfileInfo> profiles, String? choice, Strin
     ]);
   }
 
-  final auto = byLatency(profiles.where(_automatic));
+  final ranked = byLatency(profiles.where(_automatic));
+  final auto = [...ranked.where((p) => !spent.contains(p.id)), ...ranked.where((p) => spent.contains(p.id))];
   final code = countryOfChoice(choice);
   final ordered = code == null
       ? auto

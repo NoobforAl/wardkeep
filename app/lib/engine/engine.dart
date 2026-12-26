@@ -256,12 +256,118 @@ class ConnectProgress {
 
 /// An automatic switch made by the core.
 class FailoverInfo {
-  const FailoverInfo({required this.from, required this.to, required this.reason, required this.at});
+  const FailoverInfo({required this.from, required this.to, required this.reason, required this.at, this.code = ''});
 
   final String from;
   final String to;
   final String reason;
   final DateTime at;
+
+  /// DATA_LIMIT when the switch was made for a data limit; empty for a failure.
+  final String code;
+}
+
+/// Data sent and received, in bytes.
+class DataAmount {
+  const DataAmount([this.up = 0, this.down = 0]);
+
+  factory DataAmount.fromJson(Map<String, dynamic>? j) =>
+      DataAmount((j?['up'] as num?)?.toInt() ?? 0, (j?['down'] as num?)?.toInt() ?? 0);
+
+  final int up, down;
+
+  int get total => up + down;
+}
+
+/// What the server in use has carried, sent with the state while connected.
+class UsageNow {
+  const UsageNow({required this.id, required this.date, this.today = const DataAmount(), this.total = const DataAmount()});
+
+  factory UsageNow.fromJson(Map<String, dynamic> j) => UsageNow(
+        id: j['id'] as String,
+        date: j['date'] as String,
+        today: DataAmount.fromJson(j['today'] as Map<String, dynamic>?),
+        total: DataAmount.fromJson(j['total'] as Map<String, dynamic>?),
+      );
+
+  /// The server: with "auto", the one the traffic goes through.
+  final String id;
+
+  /// Today in the device's calendar, 2026-12-27.
+  final String date;
+  final DataAmount today, total;
+}
+
+/// Everything the core has counted, by server.
+class UsageReport {
+  const UsageReport([this.servers = const {}]);
+
+  factory UsageReport.fromJson(Map<String, dynamic> j) => UsageReport({
+        for (final e in (j['servers'] as Map<String, dynamic>? ?? const {}).entries)
+          e.key: ServerUsage.fromJson(e.value as Map<String, dynamic>),
+      });
+
+  final Map<String, ServerUsage> servers;
+}
+
+class ServerUsage {
+  const ServerUsage({this.total = const DataAmount(), this.since, this.days = const {}});
+
+  factory ServerUsage.fromJson(Map<String, dynamic> j) => ServerUsage(
+        total: DataAmount.fromJson(j['total'] as Map<String, dynamic>?),
+        since: DateTime.tryParse(j['since'] as String? ?? ''),
+        days: {
+          for (final e in (j['days'] as Map<String, dynamic>? ?? const {}).entries)
+            e.key: DataAmount.fromJson(e.value as Map<String, dynamic>).total,
+        },
+      );
+
+  final DataAmount total;
+  final DateTime? since;
+
+  /// Bytes in both directions per day.
+  final Map<String, int> days;
+}
+
+enum LimitPeriod { day, month }
+
+/// How much data the user allows through one server per calendar day or month.
+class DataLimit {
+  const DataLimit({required this.bytes, this.period = LimitPeriod.month, this.stop = true, this.pausedUntil});
+
+  final int bytes;
+  final LimitPeriod period;
+
+  /// Stop using the server at the limit; otherwise the app only shows it.
+  final bool stop;
+
+  /// The limit does not count until then ("connect anyway").
+  final DateTime? pausedUntil;
+
+  /// When the period that [now] is in ends.
+  DateTime resetsAt(DateTime now) =>
+      period == LimitPeriod.day ? DateTime(now.year, now.month, now.day + 1) : DateTime(now.year, now.month + 1);
+
+  DataLimit pausedTill(DateTime t) => DataLimit(bytes: bytes, period: period, stop: stop, pausedUntil: t);
+
+  Map<String, dynamic> toJson() => {
+        'bytes': bytes,
+        'period': period.name,
+        'action': stop ? 'stop' : 'warn',
+        if (pausedUntil != null) 'paused_until': pausedUntil!.toUtc().toIso8601String(),
+      };
+
+  /// Null when it is not a limit.
+  static DataLimit? fromJson(Map<String, dynamic> j) {
+    final bytes = (j['bytes'] as num?)?.toInt() ?? 0;
+    if (bytes <= 0) return null;
+    return DataLimit(
+      bytes: bytes,
+      period: j['period'] == 'day' ? LimitPeriod.day : LimitPeriod.month,
+      stop: j['action'] != 'warn',
+      pausedUntil: DateTime.tryParse(j['paused_until'] as String? ?? '')?.toLocal(),
+    );
+  }
 }
 
 /// One relay of the Tor circuit that carries the traffic.
@@ -295,6 +401,7 @@ class EngineState {
     this.failover,
     this.progress,
     this.torPath = const [],
+    this.usage,
   });
 
   final ConnStatus status;
@@ -322,6 +429,9 @@ class EngineState {
   /// for anything but a connected Tor profile.
   final List<TorHop> torPath;
 
+  /// What the server in use has carried (while connected).
+  final UsageNow? usage;
+
   EngineState copyWith({
     ConnStatus? status,
     String? activeProfileId,
@@ -346,6 +456,7 @@ class EngineState {
         failover: failover,
         progress: progress,
         torPath: torPath,
+        usage: usage,
       );
 }
 
@@ -583,6 +694,15 @@ abstract class VpnEngine {
   /// Asks a public service, through the running tunnel, which address and country it sees.
   /// Throws [EngineException] when no tunnel can carry the request or the service fails.
   Future<ExitInfo> exitInfo();
+
+  /// What every server has carried, day by day. The core counts it, with or without the app.
+  Future<UsageReport> usage();
+
+  /// Starts the count of servers again.
+  Future<UsageReport> resetUsage(List<String> ids);
+
+  /// Replaces all data limits, by server. The core holds the connection to them.
+  Future<void> setLimits(Map<String, DataLimit> limits);
 
   /// Checks the text of a bypass list: what it holds and which lines cannot be used.
   Future<BypassReport> parseBypass(String text);

@@ -239,6 +239,24 @@ class MockEngine implements VpnEngine {
   @override
   Future<ExitInfo> exitInfo() async => exit;
 
+  /// What the servers have carried so far (tests and the preview fill it).
+  final Map<String, ServerUsage> carried = {};
+
+  /// The limits the app has set.
+  Map<String, DataLimit> limits = const {};
+
+  @override
+  Future<UsageReport> usage() async => UsageReport({...carried});
+
+  @override
+  Future<UsageReport> resetUsage(List<String> ids) async {
+    ids.forEach(carried.remove);
+    return usage();
+  }
+
+  @override
+  Future<void> setLimits(Map<String, DataLimit> limits) async => this.limits = limits;
+
   @override
   Future<BypassReport> parseBypass(String text) async {
     // A simple count so the screens work without the core (the real rules are the core's).

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../engine/engine.dart';
 import '../../l10n/errors.dart';
 import '../../l10n/l10n.dart';
+import '../../state/dns_state.dart';
 import '../../state/location.dart';
 import '../../state/providers.dart';
 import '../layout.dart';
@@ -19,6 +20,7 @@ import '../widgets/credentials_dialog.dart';
 import '../widgets/earth_globe.dart';
 import '../widgets/hop_info.dart';
 import '../widgets/star_field.dart';
+import '../widgets/usage_sheet.dart';
 import 'dns_screen.dart';
 import 'devices_screen.dart';
 import 'location_screen.dart';
@@ -47,7 +49,9 @@ class HomeScreen extends ConsumerWidget {
         SnackBar(
           duration: const Duration(seconds: 6),
           content: Text(
-            context.l10n.failoverToast(name(next.to), name(next.from)),
+            next.code == 'DATA_LIMIT'
+                ? context.l10n.limitSwitchedToast(name(next.to), name(next.from))
+                : context.l10n.failoverToast(name(next.to), name(next.from)),
           ),
         ),
       );
@@ -80,12 +84,16 @@ class HomeScreen extends ConsumerWidget {
               if (wide) return _WideBody(scheme: scheme);
               final geometry = _Geometry(box, MediaQuery.paddingOf(context).top, MediaQuery.textScalerOf(context),
                   connected: conn.status == ConnStatus.connected,
-                  route: conn.status == ConnStatus.connected && conn.torPath.isNotEmpty);
+                  route: conn.status == ConnStatus.connected && conn.torPath.isNotEmpty,
+                  dns: !isDefaultDns(ref.watch(settingsProvider.select((s) => s.remoteDns))));
               // The globe and the status sit at fixed places. Where they do not fit (a short screen,
-              // a landscape phone, large text) the page scrolls instead of hiding behind the panel.
-              final page = SizedBox(
-                width: box.maxWidth,
-                height: math.max(box.maxHeight, geometry.bottom),
+              // a landscape phone, large text) the page scrolls instead of hiding behind the panel. It is as
+              // tall as the status really is: a long country name takes two lines, which no estimate knows.
+              final page = ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: box.maxWidth,
+                  minHeight: math.max(box.maxHeight, geometry.bottom),
+                ),
                 child: Stack(
                   children: [
                     // The Earth is the picture; the status hangs under it.
@@ -100,13 +108,12 @@ class HomeScreen extends ConsumerWidget {
                       height: geometry.diameter,
                       child: _Earth(state: conn),
                     ),
-                    AnimatedPositioned(
+                    AnimatedPadding(
                       duration: soft(context, 800),
                       curve: softCurve,
-                      top: geometry.contentTop,
-                      left: 0,
-                      right: 0,
+                      padding: EdgeInsets.only(top: geometry.contentTop, bottom: 12),
                       child: Center(
+                        heightFactor: 1,
                         child: ConstrainedBox(
                           // On a wide window the same screen stays one narrow column.
                           constraints: const BoxConstraints(maxWidth: _columnWidth),
@@ -175,6 +182,7 @@ Future<void> _toggle(BuildContext context, WidgetRef ref) async {
       !profile.hasCredentials) {
     if (!await askCredentials(context, ref, profile)) return;
   }
+  if (!ctrl.isActive && profile != null && context.mounted && !await confirmOverLimit(context, ref, profile)) return;
   unawaited(ctrl.toggle());
 }
 
@@ -190,10 +198,11 @@ String? _exitCode(WidgetRef ref, EngineState conn) {
 /// Where things sit: the globe and the status block under it form one group, centred (a little
 /// above the middle) between the top bar and the bottom panel.
 class _Geometry {
-  factory _Geometry(BoxConstraints box, double safeTop, TextScaler text, {required bool connected, bool route = false}) {
-    // The status block: a title and a chip, or (connected) also the clock and the speed; as large as the text is.
+  factory _Geometry(BoxConstraints box, double safeTop, TextScaler text, {required bool connected, bool route = false, bool dns = false}) {
+    // The status block: a title and a chip, or (connected) also the clock, the speed and a DNS server
+    // of the user's own; as large as the text is.
     const topBar = 54.0, minGlobe = 56.0;
-    final status = ((connected ? 192.0 : 100.0) + (route ? _TorRoute.height + 40 : 0)) * math.min(text.scale(1), 1.6);
+    final status = ((connected ? 192.0 : 100.0) + (route ? _TorRoute.height + 40 : 0) + (connected && dns ? 32 : 0)) * math.min(text.scale(1), 1.6);
     final region = box.maxHeight - safeTop - topBar;
     final gap = region < 330 ? 10.0 : 22.0; // on a short screen the globe and its status huddle
     final diameter = math.max(minGlobe, math.min(math.min(box.maxWidth * 0.74, 400.0), region - gap - status));
@@ -570,28 +579,31 @@ class _HeroState extends ConsumerState<_Hero> {
             ms: 700,
             child: active == null
                 ? const SizedBox.shrink()
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const SizedBox(height: 16),
-                      _ExitChip(
-                        code: code,
-                        tor: tor,
-                        mesh: mesh,
-                        title: active.name,
-                        ip: mesh ? null : exit?.ip,
-                        accent: color,
-                        // A mesh profile opens the list of its devices.
-                        onDevices: mesh
-                            ? () => Navigator.of(context).push(
-                                AppRoute<void>(
-                                  builder: (_) => const DevicesScreen(),
-                                ),
-                              )
-                            : null,
-                      ),
-                      const DnsLine(),
-                    ],
+                : SizedBox(
+                    width: double.infinity, // only the height changes softly: a wider number would be cut off meanwhile
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const SizedBox(height: 16),
+                        _ExitChip(
+                          code: code,
+                          tor: tor,
+                          mesh: mesh,
+                          title: active.name,
+                          ip: mesh ? null : exit?.ip,
+                          accent: color,
+                          // A mesh profile opens the list of its devices.
+                          onDevices: mesh
+                              ? () => Navigator.of(context).push(
+                                  AppRoute<void>(
+                                    builder: (_) => const DevicesScreen(),
+                                  ),
+                                )
+                              : null,
+                        ),
+                        const DnsLine(),
+                      ],
+                    ),
                   ),
           ),
           // A Tor circuit: where its three relays are.
@@ -607,20 +619,23 @@ class _HeroState extends ConsumerState<_Hero> {
             ms: 700,
             child: conn.connectedSince == null
                 ? const SizedBox.shrink()
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const SizedBox(height: 16),
-                      Text(
-                        _elapsed(conn.connectedSince!),
-                        style: text.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w500,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+                : SizedBox(
+                    width: double.infinity, // only the height changes softly: a wider number would be cut off meanwhile
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const SizedBox(height: 16),
+                        Text(
+                          _elapsed(conn.connectedSince!),
+                          style: text.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      _TrafficRow(up: conn.upBps, down: conn.downBps),
-                    ],
+                        const SizedBox(height: 10),
+                        _TrafficRow(up: conn.upBps, down: conn.downBps),
+                      ],
+                    ),
                   ),
           ),
         ],
@@ -969,6 +984,8 @@ class _BottomPanel extends ConsumerWidget {
                 ),
               ),
             ),
+            // A short screen has no room for it; a server's menu shows the same.
+            if (!compact) ...[const SizedBox(height: 10), UsageCard(state: state)],
             const SizedBox(height: 10),
             _MainButton(
               label: connected

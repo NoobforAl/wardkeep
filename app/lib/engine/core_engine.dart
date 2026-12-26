@@ -281,6 +281,15 @@ class CoreEngine implements VpnEngine {
   Future<MeshStatus> setMeshExit(String id) async => (await _ready).setMeshExit(id);
 
   @override
+  Future<UsageReport> usage() async => (await _ready).usage();
+
+  @override
+  Future<UsageReport> resetUsage(List<String> ids) async => (await _ready).resetUsage(ids);
+
+  @override
+  Future<void> setLimits(Map<String, DataLimit> limits) async => (await _ready).setLimits(limits);
+
+  @override
   Future<BypassReport> parseBypass(String text) async => (await _ready).parseBypass(text);
 
   @override

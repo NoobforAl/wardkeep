@@ -12,12 +12,12 @@ import '../../l10n/l10n.dart';
 import '../../state/groups.dart';
 import '../../state/providers.dart';
 import '../../state/subscriptions.dart';
-import '../../state/usage.dart';
 import '../import_file.dart';
 import '../widgets/action_sheet.dart';
 import '../widgets/menu_item.dart';
 import '../widgets/profile_subtitle.dart';
 import '../widgets/protocol_badge.dart';
+import '../widgets/usage_sheet.dart';
 import 'import_screen.dart';
 import 'location_screen.dart';
 import 'profile_editor_screen.dart';
@@ -107,7 +107,7 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> {
         ActionItem('move', Icons.drive_file_move_outline, l.menuMoveToGroup),
         if (profile.id != defaultId) ActionItem('default', Icons.star_outline_rounded, l.menuSetDefault),
         if (profile.needsCredentials) ActionItem('credentials', Icons.key_outlined, l.menuCredentials),
-        if (ref.read(usageOfProvider(profile.id)) > 0) ActionItem('usage', Icons.restart_alt_rounded, l.menuResetUsage),
+        ActionItem('usage', Icons.data_usage_rounded, l.usageTitle),
         ActionItem('select', Icons.checklist_rounded, l.menuSelect),
         ActionItem('delete', Icons.delete_outline_rounded, l.actionDelete, danger: true),
       ],
@@ -126,7 +126,7 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> {
       case 'credentials':
         unawaited(askCredentials(context, ref, profile));
       case 'usage':
-        ref.read(profileUsageProvider.notifier).reset(profile.id);
+        unawaited(showUsage(context, profile: profile));
       case 'select':
         _startSelecting([profile.id]);
       case 'delete':
@@ -783,7 +783,7 @@ class _SubscriptionHeader extends ConsumerWidget {
           ),
           if (info.total > 0)
             Padding(
-              padding: const EdgeInsets.only(right: 12, top: 2, bottom: 4),
+              padding: const EdgeInsetsDirectional.only(end: 12, top: 2, bottom: 4),
               child: LinearProgressIndicator(
                 value: (info.used / info.total).clamp(0, 1).toDouble(),
                 color: info.used >= info.total ? theme.colorScheme.error : null,
@@ -792,7 +792,7 @@ class _SubscriptionHeader extends ConsumerWidget {
           if (details.isNotEmpty) Text(details.join(' · '), style: theme.textTheme.bodySmall),
           if (sub.lastError != null)
             Padding(
-              padding: const EdgeInsets.only(top: 2, right: 12),
+              padding: const EdgeInsetsDirectional.only(top: 2, end: 12),
               child: Text(l.subRefreshFailed(sub.lastErrorText(l)),
                   style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error)),
             ),

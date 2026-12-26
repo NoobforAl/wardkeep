@@ -24,12 +24,13 @@ class DaemonEngine implements VpnEngine {
   Timer? _ping;
   EngineState _state = const EngineState();
 
-  /// Launches [executable] and connects to it.
-  static Future<DaemonEngine> launch(String executable, {String? controlFile}) async {
+  /// Launches [executable] and connects to it. [dataDir] is where the core keeps its files (null: its own folder).
+  static Future<DaemonEngine> launch(String executable, {String? controlFile, String? dataDir}) async {
     final process = await Process.start(executable, [
       '--parent-pid',
       '$pid',
       if (controlFile != null) ...['--control-file', controlFile],
+      if (dataDir != null) ...['--data-dir', dataDir],
     ]);
     final ready = Completer<String>();
     process.stdout.transform(utf8.decoder).transform(const LineSplitter()).listen((line) {
@@ -224,12 +225,14 @@ class DaemonEngine implements VpnEngine {
               to: failover['to'] as String,
               reason: failover['reason'] as String,
               at: DateTime.parse(failover['at'] as String).toLocal(),
+              code: failover['code'] as String? ?? '',
             ),
       progress: progress == null ? null : ConnectProgress.fromJson(progress),
       torPath: [
         for (final hop in (raw['tor_path'] as List<dynamic>? ?? const []))
           TorHop(role: (hop as Map<String, dynamic>)['role'] as String, country: hop['country'] as String?),
       ],
+      usage: raw['usage'] == null ? null : UsageNow.fromJson(raw['usage'] as Map<String, dynamic>),
     ));
   }
 
@@ -285,6 +288,8 @@ class DaemonEngine implements VpnEngine {
     try {
       await _call('start', startParams(profile, fallbacks, options));
     } on EngineException catch (e) {
+      // The core has already reported this failure as a state, with its code and the step that failed.
+      if (_state.status == ConnStatus.error && _state.errorCode != null) return;
       _emit(EngineState(
         status: e.code == 'NO_NETWORK' ? ConnStatus.noInternet : ConnStatus.error,
         activeProfileId: profile.id,
@@ -356,6 +361,17 @@ class DaemonEngine implements VpnEngine {
   @override
   Future<MeshStatus> setMeshExit(String id) async =>
       MeshStatus.fromJson(await _call('mesh_exit', {'id': id}) as Map<String, dynamic>);
+
+  @override
+  Future<UsageReport> usage() async => UsageReport.fromJson(await _call('usage.get') as Map<String, dynamic>);
+
+  @override
+  Future<UsageReport> resetUsage(List<String> ids) async =>
+      UsageReport.fromJson(await _call('usage.reset', {'ids': ids}) as Map<String, dynamic>);
+
+  @override
+  Future<void> setLimits(Map<String, DataLimit> limits) =>
+      _call('usage.limits', {'limits': {for (final e in limits.entries) e.key: e.value.toJson()}});
 
   @override
   Future<BypassReport> parseBypass(String text) async =>

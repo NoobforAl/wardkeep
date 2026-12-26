@@ -17,6 +17,12 @@ class ScriptedEngine implements VpnEngine {
   @override
   Stream<LogRecord> get logs => const Stream.empty();
   @override
+  Future<UsageReport> usage() async => const UsageReport();
+  @override
+  Future<UsageReport> resetUsage(List<String> ids) async => const UsageReport();
+  @override
+  Future<void> setLimits(Map<String, DataLimit> limits) async {}
+  @override
   Future<LoggingMode> loggingMode() async => const LoggingMode();
   @override
   Future<void> setLogging(String level, {DateTime? until}) async {}
