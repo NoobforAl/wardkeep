@@ -96,6 +96,8 @@ type Options struct {
 	// TorSocks is the running Tor client's SOCKS5 address (host:port); Tor
 	// profiles are skipped without it.
 	TorSocks string
+	// TorUsername and TorPassword are the login of that port.
+	TorUsername, TorPassword string
 
 	// Helpers are the local SOCKS5 ports of helper tunnels (a DNS tunnel) by profile ID; a profile of that kind is
 	// skipped without its helper.
@@ -194,7 +196,7 @@ func Build(profiles []*profile.Profile, opts Options) (obj, []error, error) {
 			err        error
 		)
 		if prof.Protocol == profile.Tor {
-			out, err = torOutbound(opts.TorSocks, prof.ID)
+			out, err = torOutbound(HelperSocks{Addr: opts.TorSocks, Username: opts.TorUsername, Password: opts.TorPassword}, prof.ID)
 		} else if prof.Protocol == profile.DNSTT || prof.Protocol == profile.RVPN {
 			out, err = helperOutbound(opts.Helpers[prof.ID], prof.ID)
 		} else if prof.Protocol == profile.Tailscale {
@@ -1015,14 +1017,9 @@ func helperOutbound(helper HelperSocks, tag string) (obj, error) {
 	return out, nil
 }
 
-func torOutbound(socks, tag string) (obj, error) {
-	host, port, err := net.SplitHostPort(socks)
-	if err != nil || socks == "" {
+func torOutbound(socks HelperSocks, tag string) (obj, error) {
+	if socks.Addr == "" {
 		return nil, fmt.Errorf("Tor is not running")
 	}
-	n, err := strconv.Atoi(port)
-	if err != nil {
-		return nil, fmt.Errorf("bad Tor SOCKS address %q", socks)
-	}
-	return obj{"type": "socks", "tag": tag, "server": host, "server_port": n, "version": "5"}, nil
+	return helperOutbound(socks, tag)
 }

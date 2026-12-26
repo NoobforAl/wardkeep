@@ -6,7 +6,6 @@ import (
 	"io"
 	"log"
 	"net/http"
-	"net/url"
 	"os"
 	"testing"
 	"time"
@@ -44,7 +43,7 @@ func TestBridgeLines(t *testing.T) {
 }
 
 func TestStartTransports(t *testing.T) {
-	pts, err := StartTransports(t.TempDir(), []string{"obfs4", "snowflake", "webtunnel"}, nil)
+	pts, err := StartTransports(t.TempDir(), []string{"obfs4", "snowflake", "webtunnel"}, nil, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,10 +51,10 @@ func TestStartTransports(t *testing.T) {
 	if len(pts.Addrs) != 3 {
 		t.Fatalf("addrs: %v", pts.Addrs)
 	}
-	if _, err := StartTransports(t.TempDir(), []string{"meek_lite"}, nil); err == nil {
+	if _, err := StartTransports(t.TempDir(), []string{"meek_lite"}, nil, nil); err == nil {
 		t.Fatal("meek_lite accepted (meek is not supported)")
 	}
-	if _, err := StartTransports(t.TempDir(), []string{"nope"}, nil); err == nil {
+	if _, err := StartTransports(t.TempDir(), []string{"nope"}, nil, nil); err == nil {
 		t.Fatal("unknown transport accepted")
 	}
 }
@@ -95,8 +94,7 @@ func TestLiveTor(t *testing.T) {
 	if err := p.Ready(ctx); err != nil {
 		t.Fatal(err)
 	}
-	proxy, _ := url.Parse("socks5h://" + p.SocksAddr)
-	client := &http.Client{Transport: &http.Transport{Proxy: http.ProxyURL(proxy)}, Timeout: 90 * time.Second}
+	client := &http.Client{Transport: &http.Transport{Proxy: http.ProxyURL(p.ProxyURL())}, Timeout: 90 * time.Second}
 	resp, err := client.Get("https://check.torproject.org/api/ip")
 	if err != nil {
 		t.Fatal(err)

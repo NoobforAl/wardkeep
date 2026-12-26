@@ -152,6 +152,9 @@ struct Shared {
 
     /// The countries of the path last reported, so a circuit is announced once, not per connection.
     last: Mutex<Vec<Option<CountryCode>>>,
+
+    /// The login every SOCKS client must send.
+    auth: Option<socks::Credentials>,
 }
 
 /// The country of a relay (or bridge): from its address, else from the address of the bridge behind its
@@ -211,7 +214,9 @@ fn report_path(shared: &Shared, stream: &arti_client::DataStream) {
 
 async fn serve(shared: Arc<Shared>, mut conn: TcpStream) {
     let client = &shared.client;
-    let Ok(target) = socks::handshake_within(&mut conn, socks::HANDSHAKE_TIMEOUT).await else {
+    let login = shared.auth.as_ref();
+    let Ok(target) = socks::handshake_within(&mut conn, login, socks::HANDSHAKE_TIMEOUT).await
+    else {
         return;
     };
 
@@ -290,6 +295,7 @@ async fn run(args: args::Args) -> anyhow::Result<()> {
         geoip: GeoipDb::new_embedded(),
         bridged: !args.bridges.is_empty(),
         last: Mutex::new(Vec::new()),
+        auth: args.socks_auth.clone(),
     });
 
     // Past this many open connections the port stops accepting until one ends, so
@@ -316,9 +322,15 @@ async fn main() {
     // A panic becomes a fatal record on stdout instead of text on stderr.
     logging::install_panic_hook(exit_after_panic);
 
+    // Deprecated only for having no post-quantum key exchange. The other backend, aws-lc, needs a C toolchain and
+    // CMake on every platform the helper is built for.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
 
-    let mut args = match args::parse(std::env::args().skip(1)) {
+    let mut args = match args::parse(std::env::args().skip(1)).and_then(|mut args| {
+        args.socks_auth = args::socks_login(|name| std::env::var(name).ok())?;
+        Ok(args)
+    }) {
         Ok(args) => args,
         Err(err) => {
             emit(&json!({"event": "error", "message": err}));

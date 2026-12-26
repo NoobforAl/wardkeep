@@ -162,6 +162,7 @@ func (e *Engine) startTorLocked(prof *profile.Profile, profiles []*profile.Profi
 		}
 		opts := run.opts
 		opts.TorSocks = run.proc.SocksAddr
+		opts.TorUsername, opts.TorPassword = run.proc.Username, run.proc.Password
 		e.logWith(logrec.LevelInfo, logFields{source: logrec.SourceTor, op: "bootstrap"}, "Tor is ready")
 		if err := e.startSingboxLocked(run.profiles, opts, run.profile.ID); err != nil {
 			run.stop()
@@ -239,7 +240,7 @@ func (e *Engine) startTorOnce(ctx context.Context, run *torRun, dir string, brid
 	}
 	if err = proc.Ready(ctx); err == nil {
 		e.torProgress(run, name, 92, Progress{Detail: "Building a Tor circuit", DetailCode: DetailTorCircuit})
-		err = tor.CheckCircuit(ctx, proc.SocksAddr)
+		err = tor.CheckCircuit(ctx, proc.SocksAddr, proc.Username, proc.Password)
 	}
 	if err != nil {
 		proc.Stop()

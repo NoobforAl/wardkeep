@@ -126,7 +126,7 @@ func main() {
 	if err == nil {
 		t := time.Now()
 		cctx, ccancel := context.WithTimeout(context.Background(), 90*time.Second)
-		err = tor.CheckCircuit(cctx, proc.SocksAddr)
+		err = tor.CheckCircuit(cctx, proc.SocksAddr, proc.Username, proc.Password)
 		ccancel()
 		rep.CircuitMillis = time.Since(t).Milliseconds()
 	}
@@ -136,7 +136,7 @@ func main() {
 	} else {
 		fmt.Fprintf(os.Stderr, "ready in %.1fs; load for %s\n", time.Since(start).Seconds(), *load)
 		rep.Goroutines.Running = runtime.NumGoroutine()
-		rep.Small, rep.Large = runLoad(proc.SocksAddr, *smallURL, *largeURL, *load, *workers)
+		rep.Small, rep.Large = runLoad(proc.ProxyURL(), *smallURL, *largeURL, *load, *workers)
 		fmt.Fprintf(os.Stderr, "load done; idle for %s\n", *idle)
 		time.Sleep(*idle)
 	}
@@ -172,8 +172,7 @@ func main() {
 }
 
 // runLoad sends requests through the SOCKS port for d, half small and half large, each on a new connection.
-func runLoad(socks, smallURL, largeURL string, d time.Duration, workers int) (small, large phaseStats) {
-	proxy, _ := url.Parse("socks5h://" + socks)
+func runLoad(proxy *url.URL, smallURL, largeURL string, d time.Duration, workers int) (small, large phaseStats) {
 	client := &http.Client{
 		Transport: &http.Transport{Proxy: http.ProxyURL(proxy), DisableKeepAlives: true},
 		Timeout:   60 * time.Second,

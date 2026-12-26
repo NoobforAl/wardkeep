@@ -4,6 +4,7 @@ use std::net::SocketAddr;
 use std::path::PathBuf;
 
 use crate::logging::Level;
+use crate::socks::Credentials;
 
 /// Parsed command line.
 #[derive(Debug, Default, PartialEq)]
@@ -26,6 +27,30 @@ pub struct Args {
     /// The bridge lines come on stdin ([`read_bridges`]) rather than as `--bridge`: on the command line every
     /// local user could read them.
     pub bridges_on_stdin: bool,
+
+    /// The login every SOCKS client must send ([`socks_login`]); None = no auth.
+    pub socks_auth: Option<Credentials>,
+}
+
+/// The environment variables with the login every SOCKS client must send. Not flags: other local users can read a
+/// process's command line.
+pub const USER_ENV: &str = "WARDKEEP_TOR_SOCKS_USER";
+pub const PASS_ENV: &str = "WARDKEEP_TOR_SOCKS_PASS";
+
+/// Reads the SOCKS login from `env`: both variables, or neither (no auth, for a run by hand). An error never has
+/// the values in it.
+pub fn socks_login(env: impl Fn(&str) -> Option<String>) -> Result<Option<Credentials>, String> {
+    let user = env(USER_ENV).unwrap_or_default();
+    let pass = env(PASS_ENV).unwrap_or_default();
+    if user.is_empty() && pass.is_empty() {
+        return Ok(None);
+    }
+    if user.is_empty() || pass.is_empty() || user.len() > 255 || pass.len() > 255 {
+        return Err(format!(
+            "{USER_ENV} and {PASS_ENV} must both be set, up to 255 bytes each"
+        ));
+    }
+    Ok(Some(Credentials { user, pass }))
 }
 
 /// Adds one bridge line, accepting the torrc style "Bridge obfs4 ..." too; an empty line adds nothing.
@@ -192,5 +217,18 @@ mod tests {
         assert!(args(&["--data", "d", "--log-level", "verbose"]).is_err());
         assert!(args(&["--data", "d", "--log-level", "DEBUG"]).is_err());
         assert!(args(&["--data", "d", "--log-level", ""]).is_err());
+    }
+
+    #[test]
+    fn socks_login_needs_both_or_neither() {
+        let login = |user: &'static str, pass: &'static str| {
+            socks_login(move |name| Some(if name == USER_ENV { user } else { pass }.to_string()))
+        };
+        assert_eq!(socks_login(|_| None), Ok(None));
+        assert_eq!(login("", ""), Ok(None));
+        assert!(login("u", "p").unwrap().is_some());
+        assert!(login("u", "").is_err());
+        let err = login("", "hunter2").unwrap_err();
+        assert!(!err.contains("hunter2"), "{err}");
     }
 }

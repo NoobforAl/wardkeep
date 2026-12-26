@@ -5,8 +5,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net"
+	"net/netip"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
@@ -40,8 +43,44 @@ type Transports struct {
 // ptDialTimeout bounds one dial to a bridge (an unreachable one otherwise waits for the system's own timeout).
 const ptDialTimeout = 30 * time.Second
 
-// StartTransports starts a SOCKS5 listener for each named transport.
-func StartTransports(stateDir string, names []string, dial DialFunc) (*Transports, error) {
+// ptBridge is what a transport may connect to: a bridge's address with its arguments (snowflake and webtunnel bridges
+// carry a placeholder address, and the real destination in the arguments).
+type ptBridge struct {
+	target string
+	args   map[string][]string
+}
+
+func parsePTBridge(line string) ptBridge {
+	b := ptBridge{args: map[string][]string{}}
+	fields := strings.Fields(NormalizeBridge(line))
+	if len(fields) < 2 {
+		return b
+	}
+	b.target = canonicalTarget(fields[1])
+	for _, field := range fields[2:] {
+		if key, value, ok := strings.Cut(field, "="); ok { // the others: the fingerprint, which Arti keeps to itself
+			b.args[key] = append(b.args[key], value)
+		}
+	}
+	return b
+}
+
+// canonicalTarget makes two spellings of one address equal (IPv6 has many).
+func canonicalTarget(target string) string {
+	if addr, err := netip.ParseAddrPort(target); err == nil {
+		return netip.AddrPortFrom(addr.Addr().Unmap(), addr.Port()).String()
+	}
+	return strings.ToLower(target)
+}
+
+func (b ptBridge) allows(req *socks5.Request) bool {
+	return b.target != "" && b.target == canonicalTarget(req.Target) && maps.EqualFunc(b.args, req.Args, slices.Equal[[]string])
+}
+
+// StartTransports starts a SOCKS5 listener for each named transport. It connects to the given bridges (bridge lines)
+// and to nothing else: any app on the device can reach the port, and what is dialled here goes around the VPN, so an
+// open port would let an app show its own server the device's real address.
+func StartTransports(stateDir string, names, bridges []string, dial DialFunc) (*Transports, error) {
 	initOnce.Do(func() { initErr = transports.Init() })
 	if initErr != nil {
 		return nil, initErr
@@ -69,6 +108,12 @@ func StartTransports(stateDir string, names []string, dial DialFunc) (*Transport
 			pts.Close()
 			return nil, err
 		}
+		var allowed []ptBridge
+		for _, line := range bridges {
+			if Transport(line) == name {
+				allowed = append(allowed, parsePTBridge(line))
+			}
+		}
 		pts.listeners = append(pts.listeners, ln)
 		pts.Addrs[name] = ln.Addr().String()
 		pts.wg.Go(func() {
@@ -77,17 +122,21 @@ func StartTransports(stateDir string, names []string, dial DialFunc) (*Transport
 				if err != nil {
 					return
 				}
-				go handle(factory, conn, dial)
+				go handle(factory, allowed, conn, dial)
 			}
 		})
 	}
 	return pts, nil
 }
 
-func handle(factory base.ClientFactory, conn net.Conn, dial DialFunc) {
+func handle(factory base.ClientFactory, allowed []ptBridge, conn net.Conn, dial DialFunc) {
 	defer conn.Close()
 	req, err := socks5.Handshake(conn)
 	if err != nil {
+		return
+	}
+	if !slices.ContainsFunc(allowed, func(b ptBridge) bool { return b.allows(req) }) {
+		_ = req.Reply(socks5.ReplyConnectionNotAllowed)
 		return
 	}
 	args, err := factory.ParseArgs(&req.Args)

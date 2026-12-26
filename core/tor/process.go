@@ -6,14 +6,18 @@ package tor
 import (
 	"bufio"
 	"context"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -51,6 +55,9 @@ type Config struct {
 type Process struct {
 	// SocksAddr is the local SOCKS5 address (127.0.0.1:port).
 	SocksAddr string
+	// Username and Password are its login: random per run, so that another program on the device cannot use the
+	// Tor connection.
+	Username, Password string
 
 	cmd   *exec.Cmd
 	stdin io.WriteCloser
@@ -105,6 +112,34 @@ func FindBinary() (string, error) {
 	return "", errors.New("the Tor client (wardkeep-tor) is not installed")
 }
 
+// The environment variables wardkeep-tor reads its SOCKS login from: only the same user can read them, while a
+// command line is open to every local user.
+const (
+	envSocksUser = "WARDKEEP_TOR_SOCKS_USER"
+	envSocksPass = "WARDKEEP_TOR_SOCKS_PASS" //nolint:gosec // G101: the name of an environment variable, not a password
+)
+
+// socksEnv is this process's environment with the SOCKS login of this run instead of any earlier one.
+func socksEnv(user, pass string) []string {
+	env := slices.DeleteFunc(os.Environ(), func(kv string) bool {
+		return strings.HasPrefix(kv, envSocksUser+"=") || strings.HasPrefix(kv, envSocksPass+"=")
+	})
+	return append(env, envSocksUser+"="+user, envSocksPass+"="+pass)
+}
+
+func randomToken() (string, error) {
+	b := make([]byte, 16)
+	if _, err := rand.Read(b); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(b), nil
+}
+
+// ProxyURL is the SOCKS5 port with its login, for an HTTP client.
+func (p *Process) ProxyURL() *url.URL {
+	return &url.URL{Scheme: "socks5h", Host: p.SocksAddr, User: url.UserPassword(p.Username, p.Password)}
+}
+
 // Start launches the transports and Arti; it returns once Arti's SOCKS port
 // is listening. Use Ready to wait for the bootstrap.
 func Start(cfg Config) (*Process, error) {
@@ -132,9 +167,17 @@ func Start(cfg Config) (*Process, error) {
 	if len(bridges) > 0 {
 		args = append(args, "--bridges-stdin")
 	}
-	proc := &Process{ready: make(chan error, 1), done: make(chan struct{})}
+	user, err := randomToken()
+	if err != nil {
+		return nil, err
+	}
+	pass, err := randomToken()
+	if err != nil {
+		return nil, err
+	}
+	proc := &Process{Username: user, Password: pass, ready: make(chan error, 1), done: make(chan struct{})}
 	if names := TransportsFor(bridges); len(names) > 0 {
-		pts, err := StartTransports(filepath.Join(cfg.DataDir, "pt"), names, cfg.Dial)
+		pts, err := StartTransports(filepath.Join(cfg.DataDir, "pt"), names, bridges, cfg.Dial)
 		if err != nil {
 			return nil, err
 		}
@@ -150,6 +193,7 @@ func Start(cfg Config) (*Process, error) {
 	}
 
 	proc.cmd = exec.Command(bin, args...) //nolint:gosec,noctx // G204: the Tor binary (bundled, or the one the user configured) with arguments built here; Stop kills it
+	proc.cmd.Env = socksEnv(user, pass)
 	hideWindow(proc.cmd)
 	stdout, err := proc.cmd.StdoutPipe()
 	if err != nil {
