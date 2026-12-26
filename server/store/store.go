@@ -159,6 +159,9 @@ type Server struct {
 	// default: a host without IPv6 to the internet would make apps wait for
 	// addresses that go nowhere.
 	IPv6 bool `json:"ipv6,omitempty"`
+	// LANAccess lets users reach this host's own services and private networks through the proxy protocols. Off by
+	// default: a user is meant to get the internet, not the operator's network (AmneziaWG never gives it).
+	LANAccess bool `json:"lan_access,omitempty"`
 }
 
 // ACMEActive reports whether certificates come from an ACME provider.

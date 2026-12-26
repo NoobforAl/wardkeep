@@ -79,6 +79,16 @@ sysctl -w net.ipv6.conf.all.forwarding=1               # the host must forward I
 
 With it on, every user gets a second, unique-local address in **WireGuard** (`fd30:0:0:1::/64`), **AmneziaWG** (`fd31:0:0:1::/64`) and **OpenVPN** (`fd18:0:0:1::/64` UDP, `fd19:0:0:1::/64` TCP); the address is derived from the user's IPv4 tunnel address, nothing more is stored. The server forwards and masquerades it (nftables `ip6` table, or `ip6tables`) with the same narrow policy as IPv4: the internet only, not client-to-client or the host's private networks (`fc00::/7`, `fe80::/10`, `::1`). IPv6 traffic is counted for the user like IPv4. The users' configs and links change (an extra address), so they import them again. If the host gets its own IPv6 address from a router advertisement, `forwarding=1` also switches that off unless `net.ipv6.conf.all.accept_ra=2` is set.
 
+### What users can reach
+
+Users reach the internet through the server, not the server itself: connections to its own services (`127.0.0.1`, the web API included) and to private networks (`10.0.0.0/8`, `192.168.0.0/16`, `100.64.0.0/10`, a cloud's metadata address, `fc00::/7` and so on) are refused, also when a public name points there. The server's own DNSCrypt resolver stays reachable. To reach your home or office network through the VPN, switch it on; it then holds for **every** user:
+
+```sh
+wardkeep-server proto lan-access on      # off to go back
+```
+
+AmneziaWG never gives this access, whatever the setting.
+
 ### DNS tunnel (optional)
 
 Users on a network that lets DNS through and blocks everything else can still connect, inside DNS queries ([dnstt](https://www.bamsoftware.com/software/dnstt/): Noise over KCP over DNS). It is slow, TCP only and the volume of queries is visible, so it is a last resort, off until asked for. It uses dnstt's wire format unchanged, so stock dnstt tools should talk to it (not tried here).

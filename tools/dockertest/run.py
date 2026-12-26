@@ -189,13 +189,14 @@ def credentials(user):
 
 def wait_reload(mark, seconds=40):
     """Waits until the running server has applied the changes made after log line `mark`: it saw a state change, started
-    everything again, and then stayed quiet for a few seconds."""
+    everything again, and then did not reload for a few seconds. (Other lines do not count: clients that are refused try
+    again and again, so the log never goes quiet.)"""
     seen, last, quiet_since = False, 0, time.time()
     for _ in range(seconds * 2):
         lines = dx(SERVER, "cat /var/log/run.log", check=False).stdout.splitlines()[mark:]
-        if len(lines) != last:
-            last, quiet_since = len(lines), time.time()
         reload_at = [i for i, l in enumerate(lines) if "state changed, reloading" in l]
+        if len(reload_at) != last:
+            last, quiet_since = len(reload_at), time.time()
         seen = bool(reload_at) and any("serving " in l for l in lines[reload_at[-1]:])
         if seen and time.time() - quiet_since >= 5:
             return True

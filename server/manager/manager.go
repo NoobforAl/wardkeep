@@ -63,6 +63,8 @@ type ServerInfo struct {
 	// IPv6 is true when users get an IPv6 address inside WireGuard, AmneziaWG
 	// and OpenVPN tunnels.
 	IPv6 bool `json:"ipv6"`
+	// LANAccess: users may reach this host's own services and private networks.
+	LANAccess bool `json:"lan_access" doc:"Users may reach the server's own services and private networks (off: the internet only)"`
 }
 
 // Usage is a user's traffic. Bytes are from the server's point of view:
@@ -205,6 +207,7 @@ func (m *Manager) serverInfo(st *store.State) *ServerInfo {
 		ActiveUsers: len(st.ActiveUsers(m.Now())),
 		SelfSigned:  st.Server.SelfSigned && !st.Server.ACMEActive(),
 		IPv6:        st.Server.IPv6,
+		LANAccess:   st.Server.LANAccess,
 	}
 	if st.Server.Subscription.Enabled {
 		info.SubscriptionPort = st.Server.Subscription.Port
@@ -224,6 +227,20 @@ func (m *Manager) serverInfo(st *store.State) *ServerInfo {
 		}
 	}
 	return info
+}
+
+// SetLANAccess lets users reach the host's own services and private networks, or (the default) the internet only.
+func (m *Manager) SetLANAccess(on bool) (*ServerInfo, error) {
+	var out *ServerInfo
+	err := m.Store.Update(func(st *store.State) error {
+		st.Server.LANAccess = on
+		out = m.serverInfo(st)
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 // SetIPv6 switches IPv6 inside the tunnels on or off. Users' WireGuard,

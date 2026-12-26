@@ -169,6 +169,30 @@ so their devices import them again.`,
 			return global.print(info, func() { fmt.Println("IPv6 in the tunnels:", map[bool]string{true: "on", false: "off"}[info.IPv6]) })
 		},
 	}
-	cmd.AddCommand(list, setEnabled("enable", true), setEnabled("disable", false), port, awgVersion, ipv6)
+	lanAccess := &cobra.Command{
+		Use:   "lan-access <on|off>",
+		Short: "Let users reach this host's own services and private networks (off: the internet only)",
+		Long: `Let users reach this host's own services (127.0.0.1) and private networks
+through the VPN, for example to get to a home network from outside.
+
+Off by default, and best left off when other people use the server: with it on,
+every user can connect to anything this host can, the web API's port included.
+AmneziaWG never gives this access.`,
+		Args:      cobra.ExactArgs(1),
+		ValidArgs: []string{"on", "off"},
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if args[0] != "on" && args[0] != "off" {
+				return fmt.Errorf("%w: say on or off", manager.ErrInvalid)
+			}
+			info, err := global.manager().SetLANAccess(args[0] == "on")
+			if err != nil {
+				return err
+			}
+			return global.print(info, func() {
+				fmt.Println("Access to this host's networks:", map[bool]string{true: "on", false: "off"}[info.LANAccess])
+			})
+		},
+	}
+	cmd.AddCommand(lanAccess, list, setEnabled("enable", true), setEnabled("disable", false), port, awgVersion, ipv6)
 	return cmd
 }

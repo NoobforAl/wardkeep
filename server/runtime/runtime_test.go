@@ -5,6 +5,7 @@ package runtime
 import (
 	"encoding/base64"
 	"io"
+	"math/rand/v2"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -30,16 +31,16 @@ func freeTCP(t *testing.T) int {
 	return l.Addr().(*net.TCPAddr).Port
 }
 
-// freeBoth returns a port free for both TCP and UDP (Shadowsocks uses both;
-// on Windows a port free for one can lie in a reserved range for the other).
+// freeBoth returns a port free for both TCP and UDP (Shadowsocks uses both). It tries random ports: Windows hands out
+// free TCP ports one after the other, and all of them can lie in a range it has reserved for UDP.
 func freeBoth(t *testing.T) int {
 	t.Helper()
 	for range 50 {
-		l, err := net.Listen("tcp", "127.0.0.1:0")
+		port := 20000 + rand.IntN(40000)
+		l, err := net.Listen("tcp", net.JoinHostPort("0.0.0.0", strconv.Itoa(port)))
 		if err != nil {
-			t.Fatal(err)
+			continue
 		}
-		port := l.Addr().(*net.TCPAddr).Port
 		c, err := net.ListenPacket("udp", net.JoinHostPort("0.0.0.0", strconv.Itoa(port)))
 		l.Close()
 		if err == nil {
@@ -97,6 +98,10 @@ func setup(t *testing.T) (*store.Store, *Server) {
 	if err := s.Update(func(st *store.State) error {
 		// Shadowsocks over UDP would need a free UDP port with the same number; keep it TCP-only here.
 		st.Server.Subscription.Listen = "127.0.0.1"
+		// The test's web servers are on this machine (TestUsersReachOnlyTheInternet turns it off).
+		st.Server.LANAccess = true
+		// Not the default 5300, which Windows may have reserved.
+		st.Server.DNSTT.UpstreamPort = freeTCP(t)
 		_, err := store.AddUser(st, "alice")
 		return err
 	}); err != nil {

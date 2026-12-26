@@ -142,6 +142,9 @@ func Build(st *store.State, stateStore *store.Store, now time.Time) obj {
 		"inbounds":  inbounds,
 		"outbounds": []any{obj{"type": "direct", "tag": "direct"}},
 	}
+	if !st.Server.LANAccess {
+		cfg["route"] = obj{"rules": internetOnly(st), "final": "direct"}
+	}
 	if env.CertProvider != "" && usesCertificate(st) {
 		cfg["certificate_providers"] = []any{ACMEProvider(st, stateStore)}
 	}
@@ -149,6 +152,26 @@ func Build(st *store.State, stateStore *store.Store, now time.Time) obj {
 		cfg["endpoints"] = endpoints
 	}
 	return cfg
+}
+
+// notInternet are the ranges sing-box's ip_is_private leaves out: "this network", carrier-grade NAT (also Tailscale's
+// addresses) and IPv4 addresses written as IPv6 ones, which would name a private address in another way.
+var notInternet = []string{"0.0.0.0/8", "100.64.0.0/10", "::ffff:0:0/96"}
+
+// internetOnly are the route rules that keep users out of this host and its networks: without them the direct
+// outbound connects to whatever a user names, 127.0.0.1 (the web API, databases), the LAN and a cloud's metadata
+// address included. AmneziaWG has the same policy in the firewall (hostproto.EnableNAT).
+//
+// Names are resolved first and the connection then uses the addresses that were checked, so a name that points to a
+// private address is refused as well, and cannot change between the check and the connection.
+func internetOnly(st *store.State) []any {
+	rules := []any{obj{"action": "resolve"}}
+	if p := st.Server.Protocols[store.DNSCryptKey]; p != nil && p.Enabled && st.Server.DNSCrypt.Listen != "" {
+		// The server's own DNSCrypt resolver is meant to be used from inside the tunnels. sing-box turns the
+		// server's tunnel address into loopback, so both are let through, on that port only.
+		rules = append(rules, obj{"ip_cidr": []string{st.Server.DNSCrypt.Listen, "127.0.0.1"}, "port": p.Port, "outbound": "direct"})
+	}
+	return append(rules, obj{"ip_is_private": true, "ip_cidr": notInternet, "action": "reject"})
 }
 
 // usesCertificate reports whether an enabled protocol needs the TLS certificate.
