@@ -73,6 +73,8 @@ type ServerConfig struct {
 	// KillSwitchResolver looks up the VPN servers' names for the kill switch
 	// (tests); nil uses the system resolver.
 	KillSwitchResolver killswitch.Resolver
+	// Now is the device's clock, see engine.Config.
+	Now func() time.Time
 }
 
 // Server owns the engine and serves UI clients.
@@ -125,6 +127,7 @@ func NewServer(cfg ServerConfig) (*Server, error) {
 		Tun:              cfg.Tun,
 		CertificateStore: cfg.CertificateStore,
 		SkipHandshake:    cfg.SkipHandshake,
+		Now:              cfg.Now,
 		OnState: func(st engine.State) {
 			srv.ksOnState(st)
 			srv.broadcast(Event{Event: "state", Data: st})
@@ -528,6 +531,26 @@ func (s *Server) dispatch(req Request) (any, error) {
 			return nil, &Error{Code: CodeStartFailed, Message: err.Error()}
 		}
 		return s.engine.State(), nil
+	case "usage.get":
+		return s.engine.Usage().Report(), nil
+	case "usage.limits":
+		params, err := decode[UsageLimitsParams](req.Params)
+		if err != nil {
+			return nil, err
+		}
+		if err := s.engine.Usage().SetLimits(params.Limits); err != nil {
+			return nil, &Error{Code: CodeBadRequest, Message: err.Error()}
+		}
+		return s.engine.Usage().Report(), nil
+	case "usage.reset":
+		params, err := decode[UsageResetParams](req.Params)
+		if err != nil {
+			return nil, err
+		}
+		if err := s.engine.Usage().Reset(params.IDs...); err != nil {
+			return nil, &Error{Code: CodeBadRequest, Message: err.Error()}
+		}
+		return s.engine.Usage().Report(), nil
 	case "exit_info":
 		params, err := decode[ExitInfoParams](req.Params)
 		if err != nil {

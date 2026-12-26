@@ -29,6 +29,7 @@ import (
 	"github.com/NoobforAl/wardkeep/core/netcheck"
 	"github.com/NoobforAl/wardkeep/core/profile"
 	"github.com/NoobforAl/wardkeep/core/singbox"
+	"github.com/NoobforAl/wardkeep/core/usage"
 )
 
 // Status of the engine.
@@ -67,6 +68,8 @@ type State struct {
 	// TorPath is the Tor circuit the traffic rides, relay by relay (bridge or guard, middle, exit), once
 	// known; empty for anything but a running Tor profile.
 	TorPath []TorHop `json:"tor_path,omitempty"`
+	// Usage is what the current server has carried today, this month and in all (while connected).
+	Usage *usage.Now `json:"usage,omitempty"`
 }
 
 // TorHop is one relay of the Tor circuit: its role and, when known, the country it is in.
@@ -99,6 +102,9 @@ type Config struct {
 	// Tun opens TUN devices for engines other than sing-box (AmneziaWG).
 	// Provided on Android by core/mobile; nil elsewhere.
 	Tun TunProvider
+	// Now is the device's clock in its own time zone, for data limits per day and month. Nil uses time.Now;
+	// Android provides it, because Go only knows UTC there.
+	Now func() time.Time
 }
 
 // TunRequest describes the VPN interface to open (JSON sent to the platform).
@@ -167,6 +173,11 @@ type Engine struct {
 	dropReported bool
 	// steps follows the current connect attempt for the log (steps.go). Guarded by mu.
 	steps stepLog
+	// usage is opened by Usage(), which is the way to it.
+	usage     *usage.Ledger
+	usageOnce sync.Once
+	// usageOf is the server the traffic went through last. Guarded by mu.
+	usageOf string
 }
 
 // New returns an idle engine.
@@ -194,7 +205,7 @@ func (e *Engine) setState(state State) {
 		} else {
 			// Later hops failed too: report the switch from the profile the user picked.
 			f := *state.Failover
-			f.From, f.Reason = e.carryFailover.From, e.carryFailover.Reason
+			f.From, f.Reason, f.Code = e.carryFailover.From, e.carryFailover.Reason, e.carryFailover.Code
 			state.Failover = &f
 		}
 		e.carryFailover = nil
@@ -339,8 +350,23 @@ func (e *Engine) startLocked(profiles []*profile.Profile, opts singbox.Options) 
 		p.EnsureID()
 		e.names[p.ID] = p.DisplayName()
 	}
-	e.setState(State{Status: StatusStarting, Selected: selected, Progress: progress(StagePrepare, "")})
+	e.usageOf = ""
 	fail := func(stage string, err error) error { return e.failLocked(stage, err) }
+	// e.profiles keeps the ones over their limit: it is a new day or month some time.
+	profiles, opts, err := e.admitLocked(profiles, opts)
+	if err != nil {
+		e.logWith(logrec.LevelWarn, logFields{profile: selected, code: ErrDataLimit}, "not connecting: %v", err)
+		state := State{Status: StatusError, Error: msgDataLimit}
+		if selected != singbox.TagAuto {
+			state.Selected = selected
+		}
+		e.setState(state)
+		return err
+	}
+	if opts.Selected != "" {
+		selected = opts.Selected
+	}
+	e.setState(State{Status: StatusStarting, Selected: selected, Progress: progress(StagePrepare, "")})
 	if sel := findProfile(profiles, selected); sel != nil && sel.Protocol == profile.Tor {
 		return e.startTorLocked(sel, profiles, opts)
 	}
@@ -411,6 +437,8 @@ func (e *Engine) startSingboxLocked(profiles []*profile.Profile, opts singbox.Op
 		e.stopDNSCryptLocked()
 		return fail(StageEngineStart, err)
 	}
+	tracker := newUsageTracker(profiles)
+	instance.Router().AppendTracker(tracker)
 	// instance.Start opens the TUN / listening port, so failures here belong to the tunnel stage.
 	if err = instance.Start(); err != nil {
 		instance.Close()
@@ -433,7 +461,7 @@ func (e *Engine) startSingboxLocked(profiles []*profile.Profile, opts singbox.Op
 	}
 	go func() {
 		defer e.recoverLoop("connect")
-		e.trafficLoop(ctx, instance)
+		e.trafficLoop(ctx, instance, tracker)
 	}()
 
 	if e.cfg.SkipHandshake {
@@ -462,7 +490,7 @@ func orMode(m singbox.Mode) singbox.Mode {
 }
 
 // trafficLoop publishes per-second traffic rates until ctx is cancelled.
-func (e *Engine) trafficLoop(ctx context.Context, instance *box.Box) {
+func (e *Engine) trafficLoop(ctx context.Context, instance *box.Box, tracker *usageTracker) {
 	manager := service.PtrFromContext[trafficcontrol.Manager](ctx)
 	if manager == nil {
 		return
@@ -485,7 +513,17 @@ func (e *Engine) trafficLoop(ctx context.Context, instance *box.Box) {
 		s := e.state
 		s.UpBps, s.DownBps = up-lastUp, down-lastDown
 		s.UpTotal, s.DownTotal = up, down
+		carried := make(map[string]usage.Amount)
+		for id, c := range tracker.servers {
+			carried[id] = c.take()
+		}
+		over := e.countLocked(&s, carried)
 		e.setState(s)
+		if over {
+			e.limitReachedLocked()
+			e.mu.Unlock()
+			return
+		}
 		e.mu.Unlock()
 		lastUp, lastDown = up, down
 	}
@@ -497,6 +535,9 @@ func (e *Engine) Select(tag string) error {
 	defer e.mu.Unlock()
 	// AmneziaWG runs outside sing-box, so switching to or from it restarts the tunnel.
 	target := findProfile(e.profiles, tag)
+	if target != nil && e.Usage().Blocked(tag) {
+		return errDataLimit
+	}
 	// A mesh profile joins its network only while it is selected, so switching to or from one restarts.
 	if e.awgRun != nil || e.torRun != nil || e.dnsttRun != nil || e.rvpnRun != nil ||
 		(e.instance != nil && (e.meshID != "" || (target != nil && target.Protocol == profile.Tailscale)) && tag != e.meshID) ||
@@ -603,6 +644,9 @@ func (e *Engine) stopLocked() error {
 
 // teardownLocked closes the running tunnel without reporting a state.
 func (e *Engine) teardownLocked() error {
+	if err := e.Usage().Flush(); err != nil {
+		e.logWith(logrec.LevelWarn, logFields{err: err}, "the data usage could not be saved")
+	}
 	e.stopDNSCryptLocked()
 	if run := e.torRun; run != nil {
 		e.torRun = nil

@@ -14,6 +14,7 @@ import dev.omnitun.mobile.Platform
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.NetworkInterface
+import java.util.TimeZone
 
 /** Android side of the Go core's Platform interface (see core/mobile). */
 class CorePlatform(context: Context) : Platform {
@@ -49,6 +50,8 @@ class CorePlatform(context: Context) : Platform {
             )
         }
     }
+
+    override fun utcOffset(seconds: Long): Int = TimeZone.getDefault().getOffset(seconds * 1000) / 1000
 
     override fun interfaces(): String {
         val out = JSONArray()

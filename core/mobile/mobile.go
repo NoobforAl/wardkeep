@@ -11,6 +11,7 @@ import (
 	"os"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"github.com/NoobforAl/wardkeep/core/control"
 	"github.com/NoobforAl/wardkeep/core/engine"
@@ -38,6 +39,9 @@ type Platform interface {
 	// "error" it also tells the user the connection was lost, with error_code and
 	// error (scrubbed of addresses) saying why.
 	StateChanged(stateJSON string)
+	// UtcOffset is how many seconds the device's time zone is ahead of UTC at a moment (seconds since 1970). Go only
+	// knows UTC on Android, and a data limit per day starts at the user's midnight.
+	UtcOffset(seconds int64) int32
 }
 
 // DefaultNetworkListener receives default-network updates from the platform.
@@ -71,6 +75,10 @@ func Start(dataDir string, platform Platform) (string, error) {
 		Tun:      tunProvider{platform},
 		// Go cannot read the Android system CA store; use the embedded Mozilla bundle.
 		CertificateStore: "mozilla",
+		Now: func() time.Time {
+			now := time.Now()
+			return now.In(time.FixedZone("", int(platform.UtcOffset(now.Unix()))))
+		},
 		OnState: func(st engine.State) {
 			b, _ := json.Marshal(newNotifyState(st))
 			platform.StateChanged(string(b))

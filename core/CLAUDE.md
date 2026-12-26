@@ -27,6 +27,7 @@ and the other way for sharing: `protocols` (the registry) -> `links.Export` -> a
 - `importer`: links (`links*.go`), base64 subscriptions, Clash / sing-box / Xray JSON, WireGuard `.conf`, OpenVPN `.ovpn`,
   Tailscale, Tor bridges. Input is hostile; every parser has a test for the odd case.
 - `links`: profile -> share link (reverse of `importer`).
+- `usage`: data per server and day, and the user's limits (`usage.json`). Counting and enforcement are in `engine/limits.go`: they must work with no UI connected, and `Config.Now` is the device's clock because Go only knows UTC on Android.
 - `subscription`: download and parse provider subscriptions (usage/expiry headers, signed subscriptions in `signature.go`).
 - `protocols`: **the one place that knows each protocol** (Spec, server `Inbounds`, client `Profile`). The server and the
   client both read it, so a protocol is added here first.

@@ -11,6 +11,7 @@ import (
 	"github.com/NoobforAl/wardkeep/core/logrec"
 	"github.com/NoobforAl/wardkeep/core/profile"
 	"github.com/NoobforAl/wardkeep/core/singbox"
+	"github.com/NoobforAl/wardkeep/core/usage"
 )
 
 // awgHandshakeTimeout is how long a new AmneziaWG tunnel may take to complete
@@ -175,7 +176,7 @@ func (e *Engine) awgLoop(ctx context.Context, run *awgRun) {
 			e.mu.Unlock()
 			return
 		}
-		state := e.state
+		state, over := e.state, false
 		if state.Status == StatusStarting {
 			switch {
 			case !st.LastHandshake.IsZero():
@@ -190,9 +191,15 @@ func (e *Engine) awgLoop(ctx context.Context, run *awgRun) {
 		if state.Status == StatusRunning {
 			state.UpBps, state.DownBps = st.TxBytes-last.TxBytes, st.RxBytes-last.RxBytes
 			state.UpTotal, state.DownTotal = st.TxBytes, st.RxBytes
+			over = e.countLocked(&state, map[string]usage.Amount{run.profile.ID: {Up: state.UpBps, Down: state.DownBps}})
 			last = st
 		}
 		e.setState(state)
+		if over {
+			e.limitReachedLocked()
+			e.mu.Unlock()
+			return
+		}
 		e.mu.Unlock()
 	}
 }

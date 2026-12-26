@@ -38,6 +38,18 @@ Three short screens say what the app does, how to add servers and what Android w
 * Settings (the sliders icon) is at the top, and Logs are in Settings. Everything else opens from there and closes with Back; there is no footer.
 * A notification (Android) shows the speed and has a Disconnect button.
 
+## Data usage and limits
+
+The card under **Location** shows how much data went through the server: today and this month, with the last seven days as small bars. With a limit it shows a ring with the share used and what is left; from 80 % on it turns to a warning. For a server of a subscription without a limit of your own it shows the provider's allowance, as the provider last reported it. With **Automatic** or a country and no connection it adds up all servers. (A very short screen has no room for the card; **Data usage** in a server's menu shows the same.)
+
+Tap it for the details: the last 14 days (touch a bar for its day), the total, the provider's allowance, and **Set a data limit**:
+
+* an amount in MB or GB, **per day** or **per month** (calendar day and month of the device), sent and received together;
+* **Stop using this server**: at the limit another server takes over if automatic switching is on; otherwise, or when no other server is left, the VPN disconnects and says why. Traffic is then no longer protected, as after any disconnect (on Windows the kill switch, if it is on, keeps blocking). Automatic and countries pass over such a server, and connecting to it asks first: **Connect anyway** lifts the limit until it resets;
+* **Only show it**: nothing is stopped.
+
+The core counts (`core/usage`), not the app, so a limit also holds while the app is closed and for always-on VPN. Traffic that goes around the VPN is not counted. The count is this device's: a provider that counts several devices, or resets on another day of the month, will show other figures. It is checked once a second, so a fast connection can go a little over. `usage.json` in the core's data folder holds server IDs, days and byte counts for about two months, nothing about where the traffic went. **Reset data usage** starts a server again from zero.
+
 ## Choosing where to connect
 
 * **Automatic**: the fastest server you know (run the speed test, the gauge icon), switching to the next one if a server stops working.

@@ -18,6 +18,11 @@
 // Log level: "logging.get" -> LoggingSettings {"level","default","mode","until"}; "logging.set" with
 // LoggingParams {"level","until"} -> LoggingSettings (level "" = the default; until, RFC 3339, returns to the
 // default then).
+//
+// Data limits: "usage.get" -> usage.Report, what each server carried per day; "usage.limits" with
+// UsageLimitsParams replaces all limits; "usage.reset" with UsageResetParams starts the count of servers again.
+// The core counts and enforces by itself, with no UI connected too (core/usage). A server over its limit is
+// passed over, or "start" fails with DATA_LIMIT.
 package control
 
 import (
@@ -25,6 +30,7 @@ import (
 
 	"github.com/NoobforAl/wardkeep/core/profile"
 	"github.com/NoobforAl/wardkeep/core/singbox"
+	"github.com/NoobforAl/wardkeep/core/usage"
 )
 
 // Version of the control protocol.
@@ -154,6 +160,16 @@ type StartParams struct {
 	// tunnel while connected; KillSwitchEarly also while connecting.
 	KillSwitch      bool `json:"kill_switch,omitempty"`
 	KillSwitchEarly bool `json:"kill_switch_early,omitempty"`
+}
+
+// UsageLimitsParams replaces all data limits ("usage.limits"), by profile ID.
+type UsageLimitsParams struct {
+	Limits map[string]usage.Limit `json:"limits"`
+}
+
+// UsageResetParams names the servers whose count starts again ("usage.reset").
+type UsageResetParams struct {
+	IDs []string `json:"ids"`
 }
 
 // BypassParams is a bypass list to check.

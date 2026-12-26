@@ -33,6 +33,7 @@ const (
 	ErrTorBridgeTimeout   = "TOR_BRIDGE_TIMEOUT"
 	ErrTorBadBridge       = "TOR_BAD_BRIDGE"
 	ErrTorMissing         = "TOR_MISSING"
+	ErrDataLimit          = "DATA_LIMIT" // the user's own limit for the server
 	// ErrTorMeek is a profile saved with meek bridges, which are not supported any more.
 	ErrTorMeek = "TOR_MEEK"
 	// rVPN: the helper is missing, the server refused the handshake (an old QR code after a rotation), or the
@@ -168,6 +169,8 @@ func errorCode(message string) string {
 	switch {
 	case message == "":
 		return ""
+	case strings.Contains(message, msgDataLimit):
+		return ErrDataLimit
 	case strings.Contains(message, msgNoInternet):
 		return ErrNoNetwork
 	case strings.Contains(message, msgTorTimeoutBridge):

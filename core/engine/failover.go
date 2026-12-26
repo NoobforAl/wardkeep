@@ -19,10 +19,12 @@ import (
 
 // FailoverEvent is reported in State when the engine switches profiles on its own.
 type FailoverEvent struct {
-	From   string    `json:"from"`
-	To     string    `json:"to"`
-	Reason string    `json:"reason"`
-	At     time.Time `json:"at"`
+	From   string `json:"from"`
+	To     string `json:"to"`
+	Reason string `json:"reason"`
+	// Code is ErrDataLimit when the switch was made for a data limit; empty for a failure.
+	Code string    `json:"code,omitempty"`
+	At   time.Time `json:"at"`
 }
 
 const failThreshold = 2
