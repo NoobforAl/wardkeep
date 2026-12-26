@@ -49,6 +49,9 @@ fn tls_config() -> Result<Arc<rustls::ClientConfig>, ConnectError> {
                 roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
             };
 
+            // Deprecated only for having no post-quantum key exchange. The other backend, aws-lc, needs a C toolchain and
+            // CMake on every platform the helper is built for.
+            #[allow(deprecated)]
             let provider = Arc::new(rustls::crypto::ring::default_provider());
             let mut config = rustls::ClientConfig::builder_with_provider(provider)
                 .with_safe_default_protocol_versions()

@@ -223,6 +223,8 @@ async fn main() {
     // A panic becomes a fatal record on stdout instead of text on stderr.
     logging::install_panic_hook(exit_after_panic);
 
+    // Deprecated only for having no post-quantum key exchange; see ws.rs.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
 
     let args = match args::parse(std::env::args().skip(1), |name| std::env::var(name).ok()) {

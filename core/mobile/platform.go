@@ -271,6 +271,7 @@ func (w *platformWrapper) SystemDNS() []string {
 // Unused platform features.
 
 func (w *platformWrapper) UnderNetworkExtension() bool              { return false }
+func (w *platformWrapper) UnderAppStore() bool                      { return false }
 func (w *platformWrapper) NetworkExtensionIncludeAllNetworks() bool { return false }
 func (w *platformWrapper) ClearDNSCache()                           {}
 func (w *platformWrapper) RequestPermissionForWIFIState() error     { return nil }

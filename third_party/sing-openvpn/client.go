@@ -42,7 +42,7 @@ type clientAuthenticationSession struct {
 	updated                     chan struct{}
 	pendingChallenge            *pendingChallengeState
 	staged                      stagedCredentials
-	sentInteractiveCredentials  bool
+	sentChallengeResponse       bool
 	previousAuthenticationError string
 	closed                      bool
 }
@@ -164,6 +164,11 @@ func (c *Client) Start() error {
 	if c.lifecycle.closed {
 		c.lifecycle.access.Unlock()
 		return ErrClientClosed
+	}
+	err := c.checkSessionMaterial()
+	if err != nil {
+		c.lifecycle.access.Unlock()
+		return err
 	}
 	supervisorContext, cancelSupervisor := context.WithCancel(c.options.Context)
 	c.lifecycle.supervisorCancel = cancelSupervisor

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:camera/camera.dart' show CameraException, FlashMode, availableCameras;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_zxing/flutter_zxing.dart';
@@ -110,7 +109,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
   }
 }
 
-/// The real camera: flutter_zxing's [ReaderWidget] without its own buttons and overlay.
+/// The real camera: flutter_zxing's [BarcodeScanner] without its own buttons and overlay.
 Widget zxingCamera(
   BuildContext context, {
   required ValueChanged<String> onCode,
@@ -130,59 +129,56 @@ class _ZxingCamera extends StatefulWidget {
 }
 
 class _ZxingCameraState extends State<_ZxingCamera> {
-  /// ReaderWidget waits forever on a device without a camera, so look first.
-  late final Future<bool> _hasCamera = availableCameras().then((cameras) => cameras.isNotEmpty);
+  final ScannerController _controller = ScannerController(
+    formats: const {BarcodeFormat.qrCode},
+    // The whole frame is scanned; the white square on top is only a guide.
+    scanWindow: const ScanWindow.full(),
+  );
+  bool _torchOffered = false;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_hasCamera.then((has) {
-      if (!has) widget.onError('noCamera');
-    }, onError: (Object e) => widget.onError(_errorCode(e))));
-  }
-
-  static String _errorCode(Object e) => switch (e) {
-    // CameraAccessDenied, CameraAccessDeniedWithoutPrompt, CameraAccessRestricted, …
-    CameraException(:final code) => code,
-    _ => e.runtimeType.toString(),
-  };
-
-  void _onController(CameraController? controller, Exception? error) {
-    if (error != null || controller == null) {
-      widget.onError(error == null ? 'noCamera' : _errorCode(error));
-      return;
-    }
-    widget.onTorch(() async {
-      final on = controller.value.flashMode == FlashMode.torch;
-      try {
-        await controller.setFlashMode(on ? FlashMode.off : FlashMode.torch);
-      } on CameraException catch (e) {
-        debugPrint('torch: ${e.code}');
-      }
-    });
+    _controller.addListener(_onState);
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<bool>(
-    future: _hasCamera,
-    builder: (context, snapshot) => snapshot.data != true
-        ? const ColoredBox(color: Colors.black)
-        : ReaderWidget(
-            codeFormat: Format.qrCode,
-            onScan: (code) {
-              final text = code.text;
-              if (code.isValid && text != null) widget.onCode(text);
-            },
-            onControllerCreated: _onController,
-            // The whole frame is scanned; the white square on top is only a guide.
-            cropPercent: 0,
-            showScannerOverlay: false,
-            showFlashlight: false,
-            showGallery: false,
-            showToggleCamera: false,
-            // Try the next frame right away rather than once a second.
-            scanDelay: const Duration(milliseconds: 50),
-            tryHarder: true,
-          ),
+  void dispose() {
+    _controller.removeListener(_onState);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// The code the error text shows, one per kind of camera problem.
+  static String _errorCode(ScannerException e) => switch (e) {
+    CameraPermissionException() => 'CameraAccessDenied',
+    CameraNotFoundException() => 'noCamera',
+    CameraInUseException() => 'cameraInUse',
+    CameraUnsupportedException() => 'unsupported',
+    CameraFailureException() => 'cameraFailure',
+  };
+
+  void _onState() {
+    final state = _controller.value;
+    final error = state.error;
+    if (state.status == ScannerStatus.error && error != null) {
+      widget.onError(_errorCode(error));
+    } else if (!_torchOffered && state.torch != TorchState.unavailable) {
+      _torchOffered = true;
+      widget.onTorch(_controller.toggleTorch);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => BarcodeScanner(
+    controller: _controller,
+    onDetect: (capture) {
+      final code = capture.barcode;
+      if (code.isValid) widget.onCode(code.text);
+    },
+    overlayBuilder: (_, _) => const SizedBox.shrink(),
+    placeholderBuilder: (_) => const ColoredBox(color: Colors.black),
+    // The screen shows the problem in the app's own words (onError).
+    errorBuilder: (_, _) => const ColoredBox(color: Colors.black),
   );
 }

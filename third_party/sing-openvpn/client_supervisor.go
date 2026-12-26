@@ -45,6 +45,9 @@ func classifyClientSessionError(err error) clientSessionErrorClass {
 	if err == nil {
 		return clientSessionErrorRetryable
 	}
+	if errors.Is(err, errClientSessionConfiguration) {
+		return clientSessionErrorRetryable
+	}
 	_, retryableAuthFailure := E.Cast[*AuthFailedTemporaryError](err)
 	if retryableAuthFailure {
 		return clientSessionErrorRetryable
@@ -53,7 +56,7 @@ func classifyClientSessionError(err error) clientSessionErrorClass {
 	if tokenAuthFailure {
 		return clientSessionErrorRetryable
 	}
-	if terminalError, isTerminalError := err.(interface{ Terminal() bool }); isTerminalError && terminalError.Terminal() {
+	if terminalError, isTerminalError := E.Cast[interface{ Terminal() bool }](err); isTerminalError && terminalError.Terminal() {
 		return clientSessionErrorTerminal
 	}
 	if E.IsMulti(
@@ -84,7 +87,6 @@ func classifyClientSessionError(err error) clientSessionErrorClass {
 		ErrPingExitTimeout,
 		ErrInactiveTimeout,
 		ErrSessionTimeout,
-		errClientSessionConfiguration,
 	) {
 		return clientSessionErrorTerminal
 	}
@@ -121,6 +123,9 @@ func (c *Client) acquireSessionCredentials(ctx context.Context, useActiveAuthTok
 	}
 	authentication := c.options.Authentication
 	if authentication.StaticChallenge == "" {
+		if isInteractiveUserPassAuth(authentication) && authentication.Password == "" {
+			return c.acquireInteractiveUserPass(ctx, authentication.Username)
+		}
 		c.stageCredentials(authentication.Username, authentication.Password, false)
 		return nil
 	}
@@ -159,6 +164,27 @@ func (c *Client) acquireSessionCredentials(ctx context.Context, useActiveAuthTok
 	return nil
 }
 
+func (c *Client) acquireInteractiveUserPass(ctx context.Context, username string) error {
+	for {
+		response, err := c.awaitChallengeResponse(ctx, Challenge{
+			Kind:     ChallengeCredentials,
+			Username: username,
+		})
+		if err != nil {
+			return err
+		}
+		if response.Username != "" {
+			username = response.Username
+		}
+		if username == "" || response.Password == "" {
+			c.notePreviousAuthFailure("username and password are required")
+			continue
+		}
+		c.stageCredentials(username, response.Password, false)
+		return nil
+	}
+}
+
 func (c *Client) interceptAuthChallenge(ctx context.Context, sessionErr error) (bool, error) {
 	challengeErr, isChallenge := E.Cast[*AuthChallengeError](sessionErr)
 	if isChallenge {
@@ -167,7 +193,7 @@ func (c *Client) interceptAuthChallenge(ctx context.Context, sessionErr error) (
 		// answer instead of reusing the rejected credentials.
 		rejected := c.loadStagedCredentials()
 		c.purgeStagedCredentials()
-		if c.lastSentCredentialsInteractive() {
+		if c.lastSentChallengeResponse() {
 			c.notePreviousAuthFailure(ErrAuthenticationFailed.Error())
 		}
 		response, err := c.awaitChallengeResponse(ctx, Challenge{
@@ -202,7 +228,22 @@ func (c *Client) interceptAuthChallenge(ctx context.Context, sessionErr error) (
 	if isTokenFailure {
 		return false, nil
 	}
-	if !c.lastSentCredentialsInteractive() {
+	authentication := c.options.Authentication
+	if isInteractiveUserPassAuth(authentication) {
+		rejected := c.loadStagedCredentials()
+		c.purgeStagedCredentials()
+		c.notePreviousAuthFailure(interactiveAuthFailureReason(sessionErr))
+		username := rejected.username
+		if username == "" {
+			username = authentication.Username
+		}
+		err := c.acquireInteractiveUserPass(ctx, username)
+		if err != nil {
+			return false, err
+		}
+		return true, nil
+	}
+	if !c.lastSentChallengeResponse() {
 		return false, nil
 	}
 	c.purgeStagedCredentials()
@@ -288,7 +329,11 @@ func (c *Client) runSupervisor(ctx context.Context) {
 			cursor = c.nextConnectionCursor(cursor, err, false)
 			backoff = applyClientSessionErrorBackoff(err, backoff)
 			if c.options.Logger != nil {
-				c.options.Logger.DebugContext(ctx, "session with ", remote.address, " over ", remote.remote.Protocol, " failed; retrying in ", backoff, ": ", err)
+				if errors.Is(err, errClientSessionConfiguration) {
+					c.options.Logger.ErrorContext(ctx, "session with ", remote.address, " over ", remote.remote.Protocol, " failed; retrying in ", backoff, ": ", err)
+				} else {
+					c.options.Logger.DebugContext(ctx, "session with ", remote.address, " over ", remote.remote.Protocol, " failed; retrying in ", backoff, ": ", err)
+				}
 			}
 			if !waitClientReconnectBackoff(ctx, backoff) {
 				return
@@ -338,7 +383,11 @@ func (c *Client) runSupervisor(ctx context.Context) {
 		cursor = c.nextConnectionCursor(cursor, sessionErr, true)
 		backoff = applyClientSessionErrorBackoff(sessionErr, backoff)
 		if c.options.Logger != nil {
-			c.options.Logger.DebugContext(ctx, "session with ", remote.address, " over ", remote.remote.Protocol, " ended; retrying in ", backoff, ": ", sessionErr)
+			if errors.Is(sessionErr, errClientSessionConfiguration) {
+				c.options.Logger.ErrorContext(ctx, "session with ", remote.address, " over ", remote.remote.Protocol, " ended; retrying in ", backoff, ": ", sessionErr)
+			} else {
+				c.options.Logger.DebugContext(ctx, "session with ", remote.address, " over ", remote.remote.Protocol, " ended; retrying in ", backoff, ": ", sessionErr)
+			}
 		}
 		if !waitClientReconnectBackoff(ctx, backoff) {
 			return
@@ -381,12 +430,39 @@ func applyClientSessionErrorBackoff(err error, backoff time.Duration) time.Durat
 func (c *Client) newClientSession(useActiveAuthToken bool, remote clientRemote) (clientSession, error) {
 	c.resetSessionConfiguration(remote)
 	if c.mode == ModeStaticKey {
-		return newStaticKeyClientSession(c, remote)
+		session, err := newStaticKeyClientSession(c, remote)
+		if err != nil {
+			return nil, err
+		}
+		return session, nil
 	}
 	if c.options.Mode == ModeTLS {
-		return newTLSClient(c, useActiveAuthToken, remote)
+		session, err := newTLSClient(c, useActiveAuthToken, remote)
+		if err != nil {
+			return nil, err
+		}
+		return session, nil
 	}
 	return nil, ErrUnsupportedMode
+}
+
+func (c *Client) checkSessionMaterial() error {
+	if c.mode == ModeStaticKey {
+		_, err := loadStaticKeyMaterialFromSource(c.options.StaticKey)
+		if err != nil {
+			return E.Cause(err, "load static key")
+		}
+		return nil
+	}
+	_, _, err := newTLSClientProtection(c.options)
+	if err != nil {
+		return E.Cause(err, "load control channel key")
+	}
+	_, err = buildTLSClientConfiguration(c.options)
+	if err != nil {
+		return E.Cause(err, "load TLS configuration")
+	}
+	return nil
 }
 
 func (c *Client) resetSessionConfiguration(remote clientRemote) {
