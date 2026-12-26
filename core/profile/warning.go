@@ -1,6 +1,9 @@
 package profile
 
-import "slices"
+import (
+	"slices"
+	"strings"
+)
 
 // Warning levels. A "risk" warning means the choice weakens privacy or is easy
 // for a network to recognise; an "info" warning is a side effect worth knowing.
@@ -26,6 +29,9 @@ const (
 	WarnHysteria1     = "HYSTERIA1"
 	WarnDPIVisible    = "DPI_VISIBLE"
 	WarnSSHVisible    = "SSH_VISIBLE"
+	WarnSSHNoHostKey  = "SSH_NO_HOST_KEY"
+	WarnOVPNNoCheck   = "OVPN_NO_SERVER_CHECK"
+	WarnNoEncryption  = "NO_ENCRYPTION"
 	WarnDNSTTSlow     = "DNSTT_SLOW"
 	WarnDNSTTOpen     = "DNSTT_OPEN"
 	WarnRVPNTCPOnly   = "RVPN_TCP_ONLY"
@@ -41,6 +47,9 @@ const (
 	warnTextHysteria1 = "Hysteria 1 is deprecated. Use Hysteria 2 when the server supports it."
 	warnTextDPI       = "This protocol is easy to identify and is often blocked on strict networks."
 	warnTextSSH       = "SSH tunnels are easy to identify."
+	warnTextSSHKey    = "No host key is set, so any server is accepted. Someone on the path can pose as yours and get your password and traffic."
+	warnTextOVPNCheck = "The config does not check that the certificate belongs to a server. Another user of the same VPN could pose as the server."
+	warnTextNoCrypt   = "This profile does not encrypt. Anyone on the path can read and change your traffic."
 	warnTextDNSTTSlow = "Slow (usually well under 1 Mbit/s) and TCP only. It sends many DNS queries that the network can see. Use it when nothing else works."
 	warnTextDNSTTOpen = "No username or password: anyone with this link can use the server."
 	warnTextRVPNTCP   = "TCP only: apps that need UDP (calls, some games) do not work through it. Anyone with this link can use the server."
@@ -59,6 +68,9 @@ var (
 	wHysteria1   = Warning{WarnHysteria1, WarnRisk, warnTextHysteria1}
 	wDPI         = Warning{WarnDPIVisible, WarnRisk, warnTextDPI}
 	wSSH         = Warning{WarnSSHVisible, WarnRisk, warnTextSSH}
+	wSSHKey      = Warning{WarnSSHNoHostKey, WarnRisk, warnTextSSHKey}
+	wOVPNCheck   = Warning{WarnOVPNNoCheck, WarnRisk, warnTextOVPNCheck}
+	wNoCrypt     = Warning{WarnNoEncryption, WarnRisk, warnTextNoCrypt}
 	wDNSTTSlow   = Warning{WarnDNSTTSlow, WarnRisk, warnTextDNSTTSlow}
 	wDNSTTOpen   = Warning{WarnDNSTTOpen, WarnRisk, warnTextDNSTTOpen}
 	wRVPNTCP     = Warning{WarnRVPNTCPOnly, WarnInfo, warnTextRVPNTCP}
@@ -118,6 +130,17 @@ func WarningsFor(profile *Profile) []Warning {
 	}
 	if profile.TLS != nil && profile.TLS.Insecure {
 		add(wInsecure)
+	}
+	if profile.Protocol == Shadowsocks && strings.EqualFold(profile.Method, "none") {
+		// "Looks like random bytes" would be wrong here: it is plain text.
+		out = slices.DeleteFunc(out, func(w Warning) bool { return w.Code == WarnSSPlain })
+		add(wNoCrypt)
+	}
+	if profile.Protocol == SSH && (profile.SSH == nil || len(profile.SSH.HostKey) == 0) {
+		add(wSSHKey)
+	}
+	if o := profile.OpenVPN; o != nil && o.RemoteCertTLS != "server" && o.VerifyX509Name == "" {
+		add(wOVPNCheck)
 	}
 	warningsFromOptions(profile, add)
 	return out

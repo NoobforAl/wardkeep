@@ -107,6 +107,12 @@ var ErrAuth = errors.New("subscription authentication failed")
 // ErrTooLarge is returned for an answer over the size limit.
 var ErrTooLarge = errors.New("subscription is larger than 10 MB")
 
+// ErrInsecureRedirect is returned when an https subscription answers with a redirect to plain http.
+var ErrInsecureRedirect = errors.New("the subscription server redirects from https to plain http")
+
+// maxRedirects is net/http's own limit, which a CheckRedirect function replaces.
+const maxRedirects = 10
+
 // ErrBadURL is returned for an address that is not an http(s) URL.
 var ErrBadURL = errors.New("invalid subscription URL")
 
@@ -180,6 +186,9 @@ func FetchVia(ctx context.Context, req Request, rootCAs *x509.CertPool, dial Dia
 	}
 
 	client := &http.Client{Transport: transportFor(rootCAs, dial), Timeout: 30 * time.Second}
+	client.CheckRedirect = func(next *http.Request, via []*http.Request) error {
+		return checkRedirect(next, via, req.Auth)
+	}
 	if req.PublicKey != "" {
 		// A signed answer is checked against the address that was asked; one reached through a redirect was made
 		// for another address (another user's, say) and must not pass for this one.
@@ -229,6 +238,29 @@ func FetchVia(ctx context.Context, req Request, rootCAs *x509.CertPool, dial Dia
 		return nil, fmt.Errorf("parse subscription: %w", err)
 	}
 	return &Result{Result: *parsed, Info: info, FetchedAt: time.Now()}, nil
+}
+
+// checkRedirect says whether a redirect may be followed, and keeps the login with the provider. net/http drops
+// Authorization and cookies when the host changes, but a custom header (AuthHeader) it would send to any host the
+// answer names. A step from https down to http is refused: it shows the request (a token in its address too) to
+// everyone on the path and lets them replace the servers in the answer.
+func checkRedirect(next *http.Request, via []*http.Request, auth Auth) error {
+	if len(via) >= maxRedirects {
+		return fmt.Errorf("stopped after %d redirects", maxRedirects)
+	}
+	if next.URL.Scheme != "https" && via[len(via)-1].URL.Scheme == "https" {
+		return ErrInsecureRedirect
+	}
+	if auth.Type == AuthHeader && !sameOrSubdomain(next.URL.Hostname(), via[0].URL.Hostname()) {
+		next.Header.Del(auth.Header)
+	}
+	return nil
+}
+
+// sameOrSubdomain is net/http's rule for the headers it guards itself: the host that was asked, or one below it.
+func sameOrSubdomain(host, parent string) bool {
+	host, parent = strings.ToLower(host), strings.ToLower(parent)
+	return host == parent || (net.ParseIP(host) == nil && strings.HasSuffix(host, "."+parent))
 }
 
 // parseInfo reads the de-facto standard headers:

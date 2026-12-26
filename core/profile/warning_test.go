@@ -75,6 +75,32 @@ func TestWarningsForProfile(t *testing.T) {
 	}
 }
 
+// Weaknesses that hide in a protocol's own options, where no TLS switch shows them.
+func TestWarningsForHiddenWeaknesses(t *testing.T) {
+	cases := []struct {
+		name string
+		prof *Profile
+		code string
+		want bool
+	}{
+		{"SSH without a host key", &Profile{Protocol: SSH, Password: "p"}, WarnSSHNoHostKey, true},
+		{"SSH with an empty host key list", &Profile{Protocol: SSH, SSH: &SSHOpts{}}, WarnSSHNoHostKey, true},
+		{"SSH with a host key", &Profile{Protocol: SSH, SSH: &SSHOpts{HostKey: []string{"ssh-ed25519 AAAA"}}}, WarnSSHNoHostKey, false},
+		{"OpenVPN with any certificate", &Profile{Protocol: OpenVPN, OpenVPN: &OVPN{CA: "ca"}}, WarnOVPNNoCheck, true},
+		{"OpenVPN that accepts clients", &Profile{Protocol: OpenVPN, OpenVPN: &OVPN{RemoteCertTLS: "client"}}, WarnOVPNNoCheck, true},
+		{"OpenVPN with a server certificate", &Profile{Protocol: OpenVPN, OpenVPN: &OVPN{RemoteCertTLS: "server"}}, WarnOVPNNoCheck, false},
+		{"OpenVPN with a name", &Profile{Protocol: OpenVPN, OpenVPN: &OVPN{VerifyX509Name: "vpn"}}, WarnOVPNNoCheck, false},
+		{"Shadowsocks without a cipher", &Profile{Protocol: Shadowsocks, Method: "none"}, WarnNoEncryption, true},
+		{"that one is not random bytes", &Profile{Protocol: Shadowsocks, Method: "none"}, WarnSSPlain, false},
+		{"Shadowsocks with a cipher", &Profile{Protocol: Shadowsocks, Method: "aes-128-gcm"}, WarnNoEncryption, false},
+	}
+	for _, c := range cases {
+		if got := codes(WarningsFor(c.prof))[c.code]; got != c.want {
+			t.Errorf("%s: %s = %v, want %v", c.name, c.code, got, c.want)
+		}
+	}
+}
+
 func TestInsecureFieldHasAWarning(t *testing.T) {
 	fs, _ := FormFor(Trojan)
 	for _, f := range fs {
@@ -90,7 +116,7 @@ func TestInsecureFieldHasAWarning(t *testing.T) {
 
 func TestWarningTextsAreSet(t *testing.T) {
 	for _, w := range []Warning{wInsecure, wNoTLS, wVMess, wSSPlain, wHysteria1, wDPI, wSSH, wDNSTTSlow, wDNSTTOpen,
-		wMux, wFragment, wECH, wWGChain, wUnsignedSub} {
+		wMux, wFragment, wECH, wWGChain, wUnsignedSub, wSSHKey, wOVPNCheck, wNoCrypt} {
 		if w.Code == "" || w.Text == "" || (w.Level != WarnRisk && w.Level != WarnInfo) {
 			t.Errorf("incomplete warning %+v", w)
 		}
