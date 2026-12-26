@@ -154,8 +154,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hopYou => 'Вы';
 
   @override
-  String get hopYouNote =>
-      'Здесь вы находитесь на самом деле. Отсюда начинается ваш трафик.';
+  String get hopYouNote => 'Здесь вы находитесь на самом деле. Отсюда начинается ваш трафик.';
 
   @override
   String get hopServer => 'Сервер';
@@ -169,20 +168,17 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ваш первый узел. Мост скрывает от вашей сети, что вы пользуетесь Tor. Он знает, кто вы, но не знает, куда вы идёте.';
 
   @override
-  String get hopEntryNote =>
-      'Первый узел. Он знает ваш адрес, но не знает, что вы посещаете.';
+  String get hopEntryNote => 'Первый узел. Он знает ваш адрес, но не знает, что вы посещаете.';
 
   @override
   String get hopRelayNote =>
       'Средний узел. Он не знает ни кто вы, ни что вы посещаете; он лишь передаёт трафик дальше.';
 
   @override
-  String get hopExitNote =>
-      'Последний узел. Он видит, куда вы идёте, но не знает, кто вы, а сайты видят его адрес.';
+  String get hopExitNote => 'Последний узел. Он видит, куда вы идёте, но не знает, кто вы, а сайты видят его адрес.';
 
   @override
-  String get hopHiddenNote =>
-      'Местоположение моста скрыто его транспортом, поэтому его нельзя показать на карте.';
+  String get hopHiddenNote => 'Местоположение моста скрыто его транспортом, поэтому его нельзя показать на карте.';
 
   @override
   String get hopTransport => 'Транспорт';
@@ -229,8 +225,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get groupEmptyHint =>
-      'Серверов пока нет. Откройте меню сервера и выберите «Переместить в группу».';
+  String get groupEmptyHint => 'Серверов пока нет. Откройте меню сервера и выберите «Переместить в группу».';
 
   @override
   String get menuShareGroupFile => 'Сохранить как текстовый файл';
@@ -249,8 +244,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get groupNothingToShare =>
-      'Ни у одного из этих серверов нет ссылки для обмена.';
+  String get groupNothingToShare => 'Ни у одного из этих серверов нет ссылки для обмена.';
 
   @override
   String groupSkipped(String servers) {
@@ -311,28 +305,22 @@ class AppLocalizationsRu extends AppLocalizations {
       'сертификат сервера просрочен или ещё не действует (проверьте также дату и время на телефоне)';
 
   @override
-  String get errCertUntrusted =>
-      'сертификат сервера подписан недоверенным центром';
+  String get errCertUntrusted => 'сертификат сервера подписан недоверенным центром';
 
   @override
-  String get errCertName =>
-      'сертификат сервера выдан для другого имени, чем то, к которому вы подключаетесь';
+  String get errCertName => 'сертификат сервера выдан для другого имени, чем то, к которому вы подключаетесь';
 
   @override
-  String get errTlsKeys =>
-      'общий ключ (tls-auth или tls-crypt) не совпадает с ключом сервера';
+  String get errTlsKeys => 'общий ключ (tls-auth или tls-crypt) не совпадает с ключом сервера';
 
   @override
-  String get errReality =>
-      'сервер отклонил рукопожатие Reality (проверьте публичный ключ, short ID и имя сервера)';
+  String get errReality => 'сервер отклонил рукопожатие Reality (проверьте публичный ключ, short ID и имя сервера)';
 
   @override
-  String get errNoHandshake =>
-      'сервер не ответил на рукопожатие (проверьте ключи, адрес и открыт ли UDP-порт)';
+  String get errNoHandshake => 'сервер не ответил на рукопожатие (проверьте ключи, адрес и открыт ли UDP-порт)';
 
   @override
-  String get errUdpBlocked =>
-      'сервер не ответил по UDP; сеть может блокировать его, попробуйте сервер на TCP';
+  String get errUdpBlocked => 'сервер не ответил по UDP; сеть может блокировать его, попробуйте сервер на TCP';
 
   @override
   String get errPortInUse => 'локальный порт занят другим приложением';
@@ -346,12 +334,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Tor не успел подключиться. Мост может быть заблокирован или перегружен; попробуйте другой тип моста (Snowflake или obfs4)';
 
   @override
-  String get errTorBadBridge =>
-      'строка моста Tor недействительна (нужны транспорт, адрес и отпечаток)';
+  String get errTorBadBridge => 'строка моста Tor недействительна (нужны транспорт, адрес и отпечаток)';
 
   @override
-  String get errTorMeek =>
-      'мосты meek больше не поддерживаются; выберите в профиле Snowflake или obfs4';
+  String get errTorMeek => 'мосты meek больше не поддерживаются; выберите в профиле Snowflake или obfs4';
 
   @override
   String get errTorMissing => 'в этой сборке нет клиента Tor';
@@ -433,8 +419,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noServersYet => 'Серверов пока нет';
 
   @override
-  String get importHintShort =>
-      'Импортируйте файл конфигурации, ссылку или подписку.';
+  String get importHintShort => 'Импортируйте файл конфигурации, ссылку или подписку.';
 
   @override
   String get showServers => 'Показать серверы';
@@ -489,8 +474,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addServerTitle => 'Добавить сервер';
 
   @override
-  String get addServerIntro =>
-      'Выберите протокол. Ссылка или QR быстрее: используйте «Импорт».';
+  String get addServerIntro => 'Выберите протокол. Ссылка или QR быстрее: используйте «Импорт».';
 
   @override
   String newServerTitle(String label) {
@@ -504,8 +488,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get torBridgesTitle => 'Мосты Tor';
 
   @override
-  String get subscriptionEditNote =>
-      'Этот сервер из подписки: ваши изменения будут заменены при её обновлении.';
+  String get subscriptionEditNote => 'Этот сервер из подписки: ваши изменения будут заменены при её обновлении.';
 
   @override
   String get moreOptions => 'Дополнительно';
@@ -571,8 +554,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareCopied => 'Ссылка скопирована';
 
   @override
-  String get shareWarning =>
-      'Содержит пароль или ключ сервера. Делитесь осторожно.';
+  String get shareWarning => 'Содержит пароль или ключ сервера. Делитесь осторожно.';
 
   @override
   String shareFailed(String reason) {
@@ -586,22 +568,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get obTitle1 => 'Приватно и просто';
 
   @override
-  String get obText1 =>
-      'Один спокойный экран для VPN, прокси и Tor. Выберите место и нажмите «Подключить».';
+  String get obText1 => 'Один спокойный экран для VPN, прокси и Tor. Выберите место и нажмите «Подключить».';
 
   @override
   String get obTitle2 => 'Добавьте серверы';
 
   @override
-  String get obText2 =>
-      'Импортируйте ссылку, QR-код, файл конфигурации или подписку. Или добавьте сервер вручную.';
+  String get obText2 => 'Импортируйте ссылку, QR-код, файл конфигурации или подписку. Или добавьте сервер вручную.';
 
   @override
   String get obTitle3Android => 'Android спросит один раз';
 
   @override
-  String get obText3Android =>
-      'Android попросит разрешить VPN-соединение. Разрешите, чтобы быть защищённым.';
+  String get obText3Android => 'Android попросит разрешить VPN-соединение. Разрешите, чтобы быть защищённым.';
 
   @override
   String get obTitle3Desktop => 'Всё готово';
@@ -769,8 +748,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get bypassReconnect =>
-      'Переподключитесь, чтобы применить новый список';
+  String get bypassReconnect => 'Переподключитесь, чтобы применить новый список';
 
   @override
   String get bypassDefaultName => 'Мой список';
@@ -803,8 +781,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get systemProxy => 'Задать системный прокси';
 
   @override
-  String get systemProxyHint =>
-      'Включить системный прокси на время подключения';
+  String get systemProxyHint => 'Включить системный прокси на время подключения';
 
   @override
   String get autoSwitch => 'Автопереключение при сбое';
@@ -816,8 +793,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bypassLan => 'Локальная сеть мимо VPN';
 
   @override
-  String get bypassLanHint =>
-      'Локальные устройства напрямую (192.168.x.x, 10.x.x.x)';
+  String get bypassLanHint => 'Локальные устройства напрямую (192.168.x.x, 10.x.x.x)';
 
   @override
   String get bypassListsHint => 'Сайты и адреса, которые идут мимо VPN';
@@ -843,8 +819,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Подключаться при загрузке и блокировать трафик, если VPN упал. Включите в настройках VPN Android (шестерёнка у Wardkeep).';
 
   @override
-  String get openVpnSettingsFallback =>
-      'Настройки → Сеть → VPN → шестерёнка у Wardkeep';
+  String get openVpnSettingsFallback => 'Настройки → Сеть → VPN → шестерёнка у Wardkeep';
 
   @override
   String get splitTunneling => 'Раздельное туннелирование';
@@ -882,8 +857,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remoteDns => 'Удалённый DNS';
 
   @override
-  String get remoteDnsHelp =>
-      'DNS через туннель, например https://1.1.1.1/dns-query или tls://1.1.1.1';
+  String get remoteDnsHelp => 'DNS через туннель, например https://1.1.1.1/dns-query или tls://1.1.1.1';
 
   @override
   String get settingsApp => 'Приложение';
@@ -1005,12 +979,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get testLatencyTooltip => 'Проверить задержку';
 
   @override
-  String get profilesEmptyHint =>
-      'Профилей нет. Нажмите «Импорт», чтобы добавить.';
+  String get profilesEmptyHint => 'Профилей нет. Нажмите «Импорт», чтобы добавить.';
 
   @override
-  String get profilesDragHint =>
-      'Удерживайте и перетащите, чтобы изменить порядок. Переключение идёт в этом порядке.';
+  String get profilesDragHint => 'Удерживайте и перетащите, чтобы изменить порядок. Переключение идёт в этом порядке.';
 
   @override
   String get myProfiles => 'Мои профили';
@@ -1164,8 +1136,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subUrlLabel => 'Ссылка подписки';
 
   @override
-  String get subUrlHint =>
-      'https://provider.example/sub/… или nordvpn://<токен>';
+  String get subUrlHint => 'https://provider.example/sub/… или nordvpn://<токен>';
 
   @override
   String get subNameLabel => 'Название (необязательно)';
@@ -1213,8 +1184,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subDownloadLabel => 'Загрузка';
 
   @override
-  String get subDownloadHelp =>
-      'Провайдер заблокирован? VPN всё равно загрузит';
+  String get subDownloadHelp => 'Провайдер заблокирован? VPN всё равно загрузит';
 
   @override
   String get subViaDirect => 'Напрямую';
@@ -1226,8 +1196,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subViaTunnel => 'Всегда через VPN (сначала подключитесь)';
 
   @override
-  String get subErrUrl =>
-      'Введите ссылку подписки http(s) (или nordvpn://<токен доступа>)';
+  String get subErrUrl => 'Введите ссылку подписки http(s) (или nordvpn://<токен доступа>)';
 
   @override
   String get subErrHeader => 'Введите имя заголовка';
@@ -1423,15 +1392,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flSignaturePacket => 'I1 (пакет-подпись)';
 
   @override
-  String get hpAuthorizedKeys =>
-      'Формат authorized_keys; пусто — принимается любой ключ';
+  String get hpAuthorizedKeys => 'Формат authorized_keys; пусто — принимается любой ключ';
 
   @override
   String get hpDefaultsToServer => 'По умолчанию — адрес сервера';
 
   @override
-  String get hpTorBridges =>
-      'Пусто — прямое подключение к Tor или мосты из строк ниже';
+  String get hpTorBridges => 'Пусто — прямое подключение к Tor или мосты из строк ниже';
 
   @override
   String get hpExampleAddress => 'Например, 10.8.0.2/32';
@@ -1446,16 +1413,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hpNeededReality => 'Нужно, когда защита — reality';
 
   @override
-  String get hpOnlySelfSigned =>
-      'Только для серверов с самоподписанным сертификатом, который нельзя закрепить';
+  String get hpOnlySelfSigned => 'Только для серверов с самоподписанным сертификатом, который нельзя закрепить';
 
   @override
-  String get hpHysteriaObfs =>
-      'salamander для Hysteria 2; пароль обфускации для Hysteria 1';
+  String get hpHysteriaObfs => 'salamander для Hysteria 2; пароль обфускации для Hysteria 1';
 
   @override
-  String get hpTrustCert =>
-      'Доверять этому сертификату вместо системных центров';
+  String get hpTrustCert => 'Доверять этому сертификату вместо системных центров';
 
   @override
   String get hpWhichBrowser => 'Рукопожатие TLS какого браузера имитировать';
@@ -1464,8 +1428,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hpWarpReserved => 'Три числа, как в конфигурациях WARP';
 
   @override
-  String get hpOneBridgePerLine =>
-      'Один мост на строку, как в torrc, но без «Bridge »';
+  String get hpOneBridgePerLine => 'Один мост на строку, как в torrc, но без «Bridge »';
 
   @override
   String get exitTitle => 'Показывать адрес и страну выхода';
@@ -1513,12 +1476,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get formReservedBytes =>
-      'Зарезервированные байты должны быть числами от 0 до 255';
+  String get formReservedBytes => 'Зарезервированные байты должны быть числами от 0 до 255';
 
   @override
-  String get formRealityKeyRequired =>
-      'При защите Reality нужен открытый ключ Reality';
+  String get formRealityKeyRequired => 'При защите Reality нужен открытый ключ Reality';
 
   @override
   String get importUnsupported =>
@@ -1534,8 +1495,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Это конфигурация сервера Xray. Импортируйте её на сервере (wardkeep-server import xray), а не как клиентский профиль';
 
   @override
-  String get subAuthFailed =>
-      'Подписка отклонила вход. Проверьте имя пользователя, пароль или токен';
+  String get subAuthFailed => 'Подписка отклонила вход. Проверьте имя пользователя, пароль или токен';
 
   @override
   String subHttp(String status) {
@@ -1558,8 +1518,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bypassIssueBadName => 'недопустимое имя';
 
   @override
-  String get bypassIssueGeo =>
-      'гео-списки не поддерживаются; перечислите домены или диапазоны';
+  String get bypassIssueGeo => 'гео-списки не поддерживаются; перечислите домены или диапазоны';
 
   @override
   String get bypassIssueBadEntry => 'это не домен, не адрес и не диапазон';
@@ -1586,8 +1545,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get importNoServer =>
-      'В этом тексте нет ни одного подходящего сервера';
+  String get importNoServer => 'В этом тексте нет ни одного подходящего сервера';
 
   @override
   String importJsonSyntax(String found, int line, int column) {
@@ -1621,12 +1579,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Файл не является текстом, который Wardkeep может прочитать (похоже на двоичный или в неизвестной кодировке). Используйте текстовый файл в UTF-8 или UTF-16.';
 
   @override
-  String get importFileNoPermission =>
-      'У Wardkeep нет разрешения читать этот файл.';
+  String get importFileNoPermission => 'У Wardkeep нет разрешения читать этот файл.';
 
   @override
-  String get importFileMissing =>
-      'Файл не найден. Возможно, его переместили или удалили.';
+  String get importFileMissing => 'Файл не найден. Возможно, его переместили или удалили.';
 
   @override
   String get importDetails => 'Подробности';
@@ -1709,8 +1665,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get ipdbSource =>
-      'Данные: региональные интернет-реестры и анонсы ASN (CC0), проект ip-location-db.';
+  String get ipdbSource => 'Данные: региональные интернет-реестры и анонсы ASN (CC0), проект ip-location-db.';
 
   @override
   String get ipdbSubNone => 'Определять страны, не обращаясь к сайтам';
@@ -1791,19 +1746,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bypassCountriesDownloading => 'Загрузка…';
 
   @override
-  String get bypassCountriesFailed =>
-      'Не удалось скачать. Нажмите, чтобы повторить.';
+  String get bypassCountriesFailed => 'Не удалось скачать. Нажмите, чтобы повторить.';
 
   @override
-  String get bypassCountriesYourServer =>
-      'Здесь ваш выбранный сервер: его трафик тоже пойдёт мимо VPN.';
+  String get bypassCountriesYourServer => 'Здесь ваш выбранный сервер: его трафик тоже пойдёт мимо VPN.';
 
   @override
   String get ipv6Title => 'IPv6';
 
   @override
-  String get ipv6Hint =>
-      'Выкл.: только IPv4; соединения IPv6 отклоняются, а не идут в обход VPN.';
+  String get ipv6Hint => 'Выкл.: только IPv4; соединения IPv6 отклоняются, а не идут в обход VPN.';
 
   @override
   String get mtuTitle => 'MTU';
@@ -1852,8 +1804,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dnsDefault => 'По умолчанию';
 
   @override
-  String get dnsSectionDnscrypt =>
-      'DNSCrypt · DNSSEC, без логов, без фильтрации';
+  String get dnsSectionDnscrypt => 'DNSCrypt · DNSSEC, без логов, без фильтрации';
 
   @override
   String get dnsCustom => 'Свой адрес';
@@ -1865,12 +1816,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dnsAnonymized => 'Анонимный DNSCrypt';
 
   @override
-  String get dnsAnonymizedHint =>
-      'Запросы идут через ретранслятор, поэтому резолвер не видит, откуда они';
+  String get dnsAnonymizedHint => 'Запросы идут через ретранслятор, поэтому резолвер не видит, откуда они';
 
   @override
-  String get dnsAnonymizedNeedsDnscrypt =>
-      'Выберите резолвер DNSCrypt, чтобы включить это';
+  String get dnsAnonymizedNeedsDnscrypt => 'Выберите резолвер DNSCrypt, чтобы включить это';
 
   @override
   String get dnsRelay => 'Ретранслятор';
@@ -1882,12 +1831,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dnsRelayAutomatic => 'Автоматически (другой оператор)';
 
   @override
-  String get dnsErrAddress =>
-      'Введите адрес, начинающийся с https://, tls://, tcp:// или udp://, либо штамп sdns://';
+  String get dnsErrAddress => 'Введите адрес, начинающийся с https://, tls://, tcp:// или udp://, либо штамп sdns://';
 
   @override
-  String get dnsErrDamaged =>
-      'Штамп повреждён или обрезан. Скопируйте его заново.';
+  String get dnsErrDamaged => 'Штамп повреждён или обрезан. Скопируйте его заново.';
 
   @override
   String get dnsErrUnsupported => 'Этот тип штампа не поддерживается';
@@ -1930,12 +1877,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Заранее авторизованный ключ со страницы администратора Tailscale или созданный командой headscale preauthkeys create';
 
   @override
-  String get hpControlServer =>
-      'Пусто — Tailscale; для Headscale — его адрес, например https://hs.example.com';
+  String get hpControlServer => 'Пусто — Tailscale; для Headscale — его адрес, например https://hs.example.com';
 
   @override
-  String get hpDeviceName =>
-      'Имя этого устройства в сети; пусто — собственное имя устройства';
+  String get hpDeviceName => 'Имя этого устройства в сети; пусто — собственное имя устройства';
 
   @override
   String get hpExitDevice =>
@@ -1948,15 +1893,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get devicesTitle => 'Мои устройства';
 
   @override
-  String get devicesNotConnected =>
-      'Подключите профиль Tailscale или Headscale, чтобы увидеть свои устройства.';
+  String get devicesNotConnected => 'Подключите профиль Tailscale или Headscale, чтобы увидеть свои устройства.';
 
   @override
   String get devicesJoining => 'Подключение к сети…';
 
   @override
-  String get devicesLoginNeeded =>
-      'Сеть не приняла ключ этого устройства. Создайте новый ключ и измените профиль.';
+  String get devicesLoginNeeded => 'Сеть не приняла ключ этого устройства. Создайте новый ключ и измените профиль.';
 
   @override
   String get devicesEmpty => 'В этой сети пока нет других устройств.';
@@ -2002,28 +1945,23 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сейчас это устройство нельзя использовать как выход. Оно должно быть в сети и предоставлять своё соединение.';
 
   @override
-  String get wnTlsInsecure =>
-      'Сертификат сервера не проверяется. Любой на пути может читать или менять ваш трафик.';
+  String get wnTlsInsecure => 'Сертификат сервера не проверяется. Любой на пути может читать или менять ваш трафик.';
 
   @override
-  String get wnNoTls =>
-      'Трафик не обёрнут в TLS. Его легко распознать, и он может быть прочитан по пути.';
+  String get wnNoTls => 'Трафик не обёрнут в TLS. Его легко распознать, и он может быть прочитан по пути.';
 
   @override
-  String get wnVmessLegacy =>
-      'VMess — устаревший протокол, его легко распознать. VLESS с Reality — лучший выбор.';
+  String get wnVmessLegacy => 'VMess — устаревший протокол, его легко распознать. VLESS с Reality — лучший выбор.';
 
   @override
   String get wnSsPlain =>
       'Без плагина вроде shadow-tls трафик выглядит как случайные байты, и некоторые сети блокируют такой шаблон.';
 
   @override
-  String get wnHysteria1 =>
-      'Hysteria 1 устарел. Используйте Hysteria 2, если сервер её поддерживает.';
+  String get wnHysteria1 => 'Hysteria 1 устарел. Используйте Hysteria 2, если сервер её поддерживает.';
 
   @override
-  String get wnDpiVisible =>
-      'Этот протокол легко опознаётся и часто блокируется в строгих сетях.';
+  String get wnDpiVisible => 'Этот протокол легко опознаётся и часто блокируется в строгих сетях.';
 
   @override
   String get wnSshVisible => 'SSH-туннели легко опознаются.';
@@ -2037,24 +1975,21 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нет имени пользователя и пароля: любой, у кого есть эта ссылка, может пользоваться сервером.';
 
   @override
-  String get wnMuxLossy =>
-      'Мультиплексирование собирает много соединений в одно. Плохой канал может замедлить их все.';
+  String get wnMuxLossy => 'Мультиплексирование собирает много соединений в одно. Плохой канал может замедлить их все.';
 
   @override
   String get wnFragmentSide =>
       'Фрагментация рукопожатия помогает против одних фильтров, может ломаться на других и добавляет задержку.';
 
   @override
-  String get wnEchServer =>
-      'Нужен сервер с поддержкой ECH. Иначе соединение не установится.';
+  String get wnEchServer => 'Нужен сервер с поддержкой ECH. Иначе соединение не установится.';
 
   @override
   String get wnWgChain =>
       'WireGuard внутри прокси: если прокси медленный, туннель может зависать. Прокси должен передавать UDP.';
 
   @override
-  String get wnSubUnsigned =>
-      'Этот список не подписан, поэтому подмену списка не обнаружить.';
+  String get wnSubUnsigned => 'Этот список не подписан, поэтому подмену списка не обнаружить.';
 
   @override
   String get choiceOff => 'Выкл.';
@@ -2075,8 +2010,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flMuxMaxStreams => 'Макс. потоков в соединении';
 
   @override
-  String get hpMultiplexing =>
-      'Много соединений в одном; сервер должен это разрешать. Не работает с flow VLESS';
+  String get hpMultiplexing => 'Много соединений в одном; сервер должен это разрешать. Не работает с flow VLESS';
 
   @override
   String get hpMuxMaxStreams => 'Вместо двух предыдущих';
@@ -2097,8 +2031,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flEchQueryName => 'Имя для поиска ECH';
 
   @override
-  String get hpTlsFragment =>
-      'Делит первый пакет, чтобы фильтр не мог прочитать имя сервера';
+  String get hpTlsFragment => 'Делит первый пакет, чтобы фильтр не мог прочитать имя сервера';
 
   @override
   String get hpTlsRecordFragment => 'Делит записи, а не пакеты';
@@ -2126,26 +2059,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subKeyLabel => 'Ключ подписи (необязательно)';
 
   @override
-  String get subKeyHelp =>
-      'Открытый ключ провайдера. Ответ без верной подписи этим ключом отклоняется';
+  String get subKeyHelp => 'Открытый ключ провайдера. Ответ без верной подписи этим ключом отклоняется';
 
   @override
   String get subBackupLabel => 'Резервные адреса (необязательно)';
 
   @override
-  String get subBackupHelp =>
-      'По одному в строке. Пробуются по порядку, если первый недоступен';
+  String get subBackupHelp => 'По одному в строке. Пробуются по порядку, если первый недоступен';
 
   @override
   String get subErrKey => 'Ключ подписи не является верным открытым ключом';
 
   @override
-  String get subUnsigned =>
-      'Подписка не подписана, а ключ подписи задан, поэтому она отклонена';
+  String get subUnsigned => 'Подписка не подписана, а ключ подписи задан, поэтому она отклонена';
 
   @override
-  String get subBadSignature =>
-      'Подпись подписки неверна: её могли изменить по пути, или ключ устарел';
+  String get subBadSignature => 'Подпись подписки неверна: её могли изменить по пути, или ключ устарел';
 
   @override
   String get subStale =>
@@ -2161,19 +2090,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flResolvers => 'DNS-резолверы';
 
   @override
-  String get hpTunnelDomain =>
-      'Зона, делегированная серверу туннеля, например t.example.com';
+  String get hpTunnelDomain => 'Зона, делегированная серверу туннеля, например t.example.com';
 
   @override
   String get hpServerKey => '64 шестнадцатеричные цифры; сервер выводит его';
 
   @override
-  String get hpResolvers =>
-      'Пробуются по порядку: udp://IP:port, tls://host:port или https://host/path';
+  String get hpResolvers => 'Пробуются по порядку: udp://IP:port, tls://host:port или https://host/path';
 
   @override
-  String get hpTunnelLogin =>
-      'Логин SOCKS5-апстрима сервера; пусто, если его нет';
+  String get hpTunnelLogin => 'Логин SOCKS5-апстрима сервера; пусто, если его нет';
 
   @override
   String get scanFind => 'Найти рабочие резолверы';
@@ -2187,12 +2113,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get scanNone =>
-      'Ни один резолвер не сработал. Проверьте домен и ключ и что сервер запущен.';
+  String get scanNone => 'Ни один резолвер не сработал. Проверьте домен и ключ и что сервер запущен.';
 
   @override
-  String get scanConnected =>
-      'Сначала отключитесь: проверка должна идти напрямую, а не через VPN.';
+  String get scanConnected => 'Сначала отключитесь: проверка должна идти напрямую, а не через VPN.';
 
   @override
   String get scanNeedsFields => 'Сначала введите домен туннеля и ключ сервера.';
@@ -2265,8 +2189,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get errTorExited =>
-      'Tor неожиданно остановился. Подключитесь снова; если это повторяется, посмотрите журнал.';
+  String get errTorExited => 'Tor неожиданно остановился. Подключитесь снова; если это повторяется, посмотрите журнал.';
 
   @override
   String get errDnsttExited =>
@@ -2277,12 +2200,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Движок соединения остановился с ошибкой. Подключитесь снова; если это повторяется, посмотрите журнал.';
 
   @override
-  String get errPanic =>
-      'Внутри Wardkeep произошла ошибка, и соединение остановлено. Подробности в журнале.';
+  String get errPanic => 'Внутри Wardkeep произошла ошибка, и соединение остановлено. Подробности в журнале.';
 
   @override
-  String get errTorStreamFailed =>
-      'Tor не смог открыть соединение с этим сайтом через сеть Tor.';
+  String get errTorStreamFailed => 'Tor не смог открыть соединение с этим сайтом через сеть Tor.';
 
   @override
   String aboutVersion(String version) {
@@ -2329,8 +2250,7 @@ class AppLocalizationsRu extends AppLocalizations {
       '«Показывать адрес и страну выхода» (включено, пока вы не выключите): Cloudflare (1.1.1.1) или api.country.is, которые видят адрес, с которого вы подключаетесь: ваш без подключения, адрес сервера при подключении.';
 
   @override
-  String get privacyAutoDns =>
-      'DNS: имена разрешает выбранный вами DNS-сервер (по умолчанию Cloudflare).';
+  String get privacyAutoDns => 'DNS: имена разрешает выбранный вами DNS-сервер (по умолчанию Cloudflare).';
 
   @override
   String get privacyAskTitle => 'Только по вашему запросу';
@@ -2344,8 +2264,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Офлайн-база стран (с jsDelivr или unpkg) и списки адресов стран, которые идут мимо VPN (с ipdeny.com или jsDelivr).';
 
   @override
-  String get privacyAskNord =>
-      'Список серверов NordVPN, если вы добавили аккаунт NordVPN.';
+  String get privacyAskNord => 'Список серверов NordVPN, если вы добавили аккаунт NordVPN.';
 
   @override
   String get privacyAskTor => 'Каталог и узлы Tor, когда вы пользуетесь Tor.';
@@ -2364,8 +2283,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get privacyPermVpn => 'VPN: чтобы направлять ваш трафик.';
 
   @override
-  String get privacyPermNotify =>
-      'Уведомления: чтобы показывать подключение и ошибки.';
+  String get privacyPermNotify => 'Уведомления: чтобы показывать подключение и ошибки.';
 
   @override
   String get privacyPermCamera =>
@@ -2442,8 +2360,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importPasteTitle => 'Вставить из буфера обмена';
 
   @override
-  String get importPasteHint =>
-      'Импортирует скопированную ссылку или конфигурацию';
+  String get importPasteHint => 'Импортирует скопированную ссылку или конфигурацию';
 
   @override
   String get importOpenFileHint => 'Файл .conf, .ovpn, .json, .yaml или .txt';
@@ -2452,8 +2369,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importSubscriptionTitle => 'Добавить подписку';
 
   @override
-  String get importSubscriptionHint =>
-      'Адрес, по которому список серверов обновляется сам';
+  String get importSubscriptionHint => 'Адрес, по которому список серверов обновляется сам';
 
   @override
   String get importTorHint => 'Сеть Tor, напрямую или через мост';
@@ -2471,12 +2387,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get importFormatsLinks => 'Ссылки для обмена';
 
   @override
-  String get importFormatsSubscriptions =>
-      'Адреса подписок (список ссылок, обычный или base64)';
+  String get importFormatsSubscriptions => 'Адреса подписок (список ссылок, обычный или base64)';
 
   @override
-  String get importFormatsConfigs =>
-      'Конфигурации Xray, sing-box, Clash и SIP008 (JSON или YAML)';
+  String get importFormatsConfigs => 'Конфигурации Xray, sing-box, Clash и SIP008 (JSON или YAML)';
 
   @override
   String get importFormatsWireGuard => 'Файлы .conf WireGuard и AmneziaWG';
@@ -2499,8 +2413,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сервер rVPN отклонил рукопожатие: возможно, QR-код устарел (ключи сервера сменились); попросите новый';
 
   @override
-  String get errRvpnUpgrade =>
-      'Сервер rVPN не открыл туннель: путь в адресе неверен или мешает прокси';
+  String get errRvpnUpgrade => 'Сервер rVPN не открыл туннель: путь в адресе неверен или мешает прокси';
 
   @override
   String get errRvpnExited => 'Клиент rVPN неожиданно остановился';
@@ -2516,19 +2429,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get flFallbackServers => 'Запасные серверы';
 
   @override
-  String get hpRvpnPath =>
-      'Секретный путь WebSocket сервера, например /api/v1/ws';
+  String get hpRvpnPath => 'Секретный путь WebSocket сервера, например /api/v1/ws';
 
   @override
   String get hpRvpnBundle => 'Содержимое файла prekey-bundle.json сервера';
 
   @override
-  String get hpRvpnAlt =>
-      'Другие имена того же сервера; пробуются по порядку, если первое не отвечает';
+  String get hpRvpnAlt => 'Другие имена того же сервера; пробуются по порядку, если первое не отвечает';
 
   @override
-  String get errRvpnDesktopTun =>
-      'На компьютере rVPN работает в режиме прокси (а на Android — в режиме VPN)';
+  String get errRvpnDesktopTun => 'На компьютере rVPN работает в режиме прокси (а на Android — в режиме VPN)';
 
   @override
   String get wnSshNoHostKey =>
@@ -2539,8 +2449,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Конфигурация не проверяет, что сертификат принадлежит серверу. Другой пользователь этого VPN может выдать себя за сервер.';
 
   @override
-  String get wnNoEncryption =>
-      'Этот профиль не шифрует. Любой на пути может читать и менять ваш трафик.';
+  String get wnNoEncryption => 'Этот профиль не шифрует. Любой на пути может читать и менять ваш трафик.';
 
   @override
   String get subInsecureRedirect =>
@@ -2570,8 +2479,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get usageNote =>
-      'Считается на этом устройстве, отправленное и полученное вместе.';
+  String get usageNote => 'Считается на этом устройстве, отправленное и полученное вместе.';
 
   @override
   String limitLeft(String size) {

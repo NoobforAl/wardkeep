@@ -154,8 +154,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get hopYou => 'شما';
 
   @override
-  String get hopYouNote =>
-      'اینجا جای واقعی شماست. ترافیک شما از همین‌جا شروع می‌شود.';
+  String get hopYouNote => 'اینجا جای واقعی شماست. ترافیک شما از همین‌جا شروع می‌شود.';
 
   @override
   String get hopServer => 'سرور';
@@ -169,20 +168,17 @@ class AppLocalizationsFa extends AppLocalizations {
       'اولین جهش شما. پل از شبکه‌تان پنهان می‌کند که از Tor استفاده می‌کنید. می‌داند شما کیستید، اما نمی‌داند به کجا می‌روید.';
 
   @override
-  String get hopEntryNote =>
-      'اولین رله. نشانی شما را می‌داند، اما نمی‌داند چه چیزی را می‌بینید.';
+  String get hopEntryNote => 'اولین رله. نشانی شما را می‌داند، اما نمی‌داند چه چیزی را می‌بینید.';
 
   @override
-  String get hopRelayNote =>
-      'رلهٔ میانی. نه می‌داند شما کیستید و نه اینکه چه می‌بینید؛ فقط ترافیک را عبور می‌دهد.';
+  String get hopRelayNote => 'رلهٔ میانی. نه می‌داند شما کیستید و نه اینکه چه می‌بینید؛ فقط ترافیک را عبور می‌دهد.';
 
   @override
   String get hopExitNote =>
       'آخرین رله. می‌بیند به کجا می‌روید، اما نمی‌داند شما کیستید، و وب‌سایت‌ها نشانی آن را می‌بینند.';
 
   @override
-  String get hopHiddenNote =>
-      'مکان پل را شیوهٔ انتقال آن پنهان کرده، پس روی نقشه نشان داده نمی‌شود.';
+  String get hopHiddenNote => 'مکان پل را شیوهٔ انتقال آن پنهان کرده، پس روی نقشه نشان داده نمی‌شود.';
 
   @override
   String get hopTransport => 'شیوهٔ انتقال';
@@ -229,8 +225,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get groupEmptyHint =>
-      'هنوز سروری نیست. منوی یک سرور را باز کنید و «انتقال به گروه» را بزنید.';
+  String get groupEmptyHint => 'هنوز سروری نیست. منوی یک سرور را باز کنید و «انتقال به گروه» را بزنید.';
 
   @override
   String get menuShareGroupFile => 'ذخیره به‌صورت فایل متنی';
@@ -249,8 +244,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get groupNothingToShare =>
-      'هیچ‌کدام از این سرورها پیوند اشتراک‌گذاری ندارند.';
+  String get groupNothingToShare => 'هیچ‌کدام از این سرورها پیوند اشتراک‌گذاری ندارند.';
 
   @override
   String groupSkipped(String servers) {
@@ -307,8 +301,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get errClosed => 'سرور اتصال را بست';
 
   @override
-  String get errCertDate =>
-      'گواهی سرور منقضی شده یا هنوز معتبر نیست (تاریخ و ساعت گوشی را هم بررسی کنید)';
+  String get errCertDate => 'گواهی سرور منقضی شده یا هنوز معتبر نیست (تاریخ و ساعت گوشی را هم بررسی کنید)';
 
   @override
   String get errCertUntrusted => 'گواهی سرور را مرجع معتبری امضا نکرده است';
@@ -317,16 +310,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get errCertName => 'گواهی سرور برای نامی غیر از نام اتصال شماست';
 
   @override
-  String get errTlsKeys =>
-      'کلید مشترک (tls-auth یا tls-crypt) با کلید سرور یکی نیست';
+  String get errTlsKeys => 'کلید مشترک (tls-auth یا tls-crypt) با کلید سرور یکی نیست';
 
   @override
-  String get errReality =>
-      'سرور دست‌دهی Reality را نپذیرفت (کلید عمومی، short ID و نام سرور را بررسی کنید)';
+  String get errReality => 'سرور دست‌دهی Reality را نپذیرفت (کلید عمومی، short ID و نام سرور را بررسی کنید)';
 
   @override
-  String get errNoHandshake =>
-      'سرور به دست‌دهی پاسخ نداد (کلیدها، آدرس و باز بودن پورت UDP را بررسی کنید)';
+  String get errNoHandshake => 'سرور به دست‌دهی پاسخ نداد (کلیدها، آدرس و باز بودن پورت UDP را بررسی کنید)';
 
   @override
   String get errUdpBlocked =>
@@ -344,12 +334,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'Tor به‌موقع وصل نشد. ممکن است پل مسدود یا شلوغ باشد؛ نوع دیگری از پل (Snowflake یا obfs4) را امتحان کنید';
 
   @override
-  String get errTorBadBridge =>
-      'خط پل Tor معتبر نیست (باید نوع انتقال، نشانی و اثر انگشت داشته باشد)';
+  String get errTorBadBridge => 'خط پل Tor معتبر نیست (باید نوع انتقال، نشانی و اثر انگشت داشته باشد)';
 
   @override
-  String get errTorMeek =>
-      'پل‌های meek دیگر پشتیبانی نمی‌شوند؛ در پروفایل Snowflake یا obfs4 را انتخاب کنید';
+  String get errTorMeek => 'پل‌های meek دیگر پشتیبانی نمی‌شوند؛ در پروفایل Snowflake یا obfs4 را انتخاب کنید';
 
   @override
   String get errTorMissing => 'این نسخه شامل برنامه Tor نیست';
@@ -484,8 +472,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get addServerTitle => 'افزودن سرور';
 
   @override
-  String get addServerIntro =>
-      'پروتکل را انتخاب کنید. لینک یا QR سریع‌تر است: از «وارد کردن» استفاده کنید.';
+  String get addServerIntro => 'پروتکل را انتخاب کنید. لینک یا QR سریع‌تر است: از «وارد کردن» استفاده کنید.';
 
   @override
   String newServerTitle(String label) {
@@ -566,8 +553,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get shareCopied => 'لینک کپی شد';
 
   @override
-  String get shareWarning =>
-      'شامل گذرواژه یا کلید سرور است. با احتیاط به اشتراک بگذارید.';
+  String get shareWarning => 'شامل گذرواژه یا کلید سرور است. با احتیاط به اشتراک بگذارید.';
 
   @override
   String shareFailed(String reason) {
@@ -575,29 +561,25 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get shareTooLong =>
-      'برای کد QR بیش از حد طولانی است: لینک را کپی کنید';
+  String get shareTooLong => 'برای کد QR بیش از حد طولانی است: لینک را کپی کنید';
 
   @override
   String get obTitle1 => 'خصوصی و ساده';
 
   @override
-  String get obText1 =>
-      'یک صفحه آرام برای VPN، پروکسی و Tor. مکانی انتخاب کنید و «اتصال» را بزنید.';
+  String get obText1 => 'یک صفحه آرام برای VPN، پروکسی و Tor. مکانی انتخاب کنید و «اتصال» را بزنید.';
 
   @override
   String get obTitle2 => 'سرورهایتان را اضافه کنید';
 
   @override
-  String get obText2 =>
-      'لینک، کد QR، فایل پیکربندی یا اشتراک را وارد کنید. یا سرور را دستی اضافه کنید.';
+  String get obText2 => 'لینک، کد QR، فایل پیکربندی یا اشتراک را وارد کنید. یا سرور را دستی اضافه کنید.';
 
   @override
   String get obTitle3Android => 'اندروید یک بار اجازه می‌پرسد';
 
   @override
-  String get obText3Android =>
-      'اندروید اجازه‌ی اتصال VPN را می‌پرسد. برای محافظت، آن را بپذیرید.';
+  String get obText3Android => 'اندروید اجازه‌ی اتصال VPN را می‌پرسد. برای محافظت، آن را بپذیرید.';
 
   @override
   String get obTitle3Desktop => 'آماده‌ایم';
@@ -800,12 +782,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get bypassLan => 'عبور مستقیم شبکه محلی';
 
   @override
-  String get bypassLanHint =>
-      'دستگاه‌های محلی مستقیم در دسترس‌اند (‎192.168.x.x‎، ‎10.x.x.x‎)';
+  String get bypassLanHint => 'دستگاه‌های محلی مستقیم در دسترس‌اند (‎192.168.x.x‎، ‎10.x.x.x‎)';
 
   @override
-  String get bypassListsHint =>
-      'وب‌سایت‌ها و نشانی‌هایی که از VPN عبور نمی‌کنند';
+  String get bypassListsHint => 'وب‌سایت‌ها و نشانی‌هایی که از VPN عبور نمی‌کنند';
 
   @override
   String bypassListsInUse(int count) {
@@ -826,8 +806,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'اتصال دوباره هنگام راه‌اندازی و مسدود کردن ترافیک در صورت قطع VPN. در تنظیمات VPN اندروید (چرخ‌دنده کنار Wardkeep) روشن کنید.';
 
   @override
-  String get openVpnSettingsFallback =>
-      'تنظیمات ← شبکه ← VPN ← چرخ‌دنده کنار Wardkeep';
+  String get openVpnSettingsFallback => 'تنظیمات ← شبکه ← VPN ← چرخ‌دنده کنار Wardkeep';
 
   @override
   String get splitTunneling => 'تونل تفکیکی';
@@ -861,8 +840,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get remoteDns => 'DNS راه دور';
 
   @override
-  String get remoteDnsHelp =>
-      'DNS مورد استفاده در تونل، مثلاً ‎https://1.1.1.1/dns-query‎ یا ‎tls://1.1.1.1‎';
+  String get remoteDnsHelp => 'DNS مورد استفاده در تونل، مثلاً ‎https://1.1.1.1/dns-query‎ یا ‎tls://1.1.1.1‎';
 
   @override
   String get settingsApp => 'برنامه';
@@ -904,8 +882,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get splitHelpOffMode => 'همه برنامه‌ها از VPN استفاده می‌کنند.';
 
   @override
-  String get splitHelpOnlyNone =>
-      'برنامه‌ای انتخاب نشده: همه از VPN استفاده می‌کنند.';
+  String get splitHelpOnlyNone => 'برنامه‌ای انتخاب نشده: همه از VPN استفاده می‌کنند.';
 
   @override
   String splitHelpOnly(int count) {
@@ -981,12 +958,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get testLatencyTooltip => 'آزمایش تأخیر';
 
   @override
-  String get profilesEmptyHint =>
-      'پروفایلی نیست. برای افزودن، «وارد کردن» را بزنید.';
+  String get profilesEmptyHint => 'پروفایلی نیست. برای افزودن، «وارد کردن» را بزنید.';
 
   @override
-  String get profilesDragHint =>
-      'برای تغییر ترتیب نگه دارید و بکشید. تعویض خودکار به همین ترتیب است.';
+  String get profilesDragHint => 'برای تغییر ترتیب نگه دارید و بکشید. تعویض خودکار به همین ترتیب است.';
 
   @override
   String get myProfiles => 'پروفایل‌های من';
@@ -1067,8 +1042,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get importTitle => 'وارد کردن پیکربندی';
 
   @override
-  String get importDescription =>
-      'لینک، پیکربندی یا اشتراک را بچسبانید — یا فایلی باز کنید یا کد QR اسکن کنید.';
+  String get importDescription => 'لینک، پیکربندی یا اشتراک را بچسبانید — یا فایلی باز کنید یا کد QR اسکن کنید.';
 
   @override
   String get importScanQr => 'اسکن QR';
@@ -1134,8 +1108,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get subUrlLabel => 'نشانی اشتراک';
 
   @override
-  String get subUrlHint =>
-      'https://provider.example/sub/… یا nordvpn://<token>';
+  String get subUrlHint => 'https://provider.example/sub/… یا nordvpn://<token>';
 
   @override
   String get subNameLabel => 'نام (اختیاری)';
@@ -1195,8 +1168,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get subViaTunnel => 'همیشه از طریق VPN (ابتدا وصل شوید)';
 
   @override
-  String get subErrUrl =>
-      'نشانی http(s) اشتراک (یا nordvpn://<توکن دسترسی>) را وارد کنید';
+  String get subErrUrl => 'نشانی http(s) اشتراک (یا nordvpn://<توکن دسترسی>) را وارد کنید';
 
   @override
   String get subErrHeader => 'نام سرآیند را وارد کنید';
@@ -1390,15 +1362,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flSignaturePacket => 'I1 (بسته امضا)';
 
   @override
-  String get hpAuthorizedKeys =>
-      'قالب authorized_keys؛ خالی یعنی هر کلیدی پذیرفته می‌شود';
+  String get hpAuthorizedKeys => 'قالب authorized_keys؛ خالی یعنی هر کلیدی پذیرفته می‌شود';
 
   @override
   String get hpDefaultsToServer => 'به‌طور پیش‌فرض نشانی سرور';
 
   @override
-  String get hpTorBridges =>
-      'خالی یعنی اتصال مستقیم به Tor، یا استفاده از خط‌های پل زیر';
+  String get hpTorBridges => 'خالی یعنی اتصال مستقیم به Tor، یا استفاده از خط‌های پل زیر';
 
   @override
   String get hpExampleAddress => 'برای مثال 10.8.0.2/32';
@@ -1413,12 +1383,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get hpNeededReality => 'وقتی امنیت روی reality است لازم است';
 
   @override
-  String get hpOnlySelfSigned =>
-      'فقط برای سرورهایی با گواهی خودامضا که نمی‌توانید پین کنید';
+  String get hpOnlySelfSigned => 'فقط برای سرورهایی با گواهی خودامضا که نمی‌توانید پین کنید';
 
   @override
-  String get hpHysteriaObfs =>
-      'salamander برای Hysteria 2؛ گذرواژه‌ی مخفی‌سازی برای Hysteria 1';
+  String get hpHysteriaObfs => 'salamander برای Hysteria 2؛ گذرواژه‌ی مخفی‌سازی برای Hysteria 1';
 
   @override
   String get hpTrustCert => 'به‌جای مراجع سیستم، به این گواهی اعتماد کن';
@@ -1427,19 +1395,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get hpWhichBrowser => 'هندشیک TLS کدام مرورگر تقلید شود';
 
   @override
-  String get hpWarpReserved =>
-      'سه عدد، همان‌طور که در پیکربندی‌های WARP آمده است';
+  String get hpWarpReserved => 'سه عدد، همان‌طور که در پیکربندی‌های WARP آمده است';
 
   @override
-  String get hpOneBridgePerLine =>
-      'در هر خط یک پل، مانند torrc ولی بدون «Bridge »';
+  String get hpOneBridgePerLine => 'در هر خط یک پل، مانند torrc ولی بدون «Bridge »';
 
   @override
   String get exitTitle => 'نمایش نشانی و کشور خروجی';
 
   @override
-  String get exitHint =>
-      'نشانی و کشور شما را از Cloudflare (1.1.1.1) / api.country.is می‌پرسد، حتی بدون اتصال.';
+  String get exitHint => 'نشانی و کشور شما را از Cloudflare (1.1.1.1) / api.country.is می‌پرسد، حتی بدون اتصال.';
 
   @override
   String exitIpLabel(String ip) {
@@ -1480,16 +1445,13 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get formReservedBytes =>
-      'بایت‌های رزرو باید عددهایی از ۰ تا ۲۵۵ باشند';
+  String get formReservedBytes => 'بایت‌های رزرو باید عددهایی از ۰ تا ۲۵۵ باشند';
 
   @override
-  String get formRealityKeyRequired =>
-      'وقتی امنیت روی Reality‎ است، کلید عمومی آن الزامی است';
+  String get formRealityKeyRequired => 'وقتی امنیت روی Reality‎ است، کلید عمومی آن الزامی است';
 
   @override
-  String get importUnsupported =>
-      'این پیوند سرور، اشتراک یا پیکربندی‌ای نیست که Wardkeep‎ بتواند بخواند';
+  String get importUnsupported => 'این پیوند سرور، اشتراک یا پیکربندی‌ای نیست که Wardkeep‎ بتواند بخواند';
 
   @override
   String importUnsupportedScheme(String scheme) {
@@ -1501,8 +1463,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'این پیکربندی سرور Xray‎ است. آن را روی سرور وارد کنید (‎wardkeep-server import xray‎)، نه به‌عنوان نمایه کلاینت';
 
   @override
-  String get subAuthFailed =>
-      'اشتراک ورود را نپذیرفت. نام کاربری، گذرواژه یا توکن را بررسی کنید';
+  String get subAuthFailed => 'اشتراک ورود را نپذیرفت. نام کاربری، گذرواژه یا توکن را بررسی کنید';
 
   @override
   String subHttp(String status) {
@@ -1525,8 +1486,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get bypassIssueBadName => 'نام معتبر نیست';
 
   @override
-  String get bypassIssueGeo =>
-      'فهرست‌های جغرافیایی پشتیبانی نمی‌شوند؛ دامنه‌ها یا بازه‌ها را بنویسید';
+  String get bypassIssueGeo => 'فهرست‌های جغرافیایی پشتیبانی نمی‌شوند؛ دامنه‌ها یا بازه‌ها را بنویسید';
 
   @override
   String get bypassIssueBadEntry => 'دامنه، نشانی یا بازه نیست';
@@ -1587,12 +1547,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'این فایل متنی نیست که Wardkeep بتواند بخواند (دودویی به نظر می‌رسد یا کدگذاری ناشناخته دارد). از فایل متنی UTF-8 یا UTF-16 استفاده کنید.';
 
   @override
-  String get importFileNoPermission =>
-      'Wardkeep اجازهٔ خواندن این فایل را ندارد.';
+  String get importFileNoPermission => 'Wardkeep اجازهٔ خواندن این فایل را ندارد.';
 
   @override
-  String get importFileMissing =>
-      'فایل پیدا نشد. شاید جابه‌جا یا حذف شده باشد.';
+  String get importFileMissing => 'فایل پیدا نشد. شاید جابه‌جا یا حذف شده باشد.';
 
   @override
   String get importDetails => 'جزئیات';
@@ -1675,8 +1633,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get ipdbSource =>
-      'داده: ثبت‌کنندگان منطقه‌ای اینترنت و اعلان‌های ASN (CC0)، از پروژه‌ی ip-location-db.';
+  String get ipdbSource => 'داده: ثبت‌کنندگان منطقه‌ای اینترنت و اعلان‌های ASN (CC0)، از پروژه‌ی ip-location-db.';
 
   @override
   String get ipdbSubNone => 'یافتن کشور بدون پرسیدن از وب‌سایت';
@@ -1760,15 +1717,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get bypassCountriesFailed => 'دانلود نشد. برای تلاش دوباره بزنید.';
 
   @override
-  String get bypassCountriesYourServer =>
-      'سرور انتخاب‌شده شما اینجاست: ترافیک آن هم از VPN رد نمی‌شود.';
+  String get bypassCountriesYourServer => 'سرور انتخاب‌شده شما اینجاست: ترافیک آن هم از VPN رد نمی‌شود.';
 
   @override
   String get ipv6Title => 'IPv6';
 
   @override
-  String get ipv6Hint =>
-      'خاموش: فقط IPv4 استفاده می‌شود؛ اتصال‌های IPv6 رد می‌شوند و بیرون از VPN نمی‌روند.';
+  String get ipv6Hint => 'خاموش: فقط IPv4 استفاده می‌شود؛ اتصال‌های IPv6 رد می‌شوند و بیرون از VPN نمی‌روند.';
 
   @override
   String get mtuTitle => 'MTU';
@@ -1829,12 +1784,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get dnsAnonymized => 'DNSCrypt ناشناس';
 
   @override
-  String get dnsAnonymizedHint =>
-      'پرس‌وجوها از یک رله می‌گذرند، پس حل‌کننده هرگز مبدأ آن‌ها را نمی‌بیند';
+  String get dnsAnonymizedHint => 'پرس‌وجوها از یک رله می‌گذرند، پس حل‌کننده هرگز مبدأ آن‌ها را نمی‌بیند';
 
   @override
-  String get dnsAnonymizedNeedsDnscrypt =>
-      'برای استفاده از این گزینه یک حل‌کننده DNSCrypt انتخاب کنید';
+  String get dnsAnonymizedNeedsDnscrypt => 'برای استفاده از این گزینه یک حل‌کننده DNSCrypt انتخاب کنید';
 
   @override
   String get dnsRelay => 'رله';
@@ -1850,15 +1803,13 @@ class AppLocalizationsFa extends AppLocalizations {
       'نشانی‌ای که با https://‎ یا tls://‎ یا tcp://‎ یا udp://‎ شروع می‌شود، یا یک stamp از نوع sdns://‎ وارد کنید';
 
   @override
-  String get dnsErrDamaged =>
-      'این stamp خراب یا ناقص است. دوباره آن را کپی کنید.';
+  String get dnsErrDamaged => 'این stamp خراب یا ناقص است. دوباره آن را کپی کنید.';
 
   @override
   String get dnsErrUnsupported => 'این نوع stamp پشتیبانی نمی‌شود';
 
   @override
-  String get dnsErrRelayStamp =>
-      'این stamp مربوط به یک رله است، نه یک حل‌کننده';
+  String get dnsErrRelayStamp => 'این stamp مربوط به یک رله است، نه یک حل‌کننده';
 
   @override
   String dnsLine(String resolver) {
@@ -1891,16 +1842,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flTempDevice => 'دستگاه موقت';
 
   @override
-  String get hpAuthKey =>
-      'کلید از پیش مجاز از صفحهٔ مدیریت Tailscale، یا ساخته‌شده با headscale preauthkeys create';
+  String get hpAuthKey => 'کلید از پیش مجاز از صفحهٔ مدیریت Tailscale، یا ساخته‌شده با headscale preauthkeys create';
 
   @override
-  String get hpControlServer =>
-      'خالی یعنی Tailscale؛ برای Headscale نشانی آن، مثلاً https://hs.example.com';
+  String get hpControlServer => 'خالی یعنی Tailscale؛ برای Headscale نشانی آن، مثلاً https://hs.example.com';
 
   @override
-  String get hpDeviceName =>
-      'نامی که این دستگاه در شبکه دارد؛ خالی یعنی نام خود دستگاه';
+  String get hpDeviceName => 'نامی که این دستگاه در شبکه دارد؛ خالی یعنی نام خود دستگاه';
 
   @override
   String get hpExitDevice =>
@@ -1913,15 +1861,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get devicesTitle => 'دستگاه‌های من';
 
   @override
-  String get devicesNotConnected =>
-      'برای دیدن دستگاه‌هایتان به یک نمایهٔ Tailscale یا Headscale وصل شوید.';
+  String get devicesNotConnected => 'برای دیدن دستگاه‌هایتان به یک نمایهٔ Tailscale یا Headscale وصل شوید.';
 
   @override
   String get devicesJoining => 'در حال پیوستن به شبکه…';
 
   @override
-  String get devicesLoginNeeded =>
-      'شبکه کلید این دستگاه را نپذیرفت. کلید تازه بسازید و نمایه را ویرایش کنید.';
+  String get devicesLoginNeeded => 'شبکه کلید این دستگاه را نپذیرفت. کلید تازه بسازید و نمایه را ویرایش کنید.';
 
   @override
   String get devicesEmpty => 'هنوز دستگاه دیگری در این شبکه نیست.';
@@ -1950,8 +1896,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get deviceIsExit => 'خروجی در حال استفاده';
 
   @override
-  String get devicesExitHint =>
-      'یکی از دستگاه‌هایتان را خروجی کنید: تمام ترافیک شما از اتصال آن بیرون می‌رود.';
+  String get devicesExitHint => 'یکی از دستگاه‌هایتان را خروجی کنید: تمام ترافیک شما از اتصال آن بیرون می‌رود.';
 
   @override
   String get deviceCopyName => 'کپی نام';
@@ -1967,28 +1912,23 @@ class AppLocalizationsFa extends AppLocalizations {
       'اکنون نمی‌توان از آن دستگاه به‌عنوان خروجی استفاده کرد. باید آنلاین باشد و اتصالش را ارائه کند.';
 
   @override
-  String get wnTlsInsecure =>
-      'گواهی سرور بررسی نمی‌شود. هر کسی در مسیر می‌تواند ترافیک شما را بخواند یا تغییر دهد.';
+  String get wnTlsInsecure => 'گواهی سرور بررسی نمی‌شود. هر کسی در مسیر می‌تواند ترافیک شما را بخواند یا تغییر دهد.';
 
   @override
-  String get wnNoTls =>
-      'ترافیک داخل TLS قرار نگرفته است. شناسایی آن آسان است و ممکن است در مسیر خوانده شود.';
+  String get wnNoTls => 'ترافیک داخل TLS قرار نگرفته است. شناسایی آن آسان است و ممکن است در مسیر خوانده شود.';
 
   @override
-  String get wnVmessLegacy =>
-      'VMess پروتکلی قدیمی است و به‌آسانی شناسایی می‌شود. VLESS با Reality انتخاب بهتری است.';
+  String get wnVmessLegacy => 'VMess پروتکلی قدیمی است و به‌آسانی شناسایی می‌شود. VLESS با Reality انتخاب بهتری است.';
 
   @override
   String get wnSsPlain =>
       'بدون افزونه‌ای مانند shadow-tls، ترافیک شبیه بایت‌های تصادفی دیده می‌شود و برخی شبکه‌ها این الگو را مسدود می‌کنند.';
 
   @override
-  String get wnHysteria1 =>
-      'Hysteria 1 منسوخ شده است. اگر سرور پشتیبانی می‌کند از Hysteria 2 استفاده کنید.';
+  String get wnHysteria1 => 'Hysteria 1 منسوخ شده است. اگر سرور پشتیبانی می‌کند از Hysteria 2 استفاده کنید.';
 
   @override
-  String get wnDpiVisible =>
-      'این پروتکل به‌آسانی شناسایی می‌شود و در شبکه‌های سخت‌گیر اغلب مسدود است.';
+  String get wnDpiVisible => 'این پروتکل به‌آسانی شناسایی می‌شود و در شبکه‌های سخت‌گیر اغلب مسدود است.';
 
   @override
   String get wnSshVisible => 'تونل‌های SSH به‌آسانی شناسایی می‌شوند.';
@@ -1998,28 +1938,24 @@ class AppLocalizationsFa extends AppLocalizations {
       'کند (معمولاً خیلی کمتر از ۱ مگابیت بر ثانیه) و فقط TCP. تعداد زیادی پرس‌وجوی DNS می‌فرستد که شبکه می‌تواند ببیند. فقط وقتی چیز دیگری کار نمی‌کند از آن استفاده کنید.';
 
   @override
-  String get wnDnsttOpen =>
-      'بدون نام کاربری و گذرواژه: هر کسی که این پیوند را دارد می‌تواند از سرور استفاده کند.';
+  String get wnDnsttOpen => 'بدون نام کاربری و گذرواژه: هر کسی که این پیوند را دارد می‌تواند از سرور استفاده کند.';
 
   @override
-  String get wnMuxLossy =>
-      'چندگانه‌سازی چند اتصال را روی یک اتصال می‌گذارد. یک خط بد می‌تواند همه را کند کند.';
+  String get wnMuxLossy => 'چندگانه‌سازی چند اتصال را روی یک اتصال می‌گذارد. یک خط بد می‌تواند همه را کند کند.';
 
   @override
   String get wnFragmentSide =>
       'تکه‌تکه کردن دست‌دهی در برابر برخی فیلترها کمک می‌کند، ممکن است روی برخی شبکه‌ها خراب شود و تأخیر اضافه می‌کند.';
 
   @override
-  String get wnEchServer =>
-      'به سروری نیاز دارد که ECH را پشتیبانی کند، وگرنه اتصال برقرار نمی‌شود.';
+  String get wnEchServer => 'به سروری نیاز دارد که ECH را پشتیبانی کند، وگرنه اتصال برقرار نمی‌شود.';
 
   @override
   String get wnWgChain =>
       'WireGuard درون یک پروکسی: اگر پروکسی کند باشد، تونل می‌تواند گیر کند. پروکسی باید UDP را عبور دهد.';
 
   @override
-  String get wnSubUnsigned =>
-      'این فهرست امضا نشده است، پس تغییر آن قابل تشخیص نیست.';
+  String get wnSubUnsigned => 'این فهرست امضا نشده است، پس تغییر آن قابل تشخیص نیست.';
 
   @override
   String get choiceOff => 'خاموش';
@@ -2040,8 +1976,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flMuxMaxStreams => 'بیشترین جریان در هر اتصال';
 
   @override
-  String get hpMultiplexing =>
-      'چند اتصال روی یک اتصال؛ سرور باید اجازه دهد. با flow در VLESS کار نمی‌کند';
+  String get hpMultiplexing => 'چند اتصال روی یک اتصال؛ سرور باید اجازه دهد. با flow در VLESS کار نمی‌کند';
 
   @override
   String get hpMuxMaxStreams => 'به‌جای دو مورد بالا';
@@ -2062,15 +1997,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flEchQueryName => 'نام جست‌وجوی ECH';
 
   @override
-  String get hpTlsFragment =>
-      'اولین بسته را تقسیم می‌کند تا فیلتر نتواند نام سرور را بخواند';
+  String get hpTlsFragment => 'اولین بسته را تقسیم می‌کند تا فیلتر نتواند نام سرور را بخواند';
 
   @override
   String get hpTlsRecordFragment => 'به‌جای بسته‌ها، رکوردها را تقسیم می‌کند';
 
   @override
-  String get hpEch =>
-      'نام سرور را پنهان می‌کند؛ به سروری نیاز دارد که پشتیبانی کند';
+  String get hpEch => 'نام سرور را پنهان می‌کند؛ به سروری نیاز دارد که پشتیبانی کند';
 
   @override
   String get hpEchConfig => 'اگر خالی باشد از DNS جست‌وجو می‌شود';
@@ -2092,26 +2025,22 @@ class AppLocalizationsFa extends AppLocalizations {
   String get subKeyLabel => 'کلید امضا (اختیاری)';
 
   @override
-  String get subKeyHelp =>
-      'کلید عمومی ارائه‌دهنده. پاسخی که امضای معتبر با این کلید نداشته باشد رد می‌شود';
+  String get subKeyHelp => 'کلید عمومی ارائه‌دهنده. پاسخی که امضای معتبر با این کلید نداشته باشد رد می‌شود';
 
   @override
   String get subBackupLabel => 'نشانی‌های پشتیبان (اختیاری)';
 
   @override
-  String get subBackupHelp =>
-      'در هر خط یکی. اگر نشانی اول در دسترس نبود، به ترتیب امتحان می‌شوند';
+  String get subBackupHelp => 'در هر خط یکی. اگر نشانی اول در دسترس نبود، به ترتیب امتحان می‌شوند';
 
   @override
   String get subErrKey => 'کلید امضا یک کلید عمومی معتبر نیست';
 
   @override
-  String get subUnsigned =>
-      'اشتراک امضا نشده، ولی کلید امضا تنظیم شده است؛ بنابراین رد شد';
+  String get subUnsigned => 'اشتراک امضا نشده، ولی کلید امضا تنظیم شده است؛ بنابراین رد شد';
 
   @override
-  String get subBadSignature =>
-      'امضای اشتراک نادرست است: ممکن است در مسیر تغییر کرده باشد، یا کلید قدیمی است';
+  String get subBadSignature => 'امضای اشتراک نادرست است: ممکن است در مسیر تغییر کرده باشد، یا کلید قدیمی است';
 
   @override
   String get subStale =>
@@ -2127,19 +2056,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get flResolvers => 'حل‌کننده‌های DNS';
 
   @override
-  String get hpTunnelDomain =>
-      'ناحیه‌ای که به سرور تونل واگذار کرده‌اید، مثل t.example.com';
+  String get hpTunnelDomain => 'ناحیه‌ای که به سرور تونل واگذار کرده‌اید، مثل t.example.com';
 
   @override
   String get hpServerKey => '۶۴ رقم هگزادسیمال؛ سرور آن را چاپ می‌کند';
 
   @override
-  String get hpResolvers =>
-      'به ترتیب امتحان می‌شوند: udp://IP:port، tls://host:port یا https://host/path';
+  String get hpResolvers => 'به ترتیب امتحان می‌شوند: udp://IP:port، tls://host:port یا https://host/path';
 
   @override
-  String get hpTunnelLogin =>
-      'ورود به بالادست SOCKS5 سرور؛ اگر ندارد خالی بگذارید';
+  String get hpTunnelLogin => 'ورود به بالادست SOCKS5 سرور؛ اگر ندارد خالی بگذارید';
 
   @override
   String get scanFind => 'یافتن حل‌کننده‌های کارا';
@@ -2153,12 +2079,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get scanNone =>
-      'هیچ حل‌کننده‌ای کار نکرد. دامنه و کلید را بررسی کنید و ببینید سرور در حال اجراست.';
+  String get scanNone => 'هیچ حل‌کننده‌ای کار نکرد. دامنه و کلید را بررسی کنید و ببینید سرور در حال اجراست.';
 
   @override
-  String get scanConnected =>
-      'ابتدا قطع کنید: بررسی باید مستقیماً از شبکه استفاده کند، نه از طریق VPN.';
+  String get scanConnected => 'ابتدا قطع کنید: بررسی باید مستقیماً از شبکه استفاده کند، نه از طریق VPN.';
 
   @override
   String get scanNeedsFields => 'ابتدا دامنهٔ تونل و کلید سرور را وارد کنید.';
@@ -2231,24 +2155,19 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get errTorExited =>
-      'Tor به‌طور غیرمنتظره متوقف شد. دوباره وصل شوید؛ اگر تکرار شد، گزارش‌ها را ببینید.';
+  String get errTorExited => 'Tor به‌طور غیرمنتظره متوقف شد. دوباره وصل شوید؛ اگر تکرار شد، گزارش‌ها را ببینید.';
 
   @override
-  String get errDnsttExited =>
-      'تونل DNS به‌طور غیرمنتظره متوقف شد. دوباره وصل شوید؛ اگر تکرار شد، گزارش‌ها را ببینید.';
+  String get errDnsttExited => 'تونل DNS به‌طور غیرمنتظره متوقف شد. دوباره وصل شوید؛ اگر تکرار شد، گزارش‌ها را ببینید.';
 
   @override
-  String get errEngineFatal =>
-      'موتور اتصال با خطا متوقف شد. دوباره وصل شوید؛ اگر تکرار شد، گزارش‌ها را ببینید.';
+  String get errEngineFatal => 'موتور اتصال با خطا متوقف شد. دوباره وصل شوید؛ اگر تکرار شد، گزارش‌ها را ببینید.';
 
   @override
-  String get errPanic =>
-      'در درون Wardkeep مشکلی پیش آمد و اتصال متوقف شد. جزئیات در گزارش‌هاست.';
+  String get errPanic => 'در درون Wardkeep مشکلی پیش آمد و اتصال متوقف شد. جزئیات در گزارش‌هاست.';
 
   @override
-  String get errTorStreamFailed =>
-      'Tor نتوانست از طریق شبکهٔ Tor به آن سایت وصل شود.';
+  String get errTorStreamFailed => 'Tor نتوانست از طریق شبکهٔ Tor به آن سایت وصل شود.';
 
   @override
   String aboutVersion(String version) {
@@ -2295,8 +2214,7 @@ class AppLocalizationsFa extends AppLocalizations {
       '«نمایش نشانی و کشور خروجی» (روشن است مگر خاموشش کنید): Cloudflare (1.1.1.1) یا api.country.is، که نشانی اتصال شما را می‌بینند: وقتی وصل نیستید نشانی خودتان، وقتی وصلید نشانی سرور.';
 
   @override
-  String get privacyAutoDns =>
-      'DNS: نام‌ها را سرور DNS انتخابی شما ترجمه می‌کند (به‌طور پیش‌فرض Cloudflare).';
+  String get privacyAutoDns => 'DNS: نام‌ها را سرور DNS انتخابی شما ترجمه می‌کند (به‌طور پیش‌فرض Cloudflare).';
 
   @override
   String get privacyAskTitle => 'فقط وقتی خودتان بخواهید';
@@ -2310,12 +2228,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'پایگاه داده آفلاین کشورها (از jsDelivr یا unpkg) و فهرست نشانی‌های کشورهایی که از VPN عبور نمی‌دهید (از ipdeny.com یا jsDelivr).';
 
   @override
-  String get privacyAskNord =>
-      'فهرست سرورهای NordVPN، اگر حساب NordVPN اضافه کنید.';
+  String get privacyAskNord => 'فهرست سرورهای NordVPN، اگر حساب NordVPN اضافه کنید.';
 
   @override
-  String get privacyAskTor =>
-      'فهرست و رله‌های Tor، وقتی از Tor استفاده می‌کنید.';
+  String get privacyAskTor => 'فهرست و رله‌های Tor، وقتی از Tor استفاده می‌کنید.';
 
   @override
   String get privacyServersTitle => 'سرورهای VPN شما';
@@ -2338,8 +2254,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'دوربین: فقط هنگام اسکن کد QR. تصویر هرگز از دستگاه خارج نمی‌شود و از هیچ سرویس Google استفاده نمی‌شود.';
 
   @override
-  String get privacyPermApps =>
-      'فهرست برنامه‌های نصب‌شده: فقط برای انتخاب برنامه‌ها در تونل‌زنی جداگانه.';
+  String get privacyPermApps => 'فهرست برنامه‌های نصب‌شده: فقط برای انتخاب برنامه‌ها در تونل‌زنی جداگانه.';
 
   @override
   String get privacyChangesTitle => 'تغییرات و تماس';
@@ -2411,15 +2326,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get importPasteHint => 'لینک یا پیکربندی کپی‌شده را وارد می‌کند';
 
   @override
-  String get importOpenFileHint =>
-      'یک فایل ‎.conf، ‎.ovpn، ‎.json، ‎.yaml یا ‎.txt';
+  String get importOpenFileHint => 'یک فایل ‎.conf، ‎.ovpn، ‎.json، ‎.yaml یا ‎.txt';
 
   @override
   String get importSubscriptionTitle => 'افزودن اشتراک';
 
   @override
-  String get importSubscriptionHint =>
-      'نشانی‌ای که فهرست سرورها را به‌روز نگه می‌دارد';
+  String get importSubscriptionHint => 'نشانی‌ای که فهرست سرورها را به‌روز نگه می‌دارد';
 
   @override
   String get importTorHint => 'شبکه Tor، مستقیم یا از راه پل';
@@ -2437,12 +2350,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get importFormatsLinks => 'لینک‌های اشتراک‌گذاری';
 
   @override
-  String get importFormatsSubscriptions =>
-      'نشانی‌های اشتراک (فهرستی از لینک‌ها، ساده یا base64)';
+  String get importFormatsSubscriptions => 'نشانی‌های اشتراک (فهرستی از لینک‌ها، ساده یا base64)';
 
   @override
-  String get importFormatsConfigs =>
-      'پیکربندی‌های Xray، sing-box، Clash و SIP008 (JSON یا YAML)';
+  String get importFormatsConfigs => 'پیکربندی‌های Xray، sing-box، Clash و SIP008 (JSON یا YAML)';
 
   @override
   String get importFormatsWireGuard => 'فایل‌های ‎.conf وایرگارد و AmneziaWG';
@@ -2465,8 +2376,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'سرور rVPN دست‌دهی را رد کرد: شاید کد QR قدیمی باشد (سرور عوض شده است)؛ کد تازه بخواهید';
 
   @override
-  String get errRvpnUpgrade =>
-      'سرور rVPN تونل را باز نکرد: مسیر نشانی اشتباه است یا یک پراکسی سر راه است';
+  String get errRvpnUpgrade => 'سرور rVPN تونل را باز نکرد: مسیر نشانی اشتباه است یا یک پراکسی سر راه است';
 
   @override
   String get errRvpnExited => 'برنامه rVPN به‌طور غیرمنتظره متوقف شد';
@@ -2488,12 +2398,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get hpRvpnBundle => 'محتوای فایل prekey-bundle.json سرور';
 
   @override
-  String get hpRvpnAlt =>
-      'نام‌های دیگر همین سرور، که وقتی اولی پاسخ ندهد به ترتیب امتحان می‌شوند';
+  String get hpRvpnAlt => 'نام‌های دیگر همین سرور، که وقتی اولی پاسخ ندهد به ترتیب امتحان می‌شوند';
 
   @override
-  String get errRvpnDesktopTun =>
-      'rVPN روی رایانه در حالت پراکسی کار می‌کند (و روی اندروید در حالت VPN)';
+  String get errRvpnDesktopTun => 'rVPN روی رایانه در حالت پراکسی کار می‌کند (و روی اندروید در حالت VPN)';
 
   @override
   String get wnSshNoHostKey =>
@@ -2607,6 +2515,5 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get errDataLimit =>
-      'این سرور به سقف مصرفی که تعیین کرده‌اید رسیده است';
+  String get errDataLimit => 'این سرور به سقف مصرفی که تعیین کرده‌اید رسیده است';
 }

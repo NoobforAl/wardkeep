@@ -154,8 +154,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hopYou => 'Siz';
 
   @override
-  String get hopYouNote =>
-      'Gerçekte bulunduğunuz yer burası. Trafiğiniz buradan başlar.';
+  String get hopYouNote => 'Gerçekte bulunduğunuz yer burası. Trafiğiniz buradan başlar.';
 
   @override
   String get hopServer => 'Sunucu';
@@ -169,8 +168,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'İlk atlamanız. Köprü, Tor kullandığınızı ağınızdan gizler. Kim olduğunuzu bilir ama nereye gittiğinizi bilmez.';
 
   @override
-  String get hopEntryNote =>
-      'İlk aktarıcı. Adresinizi bilir ama ne ziyaret ettiğinizi bilmez.';
+  String get hopEntryNote => 'İlk aktarıcı. Adresinizi bilir ama ne ziyaret ettiğinizi bilmez.';
 
   @override
   String get hopRelayNote =>
@@ -181,8 +179,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Son aktarıcı. Nereye gittiğinizi görür ama kim olduğunuzu bilmez; web siteleri onun adresini görür.';
 
   @override
-  String get hopHiddenNote =>
-      'Köprünün konumu taşıma yöntemiyle gizlenir, bu yüzden haritada gösterilemez.';
+  String get hopHiddenNote => 'Köprünün konumu taşıma yöntemiyle gizlenir, bu yüzden haritada gösterilemez.';
 
   @override
   String get hopTransport => 'Taşıma';
@@ -229,8 +226,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get groupEmptyHint =>
-      'Henüz sunucu yok. Bir sunucunun menüsünü açıp Gruba taşı\'yı seçin.';
+  String get groupEmptyHint => 'Henüz sunucu yok. Bir sunucunun menüsünü açıp Gruba taşı\'yı seçin.';
 
   @override
   String get menuShareGroupFile => 'Metin dosyası olarak kaydet';
@@ -249,8 +245,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get groupNothingToShare =>
-      'Bu sunuculardan hiçbirinin paylaşım bağlantısı yok.';
+  String get groupNothingToShare => 'Bu sunuculardan hiçbirinin paylaşım bağlantısı yok.';
 
   @override
   String groupSkipped(String servers) {
@@ -261,8 +256,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get emptyTitle => 'Henüz profil yok';
 
   @override
-  String get emptyHint =>
-      'Bir yapılandırma, bağlantı veya abonelik içe aktarın.';
+  String get emptyHint => 'Bir yapılandırma, bağlantı veya abonelik içe aktarın.';
 
   @override
   String get importConfig => 'Yapılandırma içe aktar';
@@ -312,16 +306,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'sunucunun sertifikasının süresi dolmuş veya henüz geçerli değil (bu telefonun tarih ve saatini de denetleyin)';
 
   @override
-  String get errCertUntrusted =>
-      'sunucunun sertifikası güvenilir bir otorite tarafından imzalanmamış';
+  String get errCertUntrusted => 'sunucunun sertifikası güvenilir bir otorite tarafından imzalanmamış';
 
   @override
-  String get errCertName =>
-      'sunucunun sertifikası, bağlandığınız addan farklı bir ad için düzenlenmiş';
+  String get errCertName => 'sunucunun sertifikası, bağlandığınız addan farklı bir ad için düzenlenmiş';
 
   @override
-  String get errTlsKeys =>
-      'ortak anahtar (tls-auth veya tls-crypt) sunucununkiyle eşleşmiyor';
+  String get errTlsKeys => 'ortak anahtar (tls-auth veya tls-crypt) sunucununkiyle eşleşmiyor';
 
   @override
   String get errReality =>
@@ -336,8 +327,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'sunucu UDP üzerinden yanıt vermedi; bu ağ UDP\'yi engelliyor olabilir, TCP tabanlı bir sunucu deneyin';
 
   @override
-  String get errPortInUse =>
-      'yerel bağlantı noktası başka bir uygulama tarafından kullanılıyor';
+  String get errPortInUse => 'yerel bağlantı noktası başka bir uygulama tarafından kullanılıyor';
 
   @override
   String get errTorTimeout =>
@@ -348,12 +338,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Tor zamanında bağlanmayı tamamlayamadı. Köprü engellenmiş veya aşırı yüklenmiş olabilir; başka bir köprü türü deneyin (Snowflake veya obfs4)';
 
   @override
-  String get errTorBadBridge =>
-      'bir Tor köprü satırı geçerli değil (aktarım, adres ve parmak izi gerekir)';
+  String get errTorBadBridge => 'bir Tor köprü satırı geçerli değil (aktarım, adres ve parmak izi gerekir)';
 
   @override
-  String get errTorMeek =>
-      'meek köprüleri artık desteklenmiyor; profilde Snowflake veya obfs4 seçin';
+  String get errTorMeek => 'meek köprüleri artık desteklenmiyor; profilde Snowflake veya obfs4 seçin';
 
   @override
   String get errTorMissing => 'bu sürüm Tor istemcisini içermiyor';
@@ -433,8 +421,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noServersYet => 'Henüz sunucu yok';
 
   @override
-  String get importHintShort =>
-      'Bir yapılandırma dosyası, bağlantı veya abonelik içe aktarın.';
+  String get importHintShort => 'Bir yapılandırma dosyası, bağlantı veya abonelik içe aktarın.';
 
   @override
   String get showServers => 'Sunucuları göster';
@@ -489,8 +476,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get addServerTitle => 'Sunucu ekle';
 
   @override
-  String get addServerIntro =>
-      'Bir protokol seçin. Bağlantı veya QR daha hızlıdır: İçe aktar\'ı kullanın.';
+  String get addServerIntro => 'Bir protokol seçin. Bağlantı veya QR daha hızlıdır: İçe aktar\'ı kullanın.';
 
   @override
   String newServerTitle(String label) {
@@ -562,8 +548,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get shareScanHint =>
-      'Wardkeep ile tarayın veya bağlantıyı kopyalayın.';
+  String get shareScanHint => 'Wardkeep ile tarayın veya bağlantıyı kopyalayın.';
 
   @override
   String get shareCopy => 'Bağlantıyı kopyala';
@@ -572,8 +557,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareCopied => 'Bağlantı kopyalandı';
 
   @override
-  String get shareWarning =>
-      'Sunucunun parolasını veya anahtarını içerir. Dikkatli paylaşın.';
+  String get shareWarning => 'Sunucunun parolasını veya anahtarını içerir. Dikkatli paylaşın.';
 
   @override
   String shareFailed(String reason) {
@@ -587,8 +571,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get obTitle1 => 'Gizli ve basit';
 
   @override
-  String get obText1 =>
-      'VPN, proxy ve Tor için tek sakin ekran. Bir yer seçin, Bağlan\'a basın.';
+  String get obText1 => 'VPN, proxy ve Tor için tek sakin ekran. Bir yer seçin, Bağlan\'a basın.';
 
   @override
   String get obTitle2 => 'Sunucularınızı ekleyin';
@@ -601,8 +584,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get obTitle3Android => 'Android bir kez soracak';
 
   @override
-  String get obText3Android =>
-      'Android bir VPN bağlantısına izin vermenizi isteyecek. Korunmak için kabul edin.';
+  String get obText3Android => 'Android bir VPN bağlantısına izin vermenizi isteyecek. Korunmak için kabul edin.';
 
   @override
   String get obTitle3Desktop => 'Hazır olduğunuzda';
@@ -671,8 +653,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bypassOnlyOn => 'Geri kalan her şey doğrudan gider.';
 
   @override
-  String get bypassOnlyOff =>
-      'Listedekiler doğrudan gider; geri kalanı VPN kullanır.';
+  String get bypassOnlyOff => 'Listedekiler doğrudan gider; geri kalanı VPN kullanır.';
 
   @override
   String get bypassNothing => 'Hiçbir liste açık değil.';
@@ -806,8 +787,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bypassLan => 'Yerel ağı atla';
 
   @override
-  String get bypassLanHint =>
-      'Yerel cihazlara doğrudan ulaşın (192.168.x.x, 10.x.x.x)';
+  String get bypassLanHint => 'Yerel cihazlara doğrudan ulaşın (192.168.x.x, 10.x.x.x)';
 
   @override
   String get bypassListsHint => 'VPN\'i atlayan web siteleri ve adresler';
@@ -827,12 +807,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get alwaysOnTitle => 'Her zaman açık VPN ve kill switch';
 
   @override
-  String get alwaysOnHint =>
-      'Açılışta yeniden bağlanır ve sızıntıları engeller. Android\'in VPN ayarlarından yapılır.';
+  String get alwaysOnHint => 'Açılışta yeniden bağlanır ve sızıntıları engeller. Android\'in VPN ayarlarından yapılır.';
 
   @override
-  String get openVpnSettingsFallback =>
-      'Ayarlar → Ağ → VPN → Wardkeep yanındaki dişli';
+  String get openVpnSettingsFallback => 'Ayarlar → Ağ → VPN → Wardkeep yanındaki dişli';
 
   @override
   String get splitTunneling => 'Bölünmüş tünelleme';
@@ -866,8 +844,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get remoteDns => 'Uzak DNS';
 
   @override
-  String get remoteDnsHelp =>
-      'Tünel üzerinden kullanılan DNS, örn. https://1.1.1.1/dns-query veya tls://1.1.1.1';
+  String get remoteDnsHelp => 'Tünel üzerinden kullanılan DNS, örn. https://1.1.1.1/dns-query veya tls://1.1.1.1';
 
   @override
   String get settingsApp => 'Uygulama';
@@ -985,12 +962,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get testLatencyTooltip => 'Gecikmeyi test et';
 
   @override
-  String get profilesEmptyHint =>
-      'Profil yok. Eklemek için İçe aktar\'a dokunun.';
+  String get profilesEmptyHint => 'Profil yok. Eklemek için İçe aktar\'a dokunun.';
 
   @override
-  String get profilesDragHint =>
-      'Sıralamak için basılı tutup sürükleyin. Yedek geçiş bu sırayı izler.';
+  String get profilesDragHint => 'Sıralamak için basılı tutup sürükleyin. Yedek geçiş bu sırayı izler.';
 
   @override
   String get myProfiles => 'Profillerim';
@@ -1138,15 +1113,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subUrlLabel => 'Abonelik URL\'si';
 
   @override
-  String get subUrlHint =>
-      'https://provider.example/sub/… veya nordvpn://<token>';
+  String get subUrlHint => 'https://provider.example/sub/… veya nordvpn://<token>';
 
   @override
   String get subNameLabel => 'Ad (isteğe bağlı)';
 
   @override
-  String get subNameHelp =>
-      'Varsayılan olarak sağlayıcının başlığı veya ana makine adı kullanılır';
+  String get subNameHelp => 'Varsayılan olarak sağlayıcının başlığı veya ana makine adı kullanılır';
 
   @override
   String get subAuthLabel => 'Kimlik doğrulama';
@@ -1200,8 +1173,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subViaTunnel => 'Her zaman VPN üzerinden (önce bağlanın)';
 
   @override
-  String get subErrUrl =>
-      'Bir http(s) abonelik URL\'si girin (veya nordvpn://<access token>)';
+  String get subErrUrl => 'Bir http(s) abonelik URL\'si girin (veya nordvpn://<access token>)';
 
   @override
   String get subErrHeader => 'Başlık adını girin';
@@ -1395,15 +1367,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flSignaturePacket => 'I1 (imza paketi)';
 
   @override
-  String get hpAuthorizedKeys =>
-      'authorized_keys biçimi; boşsa her anahtar kabul edilir';
+  String get hpAuthorizedKeys => 'authorized_keys biçimi; boşsa her anahtar kabul edilir';
 
   @override
   String get hpDefaultsToServer => 'Varsayılan olarak sunucu adresi kullanılır';
 
   @override
-  String get hpTorBridges =>
-      'Boşsa Tor\'a doğrudan bağlanır veya aşağıdaki köprü satırlarını kullanır';
+  String get hpTorBridges => 'Boşsa Tor\'a doğrudan bağlanır veya aşağıdaki köprü satırlarını kullanır';
 
   @override
   String get hpExampleAddress => 'Örneğin 10.8.0.2/32';
@@ -1418,33 +1388,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hpNeededReality => 'Güvenlik reality olduğunda gerekir';
 
   @override
-  String get hpOnlySelfSigned =>
-      'Yalnızca sabitleyemediğiniz, kendinden imzalı sertifikalı sunucular için';
+  String get hpOnlySelfSigned => 'Yalnızca sabitleyemediğiniz, kendinden imzalı sertifikalı sunucular için';
 
   @override
-  String get hpHysteriaObfs =>
-      'Hysteria 2 için salamander; Hysteria 1 için gizleme parolası';
+  String get hpHysteriaObfs => 'Hysteria 2 için salamander; Hysteria 1 için gizleme parolası';
 
   @override
   String get hpTrustCert => 'Sistemin otoriteleri yerine bu sertifikaya güven';
 
   @override
-  String get hpWhichBrowser =>
-      'Hangi tarayıcının TLS el sıkışması taklit edilsin';
+  String get hpWhichBrowser => 'Hangi tarayıcının TLS el sıkışması taklit edilsin';
 
   @override
   String get hpWarpReserved => 'WARP yapılandırmalarındaki gibi üç sayı';
 
   @override
-  String get hpOneBridgePerLine =>
-      'Her satıra bir köprü, torrc\'deki gibi \"Bridge \" olmadan';
+  String get hpOneBridgePerLine => 'Her satıra bir köprü, torrc\'deki gibi \"Bridge \" olmadan';
 
   @override
   String get exitTitle => 'Çıkış adresini ve ülkeyi göster';
 
   @override
-  String get exitHint =>
-      'IP\'nizi ve ülkenizi Cloudflare (1.1.1.1) / api.country.is\'e sorar, bağlı değilken de.';
+  String get exitHint => 'IP\'nizi ve ülkenizi Cloudflare (1.1.1.1) / api.country.is\'e sorar, bağlı değilken de.';
 
   @override
   String exitIpLabel(String ip) {
@@ -1477,8 +1442,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get formRealityOnlyVless =>
-      'Reality yalnızca VLESS için kullanılabilir';
+  String get formRealityOnlyVless => 'Reality yalnızca VLESS için kullanılabilir';
 
   @override
   String formUnknownSecurity(String value) {
@@ -1486,12 +1450,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get formReservedBytes =>
-      'Ayrılmış baytlar 0 ile 255 arasında sayılar olmalı';
+  String get formReservedBytes => 'Ayrılmış baytlar 0 ile 255 arasında sayılar olmalı';
 
   @override
-  String get formRealityKeyRequired =>
-      'Güvenlik Reality olduğunda Reality genel anahtarı gerekli';
+  String get formRealityKeyRequired => 'Güvenlik Reality olduğunda Reality genel anahtarı gerekli';
 
   @override
   String get importUnsupported =>
@@ -1507,8 +1469,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu bir Xray sunucu yapılandırması. İstemci profili olarak değil, sunucuda içe aktarın (wardkeep-server import xray)';
 
   @override
-  String get subAuthFailed =>
-      'Abonelik oturum açmayı reddetti. Kullanıcı adını, parolayı veya jetonu denetleyin';
+  String get subAuthFailed => 'Abonelik oturum açmayı reddetti. Kullanıcı adını, parolayı veya jetonu denetleyin';
 
   @override
   String subHttp(String status) {
@@ -1531,8 +1492,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bypassIssueBadName => 'geçerli bir ad değil';
 
   @override
-  String get bypassIssueGeo =>
-      'geo listeleri desteklenmiyor; alan adlarını veya aralıkları yazın';
+  String get bypassIssueGeo => 'geo listeleri desteklenmiyor; alan adlarını veya aralıkları yazın';
 
   @override
   String get bypassIssueBadEntry => 'bir alan adı, adres veya aralık değil';
@@ -1593,12 +1553,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dosya, Wardkeep\'in okuyabileceği bir metin değil (ikili görünüyor ya da kodlaması bilinmiyor). UTF-8 veya UTF-16 bir metin dosyası kullanın.';
 
   @override
-  String get importFileNoPermission =>
-      'Wardkeep\'in bu dosyayı okuma izni yok.';
+  String get importFileNoPermission => 'Wardkeep\'in bu dosyayı okuma izni yok.';
 
   @override
-  String get importFileMissing =>
-      'Dosya bulunamadı. Taşınmış veya silinmiş olabilir.';
+  String get importFileMissing => 'Dosya bulunamadı. Taşınmış veya silinmiş olabilir.';
 
   @override
   String get importDetails => 'Ayrıntılar';
@@ -1763,19 +1721,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bypassCountriesDownloading => 'İndiriliyor…';
 
   @override
-  String get bypassCountriesFailed =>
-      'İndirilemedi. Yeniden denemek için dokunun.';
+  String get bypassCountriesFailed => 'İndirilemedi. Yeniden denemek için dokunun.';
 
   @override
-  String get bypassCountriesYourServer =>
-      'Seçtiğiniz sunucu burada: trafiği de VPN\'i atlar.';
+  String get bypassCountriesYourServer => 'Seçtiğiniz sunucu burada: trafiği de VPN\'i atlar.';
 
   @override
   String get ipv6Title => 'IPv6';
 
   @override
-  String get ipv6Hint =>
-      'Kapalı: yalnızca IPv4 kullanılır; IPv6 bağlantıları reddedilir, VPN dışına gönderilmez.';
+  String get ipv6Hint => 'Kapalı: yalnızca IPv4 kullanılır; IPv6 bağlantıları reddedilir, VPN dışına gönderilmez.';
 
   @override
   String get mtuTitle => 'MTU';
@@ -1836,12 +1791,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dnsAnonymized => 'Anonim DNSCrypt';
 
   @override
-  String get dnsAnonymizedHint =>
-      'Sorgular bir aktarıcıdan geçer; çözümleyici nereden geldiklerini hiç görmez';
+  String get dnsAnonymizedHint => 'Sorgular bir aktarıcıdan geçer; çözümleyici nereden geldiklerini hiç görmez';
 
   @override
-  String get dnsAnonymizedNeedsDnscrypt =>
-      'Bunu kullanmak için bir DNSCrypt çözümleyici seçin';
+  String get dnsAnonymizedNeedsDnscrypt => 'Bunu kullanmak için bir DNSCrypt çözümleyici seçin';
 
   @override
   String get dnsRelay => 'Aktarıcı';
@@ -1853,8 +1806,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dnsRelayAutomatic => 'Otomatik (başka işletmeci)';
 
   @override
-  String get dnsErrAddress =>
-      'https://, tls://, tcp:// veya udp:// ile başlayan bir adres ya da sdns:// stamp girin';
+  String get dnsErrAddress => 'https://, tls://, tcp:// veya udp:// ile başlayan bir adres ya da sdns:// stamp girin';
 
   @override
   String get dnsErrDamaged => 'Bu stamp bozuk veya yarım. Yeniden kopyalayın.';
@@ -1871,8 +1823,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get dnsLimits =>
-      'Bu, sorguladığınız adları korur. Ardından hangi sitelere bağlandığınızı gizlemez.';
+  String get dnsLimits => 'Bu, sorguladığınız adları korur. Ardından hangi sitelere bağlandığınızı gizlemez.';
 
   @override
   String get dnsAnonymizedShort => 'anonim';
@@ -1904,8 +1855,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Boş bırakılırsa Tailscale kullanılır; Headscale için adresi, örneğin https://hs.example.com';
 
   @override
-  String get hpDeviceName =>
-      'Bu cihazın ağdaki adı; boşsa cihazın kendi adı kullanılır';
+  String get hpDeviceName => 'Bu cihazın ağdaki adı; boşsa cihazın kendi adı kullanılır';
 
   @override
   String get hpExitDevice =>
@@ -1918,8 +1868,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get devicesTitle => 'Cihazlarım';
 
   @override
-  String get devicesNotConnected =>
-      'Cihazlarınızı görmek için bir Tailscale veya Headscale profiline bağlanın.';
+  String get devicesNotConnected => 'Cihazlarınızı görmek için bir Tailscale veya Headscale profiline bağlanın.';
 
   @override
   String get devicesJoining => 'Ağa katılınıyor…';
@@ -1968,32 +1917,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deviceCopied => 'Kopyalandı';
 
   @override
-  String get errMeshExit =>
-      'Bu cihaz şu anda çıkış olarak kullanılamıyor. Çevrimiçi olmalı ve bağlantısını sunmalı.';
+  String get errMeshExit => 'Bu cihaz şu anda çıkış olarak kullanılamıyor. Çevrimiçi olmalı ve bağlantısını sunmalı.';
 
   @override
   String get wnTlsInsecure =>
       'Sunucunun sertifikası denetlenmiyor. Yoldaki herkes trafiğinizi okuyabilir veya değiştirebilir.';
 
   @override
-  String get wnNoTls =>
-      'Trafik TLS içine sarılmamış. Kolay tanınır ve yolda okunabilir.';
+  String get wnNoTls => 'Trafik TLS içine sarılmamış. Kolay tanınır ve yolda okunabilir.';
 
   @override
-  String get wnVmessLegacy =>
-      'VMess eski bir protokoldür ve kolay tanınır. Reality ile VLESS daha iyi bir seçimdir.';
+  String get wnVmessLegacy => 'VMess eski bir protokoldür ve kolay tanınır. Reality ile VLESS daha iyi bir seçimdir.';
 
   @override
   String get wnSsPlain =>
       'shadow-tls gibi bir eklenti olmadan trafik rastgele baytlara benzer ve bazı ağlar bu örüntüyü engeller.';
 
   @override
-  String get wnHysteria1 =>
-      'Hysteria 1 kullanımdan kalktı. Sunucu destekliyorsa Hysteria 2 kullanın.';
+  String get wnHysteria1 => 'Hysteria 1 kullanımdan kalktı. Sunucu destekliyorsa Hysteria 2 kullanın.';
 
   @override
-  String get wnDpiVisible =>
-      'Bu protokol kolay tanınır ve sıkı ağlarda sık sık engellenir.';
+  String get wnDpiVisible => 'Bu protokol kolay tanınır ve sıkı ağlarda sık sık engellenir.';
 
   @override
   String get wnSshVisible => 'SSH tünelleri kolay tanınır.';
@@ -2003,28 +1947,23 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yavaş (genellikle 1 Mbit/s\'nin çok altında) ve yalnızca TCP. Ağın görebileceği çok sayıda DNS sorgusu gönderir. Başka hiçbir şey çalışmadığında kullanın.';
 
   @override
-  String get wnDnsttOpen =>
-      'Kullanıcı adı ve parola yok: bu bağlantıya sahip herkes sunucuyu kullanabilir.';
+  String get wnDnsttOpen => 'Kullanıcı adı ve parola yok: bu bağlantıya sahip herkes sunucuyu kullanabilir.';
 
   @override
-  String get wnMuxLossy =>
-      'Çoğullama birçok bağlantıyı tek bağlantıya koyar. Kötü bir hat hepsini yavaşlatabilir.';
+  String get wnMuxLossy => 'Çoğullama birçok bağlantıyı tek bağlantıya koyar. Kötü bir hat hepsini yavaşlatabilir.';
 
   @override
   String get wnFragmentSide =>
       'El sıkışmayı parçalamak bazı filtrelere karşı yardımcı olur, bazılarında bozulabilir ve gecikme ekler.';
 
   @override
-  String get wnEchServer =>
-      'ECH destekleyen bir sunucu gerekir. Aksi halde bağlantı başarısız olur.';
+  String get wnEchServer => 'ECH destekleyen bir sunucu gerekir. Aksi halde bağlantı başarısız olur.';
 
   @override
-  String get wnWgChain =>
-      'Bir proxy içinde WireGuard: proxy yavaşsa tünel takılabilir. Proxy UDP taşımalıdır.';
+  String get wnWgChain => 'Bir proxy içinde WireGuard: proxy yavaşsa tünel takılabilir. Proxy UDP taşımalıdır.';
 
   @override
-  String get wnSubUnsigned =>
-      'Bu liste imzalı değil, bu yüzden değiştirilmesi fark edilemez.';
+  String get wnSubUnsigned => 'Bu liste imzalı değil, bu yüzden değiştirilmesi fark edilemez.';
 
   @override
   String get choiceOff => 'Kapalı';
@@ -2045,8 +1984,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flMuxMaxStreams => 'Bağlantı başına en çok akış';
 
   @override
-  String get hpMultiplexing =>
-      'Birçok bağlantı tek bağlantıda; sunucu buna izin vermeli. VLESS flow ile olmaz';
+  String get hpMultiplexing => 'Birçok bağlantı tek bağlantıda; sunucu buna izin vermeli. VLESS flow ile olmaz';
 
   @override
   String get hpMuxMaxStreams => 'Yukarıdaki ikisinin yerine';
@@ -2067,15 +2005,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flEchQueryName => 'ECH arama adı';
 
   @override
-  String get hpTlsFragment =>
-      'İlk paketi böler, böylece bir filtre sunucu adını okuyamaz';
+  String get hpTlsFragment => 'İlk paketi böler, böylece bir filtre sunucu adını okuyamaz';
 
   @override
   String get hpTlsRecordFragment => 'Paketler yerine kayıtları böler';
 
   @override
-  String get hpEch =>
-      'Sunucu adını gizler; bunu destekleyen bir sunucu gerekir';
+  String get hpEch => 'Sunucu adını gizler; bunu destekleyen bir sunucu gerekir';
 
   @override
   String get hpEchConfig => 'Boşsa DNS\'te aranır';
@@ -2087,8 +2023,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flWgVia => 'Bir proxy üzerinden (paylaşım bağlantısı)';
 
   @override
-  String get hpWgVia =>
-      'UDP\'yi engelleyen ağlar için WireGuard\'ı bu proxy\'nin içinde taşır. Proxy UDP geçirmelidir';
+  String get hpWgVia => 'UDP\'yi engelleyen ağlar için WireGuard\'ı bu proxy\'nin içinde taşır. Proxy UDP geçirmelidir';
 
   @override
   String get subSigned => 'İmzalı';
@@ -2097,26 +2032,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subKeyLabel => 'İmza anahtarı (isteğe bağlı)';
 
   @override
-  String get subKeyHelp =>
-      'Sağlayıcının genel anahtarı. Bununla atılmış geçerli bir imza olmayan yanıt reddedilir';
+  String get subKeyHelp => 'Sağlayıcının genel anahtarı. Bununla atılmış geçerli bir imza olmayan yanıt reddedilir';
 
   @override
   String get subBackupLabel => 'Yedek adresler (isteğe bağlı)';
 
   @override
-  String get subBackupHelp =>
-      'Her satıra bir tane. İlkine ulaşılamazsa sırayla denenir';
+  String get subBackupHelp => 'Her satıra bir tane. İlkine ulaşılamazsa sırayla denenir';
 
   @override
   String get subErrKey => 'İmza anahtarı geçerli bir genel anahtar değil';
 
   @override
-  String get subUnsigned =>
-      'Abonelik imzalı değil ama bir imza anahtarı ayarlı, bu yüzden reddedildi';
+  String get subUnsigned => 'Abonelik imzalı değil ama bir imza anahtarı ayarlı, bu yüzden reddedildi';
 
   @override
-  String get subBadSignature =>
-      'Aboneliğin imzası yanlış: yolda değiştirilmiş olabilir ya da anahtar eski';
+  String get subBadSignature => 'Aboneliğin imzası yanlış: yolda değiştirilmiş olabilir ya da anahtar eski';
 
   @override
   String get subStale =>
@@ -2132,19 +2063,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get flResolvers => 'Çözücüler';
 
   @override
-  String get hpTunnelDomain =>
-      'Tünel sunucusuna devrettiğiniz bölge, örneğin t.example.com';
+  String get hpTunnelDomain => 'Tünel sunucusuna devrettiğiniz bölge, örneğin t.example.com';
 
   @override
   String get hpServerKey => '64 onaltılık basamak; sunucu bunu yazdırır';
 
   @override
-  String get hpResolvers =>
-      'Sırayla denenir: udp://IP:port, tls://host:port veya https://host/path';
+  String get hpResolvers => 'Sırayla denenir: udp://IP:port, tls://host:port veya https://host/path';
 
   @override
-  String get hpTunnelLogin =>
-      'Sunucunun SOCKS5 üst akışının girişi; yoksa boş bırakın';
+  String get hpTunnelLogin => 'Sunucunun SOCKS5 üst akışının girişi; yoksa boş bırakın';
 
   @override
   String get scanFind => 'Çalışan çözücüleri bul';
@@ -2158,16 +2086,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get scanNone =>
-      'Hiçbir çözücü çalışmadı. Alan adını ve anahtarı, bir de sunucunun çalıştığını kontrol edin.';
+  String get scanNone => 'Hiçbir çözücü çalışmadı. Alan adını ve anahtarı, bir de sunucunun çalıştığını kontrol edin.';
 
   @override
-  String get scanConnected =>
-      'Önce bağlantıyı kesin: tarama ağı doğrudan kullanmalı, VPN üzerinden değil.';
+  String get scanConnected => 'Önce bağlantıyı kesin: tarama ağı doğrudan kullanmalı, VPN üzerinden değil.';
 
   @override
-  String get scanNeedsFields =>
-      'Önce tünel alan adını ve sunucu anahtarını girin.';
+  String get scanNeedsFields => 'Önce tünel alan adını ve sunucu anahtarını girin.';
 
   @override
   String get settingsLogging => 'Günlükler ve hatalar';
@@ -2237,24 +2162,19 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get errTorExited =>
-      'Tor beklenmedik şekilde durdu. Yeniden bağlanın; tekrarlarsa günlüklere bakın.';
+  String get errTorExited => 'Tor beklenmedik şekilde durdu. Yeniden bağlanın; tekrarlarsa günlüklere bakın.';
 
   @override
-  String get errDnsttExited =>
-      'DNS tüneli beklenmedik şekilde durdu. Yeniden bağlanın; tekrarlarsa günlüklere bakın.';
+  String get errDnsttExited => 'DNS tüneli beklenmedik şekilde durdu. Yeniden bağlanın; tekrarlarsa günlüklere bakın.';
 
   @override
-  String get errEngineFatal =>
-      'Bağlantı motoru bir hatayla durdu. Yeniden bağlanın; tekrarlarsa günlüklere bakın.';
+  String get errEngineFatal => 'Bağlantı motoru bir hatayla durdu. Yeniden bağlanın; tekrarlarsa günlüklere bakın.';
 
   @override
-  String get errPanic =>
-      'Wardkeep içinde bir sorun oluştu ve bağlantı durduruldu. Ayrıntılar günlüklerde.';
+  String get errPanic => 'Wardkeep içinde bir sorun oluştu ve bağlantı durduruldu. Ayrıntılar günlüklerde.';
 
   @override
-  String get errTorStreamFailed =>
-      'Tor, Tor ağı üzerinden o siteye bağlantı açamadı.';
+  String get errTorStreamFailed => 'Tor, Tor ağı üzerinden o siteye bağlantı açamadı.';
 
   @override
   String aboutVersion(String version) {
@@ -2301,8 +2221,7 @@ class AppLocalizationsTr extends AppLocalizations {
       '\"Çıkış adresini ve ülkesini göster\" (siz kapatmadıkça açık): Cloudflare (1.1.1.1) veya api.country.is; bağlandığınız adresi görürler: bağlı değilken sizinkini, bağlıyken sunucununkini.';
 
   @override
-  String get privacyAutoDns =>
-      'DNS: adları seçtiğiniz DNS sunucusu çözer (varsayılan olarak Cloudflare).';
+  String get privacyAutoDns => 'DNS: adları seçtiğiniz DNS sunucusu çözer (varsayılan olarak Cloudflare).';
 
   @override
   String get privacyAskTitle => 'Yalnızca siz istediğinizde';
@@ -2316,8 +2235,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çevrimdışı ülke veritabanı (jsDelivr veya unpkg\'den) ve VPN dışında tuttuğunuz ülkelerin adres listeleri (ipdeny.com veya jsDelivr\'den).';
 
   @override
-  String get privacyAskNord =>
-      'Bir NordVPN hesabı eklerseniz NordVPN\'in sunucu listesi.';
+  String get privacyAskNord => 'Bir NordVPN hesabı eklerseniz NordVPN\'in sunucu listesi.';
 
   @override
   String get privacyAskTor => 'Tor kullandığınızda Tor\'un dizini ve röleleri.';
@@ -2336,16 +2254,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get privacyPermVpn => 'VPN: trafiğinizi yönlendirmek için.';
 
   @override
-  String get privacyPermNotify =>
-      'Bildirimler: bağlantıyı ve hataları göstermek için.';
+  String get privacyPermNotify => 'Bildirimler: bağlantıyı ve hataları göstermek için.';
 
   @override
   String get privacyPermCamera =>
       'Kamera: yalnızca bir QR kod tararken. Görüntü cihazdan asla çıkmaz ve hiçbir Google hizmeti kullanılmaz.';
 
   @override
-  String get privacyPermApps =>
-      'Yüklü uygulamaların listesi: yalnızca bölünmüş tünel için uygulama seçmek amacıyla.';
+  String get privacyPermApps => 'Yüklü uygulamaların listesi: yalnızca bölünmüş tünel için uygulama seçmek amacıyla.';
 
   @override
   String get privacyChangesTitle => 'Değişiklikler ve iletişim';
@@ -2414,19 +2330,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get importPasteTitle => 'Panodan yapıştır';
 
   @override
-  String get importPasteHint =>
-      'Kopyaladığınız bağlantıyı veya yapılandırmayı içe aktarır';
+  String get importPasteHint => 'Kopyaladığınız bağlantıyı veya yapılandırmayı içe aktarır';
 
   @override
-  String get importOpenFileHint =>
-      'Bir .conf, .ovpn, .json, .yaml veya .txt dosyası';
+  String get importOpenFileHint => 'Bir .conf, .ovpn, .json, .yaml veya .txt dosyası';
 
   @override
   String get importSubscriptionTitle => 'Abonelik ekle';
 
   @override
-  String get importSubscriptionHint =>
-      'Sunucu listesini güncel tutan bir adres';
+  String get importSubscriptionHint => 'Sunucu listesini güncel tutan bir adres';
 
   @override
   String get importTorHint => 'Tor ağı, doğrudan ya da bir köprü üzerinden';
@@ -2444,12 +2357,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get importFormatsLinks => 'Paylaşım bağlantıları';
 
   @override
-  String get importFormatsSubscriptions =>
-      'Abonelik adresleri (bağlantı listesi, düz veya base64)';
+  String get importFormatsSubscriptions => 'Abonelik adresleri (bağlantı listesi, düz veya base64)';
 
   @override
-  String get importFormatsConfigs =>
-      'Xray, sing-box, Clash ve SIP008 yapılandırmaları (JSON veya YAML)';
+  String get importFormatsConfigs => 'Xray, sing-box, Clash ve SIP008 yapılandırmaları (JSON veya YAML)';
 
   @override
   String get importFormatsWireGuard => 'WireGuard ve AmneziaWG .conf dosyaları';
@@ -2472,8 +2383,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'rVPN sunucusu el sıkışmayı reddetti: QR kodu eski olabilir (sunucu yenilendi); yenisini isteyin';
 
   @override
-  String get errRvpnUpgrade =>
-      'rVPN sunucusu tüneli açmadı: adresin yolu yanlış ya da arada bir proxy var';
+  String get errRvpnUpgrade => 'rVPN sunucusu tüneli açmadı: adresin yolu yanlış ya da arada bir proxy var';
 
   @override
   String get errRvpnExited => 'rVPN istemcisi beklenmedik şekilde durdu';
@@ -2495,12 +2405,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hpRvpnBundle => 'Sunucunun prekey-bundle.json dosyasının içeriği';
 
   @override
-  String get hpRvpnAlt =>
-      'Aynı sunucunun diğer adları; ilki yanıt vermezse sırayla denenir';
+  String get hpRvpnAlt => 'Aynı sunucunun diğer adları; ilki yanıt vermezse sırayla denenir';
 
   @override
-  String get errRvpnDesktopTun =>
-      'rVPN bilgisayarda proxy modunda çalışır (Android\'de ise VPN modunda)';
+  String get errRvpnDesktopTun => 'rVPN bilgisayarda proxy modunda çalışır (Android\'de ise VPN modunda)';
 
   @override
   String get wnSshNoHostKey =>
@@ -2511,8 +2419,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yapılandırma, sertifikanın bir sunucuya ait olduğunu denetlemiyor. Aynı VPN\'in başka bir kullanıcısı sunucunun yerine geçebilir.';
 
   @override
-  String get wnNoEncryption =>
-      'Bu profil şifreleme yapmaz. Yoldaki herkes trafiğinizi okuyabilir ve değiştirebilir.';
+  String get wnNoEncryption => 'Bu profil şifreleme yapmaz. Yoldaki herkes trafiğinizi okuyabilir ve değiştirebilir.';
 
   @override
   String get subInsecureRedirect =>

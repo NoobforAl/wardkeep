@@ -154,8 +154,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hopYou => 'Bạn';
 
   @override
-  String get hopYouNote =>
-      'Đây là nơi bạn thực sự đang ở. Lưu lượng của bạn bắt đầu từ đây.';
+  String get hopYouNote => 'Đây là nơi bạn thực sự đang ở. Lưu lượng của bạn bắt đầu từ đây.';
 
   @override
   String get hopServer => 'Máy chủ';
@@ -169,8 +168,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chặng đầu tiên của bạn. Cầu nối giấu mạng của bạn việc bạn dùng Tor. Nó biết bạn là ai, nhưng không biết bạn đi đâu.';
 
   @override
-  String get hopEntryNote =>
-      'Rơ-le đầu tiên. Nó biết địa chỉ của bạn, nhưng không biết bạn truy cập gì.';
+  String get hopEntryNote => 'Rơ-le đầu tiên. Nó biết địa chỉ của bạn, nhưng không biết bạn truy cập gì.';
 
   @override
   String get hopRelayNote =>
@@ -181,8 +179,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Rơ-le cuối. Nó thấy bạn đi đâu, nhưng không biết bạn là ai, và các trang web thấy địa chỉ của nó.';
 
   @override
-  String get hopHiddenNote =>
-      'Vị trí của cầu nối bị phương thức truyền giấu đi, nên không thể hiển thị trên bản đồ.';
+  String get hopHiddenNote => 'Vị trí của cầu nối bị phương thức truyền giấu đi, nên không thể hiển thị trên bản đồ.';
 
   @override
   String get hopTransport => 'Phương thức truyền';
@@ -229,8 +226,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get groupEmptyHint =>
-      'Chưa có máy chủ. Mở menu của một máy chủ và chọn Chuyển vào nhóm.';
+  String get groupEmptyHint => 'Chưa có máy chủ. Mở menu của một máy chủ và chọn Chuyển vào nhóm.';
 
   @override
   String get menuShareGroupFile => 'Lưu thành tệp văn bản';
@@ -249,8 +245,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get groupNothingToShare =>
-      'Không máy chủ nào trong số này có liên kết chia sẻ.';
+  String get groupNothingToShare => 'Không máy chủ nào trong số này có liên kết chia sẻ.';
 
   @override
   String groupSkipped(String servers) {
@@ -311,28 +306,23 @@ class AppLocalizationsVi extends AppLocalizations {
       'chứng chỉ của máy chủ đã hết hạn hoặc chưa có hiệu lực (hãy kiểm tra cả ngày giờ của điện thoại này)';
 
   @override
-  String get errCertUntrusted =>
-      'chứng chỉ của máy chủ không do tổ chức đáng tin cậy ký';
+  String get errCertUntrusted => 'chứng chỉ của máy chủ không do tổ chức đáng tin cậy ký';
 
   @override
-  String get errCertName =>
-      'chứng chỉ của máy chủ dành cho một tên khác với tên đang kết nối';
+  String get errCertName => 'chứng chỉ của máy chủ dành cho một tên khác với tên đang kết nối';
 
   @override
-  String get errTlsKeys =>
-      'khóa chia sẻ (tls-auth hoặc tls-crypt) không khớp với khóa của máy chủ';
+  String get errTlsKeys => 'khóa chia sẻ (tls-auth hoặc tls-crypt) không khớp với khóa của máy chủ';
 
   @override
-  String get errReality =>
-      'máy chủ đã từ chối bước bắt tay Reality (kiểm tra khóa công khai, short ID và tên máy chủ)';
+  String get errReality => 'máy chủ đã từ chối bước bắt tay Reality (kiểm tra khóa công khai, short ID và tên máy chủ)';
 
   @override
   String get errNoHandshake =>
       'máy chủ không phản hồi bước bắt tay (kiểm tra khóa, điểm cuối và xem cổng UDP của máy chủ đã mở chưa)';
 
   @override
-  String get errUdpBlocked =>
-      'máy chủ không phản hồi qua UDP; mạng này có thể chặn UDP, hãy thử máy chủ dùng TCP';
+  String get errUdpBlocked => 'máy chủ không phản hồi qua UDP; mạng này có thể chặn UDP, hãy thử máy chủ dùng TCP';
 
   @override
   String get errPortInUse => 'cổng cục bộ đang được ứng dụng khác sử dụng';
@@ -346,12 +336,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tor không kết nối xong kịp thời. Cầu nối có thể bị chặn hoặc quá tải; hãy thử loại cầu nối khác (Snowflake hoặc obfs4)';
 
   @override
-  String get errTorBadBridge =>
-      'một dòng cầu nối Tor không hợp lệ (cần giao thức truyền tải, địa chỉ và dấu vân tay)';
+  String get errTorBadBridge => 'một dòng cầu nối Tor không hợp lệ (cần giao thức truyền tải, địa chỉ và dấu vân tay)';
 
   @override
-  String get errTorMeek =>
-      'cầu nối meek không còn được hỗ trợ; hãy chọn Snowflake hoặc obfs4 trong hồ sơ';
+  String get errTorMeek => 'cầu nối meek không còn được hỗ trợ; hãy chọn Snowflake hoặc obfs4 trong hồ sơ';
 
   @override
   String get errTorMissing => 'bản dựng này không có ứng dụng khách Tor';
@@ -485,8 +473,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get addServerTitle => 'Thêm máy chủ';
 
   @override
-  String get addServerIntro =>
-      'Chọn một giao thức. Dùng liên kết hoặc mã QR sẽ nhanh hơn: hãy chọn Nhập.';
+  String get addServerIntro => 'Chọn một giao thức. Dùng liên kết hoặc mã QR sẽ nhanh hơn: hãy chọn Nhập.';
 
   @override
   String newServerTitle(String label) {
@@ -500,8 +487,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get torBridgesTitle => 'Cầu nối Tor';
 
   @override
-  String get subscriptionEditNote =>
-      'Máy chủ này đến từ gói đăng ký: các thay đổi sẽ bị ghi đè khi làm mới.';
+  String get subscriptionEditNote => 'Máy chủ này đến từ gói đăng ký: các thay đổi sẽ bị ghi đè khi làm mới.';
 
   @override
   String get moreOptions => 'Thêm tùy chọn';
@@ -567,8 +553,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareCopied => 'Đã sao chép liên kết';
 
   @override
-  String get shareWarning =>
-      'Chứa mật khẩu hoặc khóa của máy chủ. Hãy chia sẻ cẩn thận.';
+  String get shareWarning => 'Chứa mật khẩu hoặc khóa của máy chủ. Hãy chia sẻ cẩn thận.';
 
   @override
   String shareFailed(String reason) {
@@ -582,22 +567,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get obTitle1 => 'Riêng tư và đơn giản';
 
   @override
-  String get obText1 =>
-      'Một màn hình gọn gàng cho VPN, proxy và Tor. Chọn một nơi, nhấn Kết nối.';
+  String get obText1 => 'Một màn hình gọn gàng cho VPN, proxy và Tor. Chọn một nơi, nhấn Kết nối.';
 
   @override
   String get obTitle2 => 'Thêm máy chủ';
 
   @override
-  String get obText2 =>
-      'Nhập liên kết, mã QR, tệp cấu hình hoặc gói đăng ký. Hoặc thêm máy chủ thủ công.';
+  String get obText2 => 'Nhập liên kết, mã QR, tệp cấu hình hoặc gói đăng ký. Hoặc thêm máy chủ thủ công.';
 
   @override
   String get obTitle3Android => 'Android sẽ hỏi một lần';
 
   @override
-  String get obText3Android =>
-      'Android sẽ yêu cầu cho phép kết nối VPN. Hãy chấp nhận để được bảo vệ.';
+  String get obText3Android => 'Android sẽ yêu cầu cho phép kết nối VPN. Hãy chấp nhận để được bảo vệ.';
 
   @override
   String get obTitle3Desktop => 'Sẵn sàng khi cần';
@@ -665,8 +647,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bypassOnlyOn => 'Mọi thứ còn lại đi trực tiếp.';
 
   @override
-  String get bypassOnlyOff =>
-      'Mục trong danh sách đi trực tiếp; phần còn lại dùng VPN.';
+  String get bypassOnlyOff => 'Mục trong danh sách đi trực tiếp; phần còn lại dùng VPN.';
 
   @override
   String get bypassNothing => 'Không có danh sách nào đang bật.';
@@ -796,8 +777,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bypassLan => 'Bỏ qua mạng cục bộ';
 
   @override
-  String get bypassLanHint =>
-      'Truy cập trực tiếp thiết bị cục bộ (192.168.x.x, 10.x.x.x)';
+  String get bypassLanHint => 'Truy cập trực tiếp thiết bị cục bộ (192.168.x.x, 10.x.x.x)';
 
   @override
   String get bypassListsHint => 'Trang web và địa chỉ bỏ qua VPN';
@@ -816,12 +796,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get alwaysOnTitle => 'VPN luôn bật và kill switch';
 
   @override
-  String get alwaysOnHint =>
-      'Kết nối lại khi khởi động và chặn rò rỉ. Cài đặt trong phần cài đặt VPN của Android.';
+  String get alwaysOnHint => 'Kết nối lại khi khởi động và chặn rò rỉ. Cài đặt trong phần cài đặt VPN của Android.';
 
   @override
-  String get openVpnSettingsFallback =>
-      'Cài đặt → Mạng → VPN → biểu tượng bánh răng cạnh Wardkeep';
+  String get openVpnSettingsFallback => 'Cài đặt → Mạng → VPN → biểu tượng bánh răng cạnh Wardkeep';
 
   @override
   String get splitTunneling => 'Chia tách đường hầm';
@@ -853,8 +831,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get remoteDns => 'DNS từ xa';
 
   @override
-  String get remoteDnsHelp =>
-      'DNS dùng qua đường hầm, ví dụ https://1.1.1.1/dns-query hoặc tls://1.1.1.1';
+  String get remoteDnsHelp => 'DNS dùng qua đường hầm, ví dụ https://1.1.1.1/dns-query hoặc tls://1.1.1.1';
 
   @override
   String get settingsApp => 'Ứng dụng';
@@ -973,8 +950,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get profilesEmptyHint => 'Chưa có hồ sơ. Nhấn Nhập để thêm.';
 
   @override
-  String get profilesDragHint =>
-      'Nhấn giữ và kéo để sắp xếp lại. Chuyển đổi dự phòng theo thứ tự này.';
+  String get profilesDragHint => 'Nhấn giữ và kéo để sắp xếp lại. Chuyển đổi dự phòng theo thứ tự này.';
 
   @override
   String get myProfiles => 'Hồ sơ của tôi';
@@ -1053,8 +1029,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importTitle => 'Nhập cấu hình';
 
   @override
-  String get importDescription =>
-      'Dán liên kết, cấu hình hoặc gói đăng ký — hoặc mở tệp hay quét mã QR.';
+  String get importDescription => 'Dán liên kết, cấu hình hoặc gói đăng ký — hoặc mở tệp hay quét mã QR.';
 
   @override
   String get importScanQr => 'Quét mã QR';
@@ -1119,15 +1094,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get subUrlLabel => 'URL gói đăng ký';
 
   @override
-  String get subUrlHint =>
-      'https://provider.example/sub/… hoặc nordvpn://<token>';
+  String get subUrlHint => 'https://provider.example/sub/… hoặc nordvpn://<token>';
 
   @override
   String get subNameLabel => 'Tên (không bắt buộc)';
 
   @override
-  String get subNameHelp =>
-      'Mặc định là tiêu đề của nhà cung cấp hoặc tên máy chủ';
+  String get subNameHelp => 'Mặc định là tiêu đề của nhà cung cấp hoặc tên máy chủ';
 
   @override
   String get subAuthLabel => 'Xác thực';
@@ -1181,8 +1154,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get subViaTunnel => 'Luôn qua VPN (kết nối trước)';
 
   @override
-  String get subErrUrl =>
-      'Nhập URL gói đăng ký http(s) (hoặc nordvpn://<access token>)';
+  String get subErrUrl => 'Nhập URL gói đăng ký http(s) (hoặc nordvpn://<access token>)';
 
   @override
   String get subErrHeader => 'Nhập tên header';
@@ -1375,15 +1347,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flSignaturePacket => 'I1 (gói chữ ký)';
 
   @override
-  String get hpAuthorizedKeys =>
-      'định dạng authorized_keys; để trống sẽ chấp nhận mọi khóa';
+  String get hpAuthorizedKeys => 'định dạng authorized_keys; để trống sẽ chấp nhận mọi khóa';
 
   @override
   String get hpDefaultsToServer => 'Mặc định là địa chỉ máy chủ';
 
   @override
-  String get hpTorBridges =>
-      'Để trống: kết nối Tor trực tiếp, hoặc dùng các dòng cầu nối bên dưới';
+  String get hpTorBridges => 'Để trống: kết nối Tor trực tiếp, hoặc dùng các dòng cầu nối bên dưới';
 
   @override
   String get hpExampleAddress => 'Ví dụ 10.8.0.2/32';
@@ -1398,16 +1368,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hpNeededReality => 'Cần khi Bảo mật là reality';
 
   @override
-  String get hpOnlySelfSigned =>
-      'Chỉ dùng cho máy chủ có chứng chỉ tự ký mà không thể ghim';
+  String get hpOnlySelfSigned => 'Chỉ dùng cho máy chủ có chứng chỉ tự ký mà không thể ghim';
 
   @override
-  String get hpHysteriaObfs =>
-      'salamander cho Hysteria 2; mật khẩu làm rối cho Hysteria 1';
+  String get hpHysteriaObfs => 'salamander cho Hysteria 2; mật khẩu làm rối cho Hysteria 1';
 
   @override
-  String get hpTrustCert =>
-      'Tin cậy chứng chỉ này thay vì các tổ chức cấp chứng chỉ của hệ thống';
+  String get hpTrustCert => 'Tin cậy chứng chỉ này thay vì các tổ chức cấp chứng chỉ của hệ thống';
 
   @override
   String get hpWhichBrowser => 'Bắt chước bắt tay TLS của trình duyệt nào';
@@ -1416,15 +1383,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hpWarpReserved => 'Ba số, như được liệt kê trong cấu hình WARP';
 
   @override
-  String get hpOneBridgePerLine =>
-      'Mỗi dòng một cầu nối, như trong torrc nhưng không có “Bridge ”';
+  String get hpOneBridgePerLine => 'Mỗi dòng một cầu nối, như trong torrc nhưng không có “Bridge ”';
 
   @override
   String get exitTitle => 'Hiện địa chỉ và quốc gia đầu ra';
 
   @override
-  String get exitHint =>
-      'Hỏi Cloudflare (1.1.1.1) / api.country.is về IP và quốc gia, cả khi chưa kết nối.';
+  String get exitHint => 'Hỏi Cloudflare (1.1.1.1) / api.country.is về IP và quốc gia, cả khi chưa kết nối.';
 
   @override
   String exitIpLabel(String ip) {
@@ -1468,12 +1433,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get formReservedBytes => 'Byte dành riêng phải là số từ 0 đến 255';
 
   @override
-  String get formRealityKeyRequired =>
-      'Cần có khóa công khai Reality khi Bảo mật là Reality';
+  String get formRealityKeyRequired => 'Cần có khóa công khai Reality khi Bảo mật là Reality';
 
   @override
-  String get importUnsupported =>
-      'Đây không phải liên kết máy chủ, gói đăng ký hay cấu hình mà Wardkeep đọc được';
+  String get importUnsupported => 'Đây không phải liên kết máy chủ, gói đăng ký hay cấu hình mà Wardkeep đọc được';
 
   @override
   String importUnsupportedScheme(String scheme) {
@@ -1485,8 +1448,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đây là cấu hình máy chủ Xray. Hãy nhập nó trên máy chủ (wardkeep-server import xray), không phải làm hồ sơ máy khách';
 
   @override
-  String get subAuthFailed =>
-      'Gói đăng ký đã từ chối đăng nhập. Hãy kiểm tra tên người dùng, mật khẩu hoặc token';
+  String get subAuthFailed => 'Gói đăng ký đã từ chối đăng nhập. Hãy kiểm tra tên người dùng, mật khẩu hoặc token';
 
   @override
   String subHttp(String status) {
@@ -1509,12 +1471,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bypassIssueBadName => 'tên không hợp lệ';
 
   @override
-  String get bypassIssueGeo =>
-      'không hỗ trợ danh sách geo; hãy liệt kê tên miền hoặc dải địa chỉ';
+  String get bypassIssueGeo => 'không hỗ trợ danh sách geo; hãy liệt kê tên miền hoặc dải địa chỉ';
 
   @override
-  String get bypassIssueBadEntry =>
-      'không phải tên miền, địa chỉ hay dải địa chỉ';
+  String get bypassIssueBadEntry => 'không phải tên miền, địa chỉ hay dải địa chỉ';
 
   @override
   String bypassIssueTooMany(int limit) {
@@ -1538,8 +1498,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get importNoServer =>
-      'Không tìm thấy máy chủ hợp lệ trong văn bản này';
+  String get importNoServer => 'Không tìm thấy máy chủ hợp lệ trong văn bản này';
 
   @override
   String importJsonSyntax(String found, int line, int column) {
@@ -1576,8 +1535,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importFileNoPermission => 'Wardkeep không được phép đọc tệp này.';
 
   @override
-  String get importFileMissing =>
-      'Không tìm thấy tệp. Có thể nó đã bị di chuyển hoặc xóa.';
+  String get importFileMissing => 'Không tìm thấy tệp. Có thể nó đã bị di chuyển hoặc xóa.';
 
   @override
   String get importDetails => 'Chi tiết';
@@ -1745,15 +1703,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bypassCountriesFailed => 'Không thể tải xuống. Nhấn để thử lại.';
 
   @override
-  String get bypassCountriesYourServer =>
-      'Máy chủ đã chọn nằm ở đây: lưu lượng của nó cũng sẽ bỏ qua VPN.';
+  String get bypassCountriesYourServer => 'Máy chủ đã chọn nằm ở đây: lưu lượng của nó cũng sẽ bỏ qua VPN.';
 
   @override
   String get ipv6Title => 'IPv6';
 
   @override
-  String get ipv6Hint =>
-      'Tắt: chỉ dùng IPv4; kết nối IPv6 bị từ chối, không đi ra ngoài VPN.';
+  String get ipv6Hint => 'Tắt: chỉ dùng IPv4; kết nối IPv6 bị từ chối, không đi ra ngoài VPN.';
 
   @override
   String get mtuTitle => 'MTU';
@@ -1783,8 +1739,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get keepInTray => 'Tiếp tục chạy trong khay hệ thống';
 
   @override
-  String get keepInTrayHint =>
-      'Đóng cửa sổ chỉ ẩn nó đi. Chọn “Thoát” trong menu khay để dừng ứng dụng và VPN.';
+  String get keepInTrayHint => 'Đóng cửa sổ chỉ ẩn nó đi. Chọn “Thoát” trong menu khay để dừng ứng dụng và VPN.';
 
   @override
   String usageUsed(String size) {
@@ -1802,8 +1757,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dnsDefault => 'Mặc định';
 
   @override
-  String get dnsSectionDnscrypt =>
-      'DNSCrypt · DNSSEC, không nhật ký, không lọc';
+  String get dnsSectionDnscrypt => 'DNSCrypt · DNSSEC, không nhật ký, không lọc';
 
   @override
   String get dnsCustom => 'Tùy chỉnh';
@@ -1815,12 +1769,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dnsAnonymized => 'DNSCrypt ẩn danh';
 
   @override
-  String get dnsAnonymizedHint =>
-      'Truy vấn đi qua một relay nên trình phân giải không bao giờ thấy chúng đến từ đâu';
+  String get dnsAnonymizedHint => 'Truy vấn đi qua một relay nên trình phân giải không bao giờ thấy chúng đến từ đâu';
 
   @override
-  String get dnsAnonymizedNeedsDnscrypt =>
-      'Chọn một trình phân giải DNSCrypt để dùng mục này';
+  String get dnsAnonymizedNeedsDnscrypt => 'Chọn một trình phân giải DNSCrypt để dùng mục này';
 
   @override
   String get dnsRelay => 'Relay';
@@ -1832,19 +1784,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dnsRelayAutomatic => 'Tự động (nhà vận hành khác)';
 
   @override
-  String get dnsErrAddress =>
-      'Dùng địa chỉ bắt đầu bằng https://, tls://, tcp:// hoặc udp://, hoặc một stamp sdns://';
+  String get dnsErrAddress => 'Dùng địa chỉ bắt đầu bằng https://, tls://, tcp:// hoặc udp://, hoặc một stamp sdns://';
 
   @override
-  String get dnsErrDamaged =>
-      'Stamp này bị hỏng hoặc bị cắt cụt. Hãy sao chép lại.';
+  String get dnsErrDamaged => 'Stamp này bị hỏng hoặc bị cắt cụt. Hãy sao chép lại.';
 
   @override
   String get dnsErrUnsupported => 'Loại stamp này không được hỗ trợ';
 
   @override
-  String get dnsErrRelayStamp =>
-      'Đây là stamp của relay, không phải của trình phân giải';
+  String get dnsErrRelayStamp => 'Đây là stamp của relay, không phải của trình phân giải';
 
   @override
   String dnsLine(String resolver) {
@@ -1852,8 +1801,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get dnsLimits =>
-      'Mục này bảo vệ các tên bạn tra cứu. Nó không che giấu những trang bạn kết nối tới sau đó.';
+  String get dnsLimits => 'Mục này bảo vệ các tên bạn tra cứu. Nó không che giấu những trang bạn kết nối tới sau đó.';
 
   @override
   String get dnsAnonymizedShort => 'ẩn danh';
@@ -1885,8 +1833,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Để trống là dùng Tailscale; với Headscale, nhập địa chỉ của nó, ví dụ https://hs.example.com';
 
   @override
-  String get hpDeviceName =>
-      'Tên của thiết bị này trong mạng; để trống sẽ dùng tên của thiết bị';
+  String get hpDeviceName => 'Tên của thiết bị này trong mạng; để trống sẽ dùng tên của thiết bị';
 
   @override
   String get hpExitDevice =>
@@ -1899,15 +1846,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get devicesTitle => 'Thiết bị của tôi';
 
   @override
-  String get devicesNotConnected =>
-      'Hãy kết nối hồ sơ Tailscale hoặc Headscale để xem thiết bị của bạn.';
+  String get devicesNotConnected => 'Hãy kết nối hồ sơ Tailscale hoặc Headscale để xem thiết bị của bạn.';
 
   @override
   String get devicesJoining => 'Đang tham gia mạng…';
 
   @override
-  String get devicesLoginNeeded =>
-      'Mạng không chấp nhận khóa của thiết bị này. Hãy tạo khóa mới và sửa hồ sơ.';
+  String get devicesLoginNeeded => 'Mạng không chấp nhận khóa của thiết bị này. Hãy tạo khóa mới và sửa hồ sơ.';
 
   @override
   String get devicesEmpty => 'Mạng này chưa có thiết bị nào khác.';
@@ -1936,8 +1881,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get deviceIsExit => 'Đang dùng làm lối ra';
 
   @override
-  String get devicesExitHint =>
-      'Dùng một thiết bị của bạn làm lối ra: toàn bộ lưu lượng sẽ đi ra từ kết nối của nó.';
+  String get devicesExitHint => 'Dùng một thiết bị của bạn làm lối ra: toàn bộ lưu lượng sẽ đi ra từ kết nối của nó.';
 
   @override
   String get deviceCopyName => 'Sao chép tên';
@@ -1957,24 +1901,20 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chứng chỉ của máy chủ không được kiểm tra. Bất kỳ ai trên đường đi đều có thể đọc hoặc sửa lưu lượng của bạn.';
 
   @override
-  String get wnNoTls =>
-      'Lưu lượng không được bọc trong TLS. Dễ nhận ra và có thể bị đọc trên đường.';
+  String get wnNoTls => 'Lưu lượng không được bọc trong TLS. Dễ nhận ra và có thể bị đọc trên đường.';
 
   @override
-  String get wnVmessLegacy =>
-      'VMess là giao thức cũ và dễ nhận ra. VLESS với Reality là lựa chọn tốt hơn.';
+  String get wnVmessLegacy => 'VMess là giao thức cũ và dễ nhận ra. VLESS với Reality là lựa chọn tốt hơn.';
 
   @override
   String get wnSsPlain =>
       'Không có plugin như shadow-tls, lưu lượng trông như các byte ngẫu nhiên, và một số mạng chặn kiểu này.';
 
   @override
-  String get wnHysteria1 =>
-      'Hysteria 1 đã lỗi thời. Hãy dùng Hysteria 2 nếu máy chủ hỗ trợ.';
+  String get wnHysteria1 => 'Hysteria 1 đã lỗi thời. Hãy dùng Hysteria 2 nếu máy chủ hỗ trợ.';
 
   @override
-  String get wnDpiVisible =>
-      'Giao thức này dễ bị nhận diện và thường bị chặn trên các mạng nghiêm ngặt.';
+  String get wnDpiVisible => 'Giao thức này dễ bị nhận diện và thường bị chặn trên các mạng nghiêm ngặt.';
 
   @override
   String get wnSshVisible => 'Đường hầm SSH dễ bị nhận diện.';
@@ -1984,28 +1924,23 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chậm (thường thấp hơn nhiều so với 1 Mbit/s) và chỉ dùng TCP. Nó gửi rất nhiều truy vấn DNS mà mạng có thể thấy. Chỉ dùng khi không còn cách nào khác.';
 
   @override
-  String get wnDnsttOpen =>
-      'Không có tên người dùng và mật khẩu: ai có liên kết này đều có thể dùng máy chủ.';
+  String get wnDnsttOpen => 'Không có tên người dùng và mật khẩu: ai có liên kết này đều có thể dùng máy chủ.';
 
   @override
-  String get wnMuxLossy =>
-      'Ghép kênh đặt nhiều kết nối vào một. Đường truyền xấu có thể làm chậm tất cả.';
+  String get wnMuxLossy => 'Ghép kênh đặt nhiều kết nối vào một. Đường truyền xấu có thể làm chậm tất cả.';
 
   @override
-  String get wnFragmentSide =>
-      'Chia nhỏ bắt tay giúp chống một số bộ lọc, có thể hỏng ở nơi khác và thêm độ trễ.';
+  String get wnFragmentSide => 'Chia nhỏ bắt tay giúp chống một số bộ lọc, có thể hỏng ở nơi khác và thêm độ trễ.';
 
   @override
-  String get wnEchServer =>
-      'Cần máy chủ hỗ trợ ECH. Nếu không, kết nối sẽ thất bại.';
+  String get wnEchServer => 'Cần máy chủ hỗ trợ ECH. Nếu không, kết nối sẽ thất bại.';
 
   @override
   String get wnWgChain =>
       'WireGuard bên trong proxy: nếu proxy chậm, đường hầm có thể bị kẹt. Proxy phải truyền được UDP.';
 
   @override
-  String get wnSubUnsigned =>
-      'Danh sách này không được ký, nên không thể phát hiện nếu nó bị thay đổi.';
+  String get wnSubUnsigned => 'Danh sách này không được ký, nên không thể phát hiện nếu nó bị thay đổi.';
 
   @override
   String get choiceOff => 'Tắt';
@@ -2026,8 +1961,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flMuxMaxStreams => 'Số luồng tối đa mỗi kết nối';
 
   @override
-  String get hpMultiplexing =>
-      'Nhiều kết nối trong một; máy chủ phải cho phép. Không dùng với flow của VLESS';
+  String get hpMultiplexing => 'Nhiều kết nối trong một; máy chủ phải cho phép. Không dùng với flow của VLESS';
 
   @override
   String get hpMuxMaxStreams => 'Thay cho hai mục trên';
@@ -2048,8 +1982,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flEchQueryName => 'Tên tra cứu ECH';
 
   @override
-  String get hpTlsFragment =>
-      'Tách gói đầu tiên để bộ lọc không đọc được tên máy chủ';
+  String get hpTlsFragment => 'Tách gói đầu tiên để bộ lọc không đọc được tên máy chủ';
 
   @override
   String get hpTlsRecordFragment => 'Tách các bản ghi thay vì các gói';
@@ -2067,8 +2000,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flWgVia => 'Qua một proxy (liên kết chia sẻ)';
 
   @override
-  String get hpWgVia =>
-      'Mang WireGuard bên trong proxy này, cho các mạng chặn UDP. Proxy phải cho UDP đi qua';
+  String get hpWgVia => 'Mang WireGuard bên trong proxy này, cho các mạng chặn UDP. Proxy phải cho UDP đi qua';
 
   @override
   String get subSigned => 'Đã ký';
@@ -2084,19 +2016,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get subBackupLabel => 'Địa chỉ dự phòng (không bắt buộc)';
 
   @override
-  String get subBackupHelp =>
-      'Mỗi dòng một địa chỉ. Thử lần lượt khi địa chỉ đầu không truy cập được';
+  String get subBackupHelp => 'Mỗi dòng một địa chỉ. Thử lần lượt khi địa chỉ đầu không truy cập được';
 
   @override
   String get subErrKey => 'Khóa chữ ký không phải là khóa công khai hợp lệ';
 
   @override
-  String get subUnsigned =>
-      'Gói đăng ký không được ký nhưng đã đặt khóa chữ ký, nên bị từ chối';
+  String get subUnsigned => 'Gói đăng ký không được ký nhưng đã đặt khóa chữ ký, nên bị từ chối';
 
   @override
-  String get subBadSignature =>
-      'Chữ ký của gói đăng ký sai: có thể đã bị sửa trên đường hoặc khóa đã cũ';
+  String get subBadSignature => 'Chữ ký của gói đăng ký sai: có thể đã bị sửa trên đường hoặc khóa đã cũ';
 
   @override
   String get subStale =>
@@ -2112,19 +2041,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flResolvers => 'Bộ phân giải';
 
   @override
-  String get hpTunnelDomain =>
-      'Vùng bạn đã ủy quyền cho máy chủ đường hầm, như t.example.com';
+  String get hpTunnelDomain => 'Vùng bạn đã ủy quyền cho máy chủ đường hầm, như t.example.com';
 
   @override
   String get hpServerKey => '64 chữ số thập lục phân; máy chủ sẽ in ra';
 
   @override
-  String get hpResolvers =>
-      'Thử lần lượt: udp://IP:port, tls://host:port hoặc https://host/path';
+  String get hpResolvers => 'Thử lần lượt: udp://IP:port, tls://host:port hoặc https://host/path';
 
   @override
-  String get hpTunnelLogin =>
-      'Thông tin đăng nhập SOCKS5 phía trên của máy chủ; để trống nếu không có';
+  String get hpTunnelLogin => 'Thông tin đăng nhập SOCKS5 phía trên của máy chủ; để trống nếu không có';
 
   @override
   String get scanFind => 'Tìm bộ phân giải hoạt động';
@@ -2142,12 +2068,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không bộ phân giải nào hoạt động. Hãy kiểm tra tên miền, khóa và xem máy chủ có đang chạy không.';
 
   @override
-  String get scanConnected =>
-      'Hãy ngắt kết nối trước: quét phải dùng mạng trực tiếp, không qua VPN.';
+  String get scanConnected => 'Hãy ngắt kết nối trước: quét phải dùng mạng trực tiếp, không qua VPN.';
 
   @override
-  String get scanNeedsFields =>
-      'Hãy nhập tên miền đường hầm và khóa máy chủ trước.';
+  String get scanNeedsFields => 'Hãy nhập tên miền đường hầm và khóa máy chủ trước.';
 
   @override
   String get settingsLogging => 'Nhật ký và lỗi';
@@ -2217,24 +2141,19 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get errTorExited =>
-      'Tor dừng đột ngột. Hãy kết nối lại; nếu vẫn lặp lại, xem nhật ký.';
+  String get errTorExited => 'Tor dừng đột ngột. Hãy kết nối lại; nếu vẫn lặp lại, xem nhật ký.';
 
   @override
-  String get errDnsttExited =>
-      'Đường hầm DNS dừng đột ngột. Hãy kết nối lại; nếu vẫn lặp lại, xem nhật ký.';
+  String get errDnsttExited => 'Đường hầm DNS dừng đột ngột. Hãy kết nối lại; nếu vẫn lặp lại, xem nhật ký.';
 
   @override
-  String get errEngineFatal =>
-      'Bộ máy kết nối dừng vì lỗi. Hãy kết nối lại; nếu vẫn lặp lại, xem nhật ký.';
+  String get errEngineFatal => 'Bộ máy kết nối dừng vì lỗi. Hãy kết nối lại; nếu vẫn lặp lại, xem nhật ký.';
 
   @override
-  String get errPanic =>
-      'Đã có lỗi bên trong Wardkeep và kết nối bị dừng. Chi tiết có trong nhật ký.';
+  String get errPanic => 'Đã có lỗi bên trong Wardkeep và kết nối bị dừng. Chi tiết có trong nhật ký.';
 
   @override
-  String get errTorStreamFailed =>
-      'Tor không mở được kết nối tới trang đó qua mạng Tor.';
+  String get errTorStreamFailed => 'Tor không mở được kết nối tới trang đó qua mạng Tor.';
 
   @override
   String aboutVersion(String version) {
@@ -2281,8 +2200,7 @@ class AppLocalizationsVi extends AppLocalizations {
       '\"Hiện địa chỉ và quốc gia thoát\" (bật trừ khi bạn tắt): Cloudflare (1.1.1.1) hoặc api.country.is, thấy địa chỉ bạn kết nối từ đó: của bạn khi chưa kết nối, của máy chủ khi đã kết nối.';
 
   @override
-  String get privacyAutoDns =>
-      'DNS: tên miền được phân giải bởi máy chủ DNS bạn chọn (mặc định là Cloudflare).';
+  String get privacyAutoDns => 'DNS: tên miền được phân giải bởi máy chủ DNS bạn chọn (mặc định là Cloudflare).';
 
   @override
   String get privacyAskTitle => 'Chỉ khi bạn yêu cầu';
@@ -2296,8 +2214,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cơ sở dữ liệu quốc gia ngoại tuyến (từ jsDelivr hoặc unpkg) và danh sách địa chỉ của các quốc gia bạn cho đi ngoài VPN (từ ipdeny.com hoặc jsDelivr).';
 
   @override
-  String get privacyAskNord =>
-      'Danh sách máy chủ NordVPN, nếu bạn thêm tài khoản NordVPN.';
+  String get privacyAskNord => 'Danh sách máy chủ NordVPN, nếu bạn thêm tài khoản NordVPN.';
 
   @override
   String get privacyAskTor => 'Thư mục và các relay của Tor, khi bạn dùng Tor.';
@@ -2323,8 +2240,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Máy ảnh: chỉ khi bạn quét mã QR. Hình ảnh không bao giờ rời thiết bị, và không dùng dịch vụ nào của Google.';
 
   @override
-  String get privacyPermApps =>
-      'Danh sách ứng dụng đã cài: chỉ để chọn ứng dụng cho chia tách đường hầm.';
+  String get privacyPermApps => 'Danh sách ứng dụng đã cài: chỉ để chọn ứng dụng cho chia tách đường hầm.';
 
   @override
   String get privacyChangesTitle => 'Thay đổi và liên hệ';
@@ -2402,8 +2318,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importSubscriptionTitle => 'Thêm gói đăng ký';
 
   @override
-  String get importSubscriptionHint =>
-      'Một URL giữ danh sách máy chủ luôn cập nhật';
+  String get importSubscriptionHint => 'Một URL giữ danh sách máy chủ luôn cập nhật';
 
   @override
   String get importTorHint => 'Mạng Tor, trực tiếp hoặc qua cầu nối';
@@ -2421,12 +2336,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importFormatsLinks => 'Liên kết chia sẻ';
 
   @override
-  String get importFormatsSubscriptions =>
-      'URL đăng ký (danh sách liên kết, dạng thường hoặc base64)';
+  String get importFormatsSubscriptions => 'URL đăng ký (danh sách liên kết, dạng thường hoặc base64)';
 
   @override
-  String get importFormatsConfigs =>
-      'Cấu hình Xray, sing-box, Clash và SIP008 (JSON hoặc YAML)';
+  String get importFormatsConfigs => 'Cấu hình Xray, sing-box, Clash và SIP008 (JSON hoặc YAML)';
 
   @override
   String get importFormatsWireGuard => 'Tệp .conf của WireGuard và AmneziaWG';
@@ -2449,8 +2362,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Máy chủ rVPN từ chối bắt tay: mã QR có thể đã cũ (máy chủ đã được thay khóa); hãy xin mã mới';
 
   @override
-  String get errRvpnUpgrade =>
-      'Máy chủ rVPN không mở đường hầm: đường dẫn trong địa chỉ sai hoặc có proxy chặn giữa';
+  String get errRvpnUpgrade => 'Máy chủ rVPN không mở đường hầm: đường dẫn trong địa chỉ sai hoặc có proxy chặn giữa';
 
   @override
   String get errRvpnExited => 'Trình khách rVPN dừng đột ngột';
@@ -2466,19 +2378,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get flFallbackServers => 'Máy chủ dự phòng';
 
   @override
-  String get hpRvpnPath =>
-      'Đường dẫn WebSocket bí mật của máy chủ, ví dụ /api/v1/ws';
+  String get hpRvpnPath => 'Đường dẫn WebSocket bí mật của máy chủ, ví dụ /api/v1/ws';
 
   @override
   String get hpRvpnBundle => 'Nội dung tệp prekey-bundle.json của máy chủ';
 
   @override
-  String get hpRvpnAlt =>
-      'Các tên khác của cùng máy chủ, được thử lần lượt khi tên đầu tiên không trả lời';
+  String get hpRvpnAlt => 'Các tên khác của cùng máy chủ, được thử lần lượt khi tên đầu tiên không trả lời';
 
   @override
-  String get errRvpnDesktopTun =>
-      'rVPN chạy ở chế độ proxy trên máy tính (và ở chế độ VPN trên Android)';
+  String get errRvpnDesktopTun => 'rVPN chạy ở chế độ proxy trên máy tính (và ở chế độ VPN trên Android)';
 
   @override
   String get wnSshNoHostKey =>

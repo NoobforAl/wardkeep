@@ -154,8 +154,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hopYou => 'You';
 
   @override
-  String get hopYouNote =>
-      'This is where you really are. Your traffic starts here.';
+  String get hopYouNote => 'This is where you really are. Your traffic starts here.';
 
   @override
   String get hopServer => 'Server';
@@ -169,20 +168,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your first hop. A bridge hides from your network that you use Tor. It knows who you are, but not where you go.';
 
   @override
-  String get hopEntryNote =>
-      'The first relay. It knows your address, but not what you visit.';
+  String get hopEntryNote => 'The first relay. It knows your address, but not what you visit.';
 
   @override
   String get hopRelayNote =>
       'The middle relay. It knows neither who you are nor what you visit; it only passes traffic along.';
 
   @override
-  String get hopExitNote =>
-      'The last relay. It sees where you go, but not who you are, and websites see its address.';
+  String get hopExitNote => 'The last relay. It sees where you go, but not who you are, and websites see its address.';
 
   @override
-  String get hopHiddenNote =>
-      'The bridge\'s location is hidden by its transport, so it cannot be shown on the map.';
+  String get hopHiddenNote => 'The bridge\'s location is hidden by its transport, so it cannot be shown on the map.';
 
   @override
   String get hopTransport => 'Transport';
@@ -229,8 +225,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get groupEmptyHint =>
-      'No servers yet. Open a server\'s menu and choose Move to group.';
+  String get groupEmptyHint => 'No servers yet. Open a server\'s menu and choose Move to group.';
 
   @override
   String get menuShareGroupFile => 'Save as text file';
@@ -310,28 +305,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'the server\'s certificate has expired or is not valid yet (also check this phone\'s date and time)';
 
   @override
-  String get errCertUntrusted =>
-      'the server\'s certificate is not signed by a trusted authority';
+  String get errCertUntrusted => 'the server\'s certificate is not signed by a trusted authority';
 
   @override
-  String get errCertName =>
-      'the server\'s certificate is for a different name than the one you connect to';
+  String get errCertName => 'the server\'s certificate is for a different name than the one you connect to';
 
   @override
-  String get errTlsKeys =>
-      'the shared key (tls-auth or tls-crypt) does not match the server\'s';
+  String get errTlsKeys => 'the shared key (tls-auth or tls-crypt) does not match the server\'s';
 
   @override
-  String get errReality =>
-      'the server rejected the Reality handshake (check the public key, short ID and server name)';
+  String get errReality => 'the server rejected the Reality handshake (check the public key, short ID and server name)';
 
   @override
   String get errNoHandshake =>
       'the server did not answer the handshake (check the keys, the endpoint and that its UDP port is open)';
 
   @override
-  String get errUdpBlocked =>
-      'the server did not answer over UDP; this network may block it, try a TCP-based server';
+  String get errUdpBlocked => 'the server did not answer over UDP; this network may block it, try a TCP-based server';
 
   @override
   String get errPortInUse => 'the local port is already used by another app';
@@ -345,12 +335,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tor did not finish connecting in time. The bridge may be blocked or overloaded; try another bridge type (Snowflake or obfs4)';
 
   @override
-  String get errTorBadBridge =>
-      'a Tor bridge line is not valid (it needs a transport, address and fingerprint)';
+  String get errTorBadBridge => 'a Tor bridge line is not valid (it needs a transport, address and fingerprint)';
 
   @override
-  String get errTorMeek =>
-      'meek bridges are not supported any more; choose Snowflake or obfs4 in the profile';
+  String get errTorMeek => 'meek bridges are not supported any more; choose Snowflake or obfs4 in the profile';
 
   @override
   String get errTorMissing => 'this build does not include the Tor client';
@@ -485,8 +473,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addServerTitle => 'Add a server';
 
   @override
-  String get addServerIntro =>
-      'Pick a protocol. A link or QR is quicker: use Import.';
+  String get addServerIntro => 'Pick a protocol. A link or QR is quicker: use Import.';
 
   @override
   String newServerTitle(String label) {
@@ -567,8 +554,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareCopied => 'Link copied';
 
   @override
-  String get shareWarning =>
-      'Contains the server\'s password or key. Share with care.';
+  String get shareWarning => 'Contains the server\'s password or key. Share with care.';
 
   @override
   String shareFailed(String reason) {
@@ -582,22 +568,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obTitle1 => 'Private and simple';
 
   @override
-  String get obText1 =>
-      'One calm screen for VPN, proxy and Tor. Pick a place, press Connect.';
+  String get obText1 => 'One calm screen for VPN, proxy and Tor. Pick a place, press Connect.';
 
   @override
   String get obTitle2 => 'Add your servers';
 
   @override
-  String get obText2 =>
-      'Import a link, QR code, config file or subscription. Or add a server by hand.';
+  String get obText2 => 'Import a link, QR code, config file or subscription. Or add a server by hand.';
 
   @override
   String get obTitle3Android => 'Android will ask once';
 
   @override
-  String get obText3Android =>
-      'Android will ask to allow a VPN connection. Accept it to be protected.';
+  String get obText3Android => 'Android will ask to allow a VPN connection. Accept it to be protected.';
 
   @override
   String get obTitle3Desktop => 'Ready when you are';
@@ -800,8 +783,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bypassLan => 'Bypass local network';
 
   @override
-  String get bypassLanHint =>
-      'Reach local devices directly (192.168.x.x, 10.x.x.x)';
+  String get bypassLanHint => 'Reach local devices directly (192.168.x.x, 10.x.x.x)';
 
   @override
   String get bypassListsHint => 'Websites and addresses that skip the VPN';
@@ -821,12 +803,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alwaysOnTitle => 'Always-on VPN and kill switch';
 
   @override
-  String get alwaysOnHint =>
-      'Reconnect at boot and block leaks. Set in Android\'s VPN settings.';
+  String get alwaysOnHint => 'Reconnect at boot and block leaks. Set in Android\'s VPN settings.';
 
   @override
-  String get openVpnSettingsFallback =>
-      'Settings → Network → VPN → gear next to Wardkeep';
+  String get openVpnSettingsFallback => 'Settings → Network → VPN → gear next to Wardkeep';
 
   @override
   String get splitTunneling => 'Split tunneling';
@@ -860,8 +840,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remoteDns => 'Remote DNS';
 
   @override
-  String get remoteDnsHelp =>
-      'DNS used through the tunnel, e.g. https://1.1.1.1/dns-query or tls://1.1.1.1';
+  String get remoteDnsHelp => 'DNS used through the tunnel, e.g. https://1.1.1.1/dns-query or tls://1.1.1.1';
 
   @override
   String get settingsApp => 'App';
@@ -982,8 +961,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesEmptyHint => 'No profiles. Tap Import to add one.';
 
   @override
-  String get profilesDragHint =>
-      'Hold and drag to reorder. Failover follows this order.';
+  String get profilesDragHint => 'Hold and drag to reorder. Failover follows this order.';
 
   @override
   String get myProfiles => 'My profiles';
@@ -1064,8 +1042,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importTitle => 'Import config';
 
   @override
-  String get importDescription =>
-      'Paste a link, config or subscription — or open a file or scan a QR code.';
+  String get importDescription => 'Paste a link, config or subscription — or open a file or scan a QR code.';
 
   @override
   String get importScanQr => 'Scan QR';
@@ -1131,15 +1108,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subUrlLabel => 'Subscription URL';
 
   @override
-  String get subUrlHint =>
-      'https://provider.example/sub/… or nordvpn://<token>';
+  String get subUrlHint => 'https://provider.example/sub/… or nordvpn://<token>';
 
   @override
   String get subNameLabel => 'Name (optional)';
 
   @override
-  String get subNameHelp =>
-      'Defaults to the provider\'s title or the host name';
+  String get subNameHelp => 'Defaults to the provider\'s title or the host name';
 
   @override
   String get subAuthLabel => 'Authentication';
@@ -1193,8 +1168,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subViaTunnel => 'Always through the VPN (connect first)';
 
   @override
-  String get subErrUrl =>
-      'Enter an http(s) subscription URL (or nordvpn://<access token>)';
+  String get subErrUrl => 'Enter an http(s) subscription URL (or nordvpn://<access token>)';
 
   @override
   String get subErrHeader => 'Enter the header name';
@@ -1388,15 +1362,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flSignaturePacket => 'I1 (signature packet)';
 
   @override
-  String get hpAuthorizedKeys =>
-      'authorized_keys format; empty accepts any key';
+  String get hpAuthorizedKeys => 'authorized_keys format; empty accepts any key';
 
   @override
   String get hpDefaultsToServer => 'Defaults to the server address';
 
   @override
-  String get hpTorBridges =>
-      'Empty connects to Tor directly, or uses the bridge lines below';
+  String get hpTorBridges => 'Empty connects to Tor directly, or uses the bridge lines below';
 
   @override
   String get hpExampleAddress => 'For example 10.8.0.2/32';
@@ -1411,34 +1383,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hpNeededReality => 'Needed when Security is reality';
 
   @override
-  String get hpOnlySelfSigned =>
-      'Only for servers with a self-signed certificate you cannot pin';
+  String get hpOnlySelfSigned => 'Only for servers with a self-signed certificate you cannot pin';
 
   @override
-  String get hpHysteriaObfs =>
-      'salamander for Hysteria 2; the obfuscation password for Hysteria 1';
+  String get hpHysteriaObfs => 'salamander for Hysteria 2; the obfuscation password for Hysteria 1';
 
   @override
-  String get hpTrustCert =>
-      'Trust this certificate instead of the system\'s authorities';
+  String get hpTrustCert => 'Trust this certificate instead of the system\'s authorities';
 
   @override
   String get hpWhichBrowser => 'Which browser\'s TLS handshake to imitate';
 
   @override
-  String get hpWarpReserved =>
-      'Three numbers, as WARP configurations list them';
+  String get hpWarpReserved => 'Three numbers, as WARP configurations list them';
 
   @override
-  String get hpOneBridgePerLine =>
-      'One bridge per line, as in a torrc without \"Bridge \"';
+  String get hpOneBridgePerLine => 'One bridge per line, as in a torrc without \"Bridge \"';
 
   @override
   String get exitTitle => 'Show exit address and country';
 
   @override
-  String get exitHint =>
-      'Ask Cloudflare (1.1.1.1) / api.country.is for your IP and country, also when not connected.';
+  String get exitHint => 'Ask Cloudflare (1.1.1.1) / api.country.is for your IP and country, also when not connected.';
 
   @override
   String exitIpLabel(String ip) {
@@ -1479,16 +1445,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get formReservedBytes =>
-      'Reserved bytes must be numbers from 0 to 255';
+  String get formReservedBytes => 'Reserved bytes must be numbers from 0 to 255';
 
   @override
-  String get formRealityKeyRequired =>
-      'The Reality public key is required when Security is Reality';
+  String get formRealityKeyRequired => 'The Reality public key is required when Security is Reality';
 
   @override
-  String get importUnsupported =>
-      'This is not a server link, subscription or config that Wardkeep can read';
+  String get importUnsupported => 'This is not a server link, subscription or config that Wardkeep can read';
 
   @override
   String importUnsupportedScheme(String scheme) {
@@ -1500,8 +1463,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is an Xray server config. Import it on the server (wardkeep-server import xray), not as a client profile';
 
   @override
-  String get subAuthFailed =>
-      'The subscription rejected the sign-in. Check the username, password or token';
+  String get subAuthFailed => 'The subscription rejected the sign-in. Check the username, password or token';
 
   @override
   String subHttp(String status) {
@@ -1524,8 +1486,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bypassIssueBadName => 'not a valid name';
 
   @override
-  String get bypassIssueGeo =>
-      'geo lists are not supported; list the domains or ranges';
+  String get bypassIssueGeo => 'geo lists are not supported; list the domains or ranges';
 
   @override
   String get bypassIssueBadEntry => 'not a domain, address or range';
@@ -1586,12 +1547,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The file is not text that Wardkeep can read (it looks binary, or it is in an unknown encoding). Use a UTF-8 or UTF-16 text file.';
 
   @override
-  String get importFileNoPermission =>
-      'Wardkeep is not allowed to read this file.';
+  String get importFileNoPermission => 'Wardkeep is not allowed to read this file.';
 
   @override
-  String get importFileMissing =>
-      'The file was not found. It may have been moved or deleted.';
+  String get importFileMissing => 'The file was not found. It may have been moved or deleted.';
 
   @override
   String get importDetails => 'Details';
@@ -1759,15 +1718,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bypassCountriesFailed => 'Could not download. Tap to try again.';
 
   @override
-  String get bypassCountriesYourServer =>
-      'Your selected server is here: its traffic would skip the VPN too.';
+  String get bypassCountriesYourServer => 'Your selected server is here: its traffic would skip the VPN too.';
 
   @override
   String get ipv6Title => 'IPv6';
 
   @override
-  String get ipv6Hint =>
-      'Off: only IPv4 is used; IPv6 connections are refused, not sent around the VPN.';
+  String get ipv6Hint => 'Off: only IPv4 is used; IPv6 connections are refused, not sent around the VPN.';
 
   @override
   String get mtuTitle => 'MTU';
@@ -1828,12 +1785,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dnsAnonymized => 'Anonymized DNSCrypt';
 
   @override
-  String get dnsAnonymizedHint =>
-      'Queries go through a relay, so the resolver never sees where they come from';
+  String get dnsAnonymizedHint => 'Queries go through a relay, so the resolver never sees where they come from';
 
   @override
-  String get dnsAnonymizedNeedsDnscrypt =>
-      'Choose a DNSCrypt resolver to use this';
+  String get dnsAnonymizedNeedsDnscrypt => 'Choose a DNSCrypt resolver to use this';
 
   @override
   String get dnsRelay => 'Relay';
@@ -1845,12 +1800,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dnsRelayAutomatic => 'Automatic (another operator)';
 
   @override
-  String get dnsErrAddress =>
-      'Use an address that starts with https://, tls://, tcp:// or udp://, or an sdns:// stamp';
+  String get dnsErrAddress => 'Use an address that starts with https://, tls://, tcp:// or udp://, or an sdns:// stamp';
 
   @override
-  String get dnsErrDamaged =>
-      'This stamp is damaged or cut short. Copy it again.';
+  String get dnsErrDamaged => 'This stamp is damaged or cut short. Copy it again.';
 
   @override
   String get dnsErrUnsupported => 'This kind of stamp is not supported';
@@ -1864,8 +1817,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dnsLimits =>
-      'This protects the names you look up. It does not hide which sites you then connect to.';
+  String get dnsLimits => 'This protects the names you look up. It does not hide which sites you then connect to.';
 
   @override
   String get dnsAnonymizedShort => 'anonymized';
@@ -1889,16 +1841,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flTempDevice => 'Temporary device';
 
   @override
-  String get hpAuthKey =>
-      'A pre-authorized key from the Tailscale admin page, or made by headscale preauthkeys create';
+  String get hpAuthKey => 'A pre-authorized key from the Tailscale admin page, or made by headscale preauthkeys create';
 
   @override
-  String get hpControlServer =>
-      'Empty uses Tailscale; for Headscale, its address such as https://hs.example.com';
+  String get hpControlServer => 'Empty uses Tailscale; for Headscale, its address such as https://hs.example.com';
 
   @override
-  String get hpDeviceName =>
-      'The name this device has in the network; empty uses the device\'s own';
+  String get hpDeviceName => 'The name this device has in the network; empty uses the device\'s own';
 
   @override
   String get hpExitDevice =>
@@ -1911,8 +1860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesTitle => 'My devices';
 
   @override
-  String get devicesNotConnected =>
-      'Connect a Tailscale or Headscale profile to see your devices.';
+  String get devicesNotConnected => 'Connect a Tailscale or Headscale profile to see your devices.';
 
   @override
   String get devicesJoining => 'Joining the network…';
@@ -1948,8 +1896,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceIsExit => 'Exit in use';
 
   @override
-  String get devicesExitHint =>
-      'Use one of your devices as the exit: all your traffic leaves from its connection.';
+  String get devicesExitHint => 'Use one of your devices as the exit: all your traffic leaves from its connection.';
 
   @override
   String get deviceCopyName => 'Copy name';
@@ -1969,8 +1916,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server\'s certificate is not checked. Anyone on the path can read or change your traffic.';
 
   @override
-  String get wnNoTls =>
-      'Traffic is not wrapped in TLS. It is easy to recognise and may be read on the way.';
+  String get wnNoTls => 'Traffic is not wrapped in TLS. It is easy to recognise and may be read on the way.';
 
   @override
   String get wnVmessLegacy =>
@@ -1981,12 +1927,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Without a plugin such as shadow-tls the traffic looks like random bytes, and some networks block that pattern.';
 
   @override
-  String get wnHysteria1 =>
-      'Hysteria 1 is deprecated. Use Hysteria 2 when the server supports it.';
+  String get wnHysteria1 => 'Hysteria 1 is deprecated. Use Hysteria 2 when the server supports it.';
 
   @override
-  String get wnDpiVisible =>
-      'This protocol is easy to identify and is often blocked on strict networks.';
+  String get wnDpiVisible => 'This protocol is easy to identify and is often blocked on strict networks.';
 
   @override
   String get wnSshVisible => 'SSH tunnels are easy to identify.';
@@ -1996,28 +1940,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Slow (usually well under 1 Mbit/s) and TCP only. It sends many DNS queries that the network can see. Use it when nothing else works.';
 
   @override
-  String get wnDnsttOpen =>
-      'No username or password: anyone with this link can use the server.';
+  String get wnDnsttOpen => 'No username or password: anyone with this link can use the server.';
 
   @override
-  String get wnMuxLossy =>
-      'Multiplexing puts many connections on one. A bad link can slow all of them.';
+  String get wnMuxLossy => 'Multiplexing puts many connections on one. A bad link can slow all of them.';
 
   @override
   String get wnFragmentSide =>
       'Fragmenting the handshake helps against some filters, may break on others, and adds delay.';
 
   @override
-  String get wnEchServer =>
-      'Needs a server that supports ECH. Otherwise the connection fails.';
+  String get wnEchServer => 'Needs a server that supports ECH. Otherwise the connection fails.';
 
   @override
   String get wnWgChain =>
       'WireGuard inside a proxy: if the proxy is slow, the tunnel can stall. The proxy must carry UDP.';
 
   @override
-  String get wnSubUnsigned =>
-      'This list is not signed, so a changed list cannot be detected.';
+  String get wnSubUnsigned => 'This list is not signed, so a changed list cannot be detected.';
 
   @override
   String get choiceOff => 'Off';
@@ -2038,8 +1978,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flMuxMaxStreams => 'Most streams per connection';
 
   @override
-  String get hpMultiplexing =>
-      'Many connections over one; the server must allow it. Not with the VLESS flow';
+  String get hpMultiplexing => 'Many connections over one; the server must allow it. Not with the VLESS flow';
 
   @override
   String get hpMuxMaxStreams => 'Instead of the two above';
@@ -2060,8 +1999,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flEchQueryName => 'ECH lookup name';
 
   @override
-  String get hpTlsFragment =>
-      'Splits the first packet so a filter cannot read the server name';
+  String get hpTlsFragment => 'Splits the first packet so a filter cannot read the server name';
 
   @override
   String get hpTlsRecordFragment => 'Splits the records instead of the packets';
@@ -2079,8 +2017,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flWgVia => 'Through a proxy (share link)';
 
   @override
-  String get hpWgVia =>
-      'Carries WireGuard inside this proxy, for networks that block UDP. The proxy must pass UDP';
+  String get hpWgVia => 'Carries WireGuard inside this proxy, for networks that block UDP. The proxy must pass UDP';
 
   @override
   String get subSigned => 'Signed';
@@ -2089,22 +2026,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subKeyLabel => 'Signing key (optional)';
 
   @override
-  String get subKeyHelp =>
-      'The provider\'s public key. Without a valid signature made with it, an answer is refused';
+  String get subKeyHelp => 'The provider\'s public key. Without a valid signature made with it, an answer is refused';
 
   @override
   String get subBackupLabel => 'Backup addresses (optional)';
 
   @override
-  String get subBackupHelp =>
-      'One per line. Tried in order when the first cannot be reached';
+  String get subBackupHelp => 'One per line. Tried in order when the first cannot be reached';
 
   @override
   String get subErrKey => 'The signing key is not a valid public key';
 
   @override
-  String get subUnsigned =>
-      'The subscription is not signed, but a signing key is set, so it was refused';
+  String get subUnsigned => 'The subscription is not signed, but a signing key is set, so it was refused';
 
   @override
   String get subBadSignature =>
@@ -2124,19 +2058,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flResolvers => 'Resolvers';
 
   @override
-  String get hpTunnelDomain =>
-      'The zone you delegated to the tunnel server, such as t.example.com';
+  String get hpTunnelDomain => 'The zone you delegated to the tunnel server, such as t.example.com';
 
   @override
   String get hpServerKey => '64 hexadecimal digits; the server prints it';
 
   @override
-  String get hpResolvers =>
-      'Tried in order: udp://IP:port, tls://host:port or https://host/path';
+  String get hpResolvers => 'Tried in order: udp://IP:port, tls://host:port or https://host/path';
 
   @override
-  String get hpTunnelLogin =>
-      'The login of the server\'s SOCKS5 upstream; empty if it has none';
+  String get hpTunnelLogin => 'The login of the server\'s SOCKS5 upstream; empty if it has none';
 
   @override
   String get scanFind => 'Find working resolvers';
@@ -2150,16 +2081,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get scanNone =>
-      'No resolver worked. Check the domain and the key, and that the server is running.';
+  String get scanNone => 'No resolver worked. Check the domain and the key, and that the server is running.';
 
   @override
-  String get scanConnected =>
-      'Disconnect first: the scan has to use the network directly, not through the VPN.';
+  String get scanConnected => 'Disconnect first: the scan has to use the network directly, not through the VPN.';
 
   @override
-  String get scanNeedsFields =>
-      'Fill in the tunnel domain and the server key first.';
+  String get scanNeedsFields => 'Fill in the tunnel domain and the server key first.';
 
   @override
   String get settingsLogging => 'Logs and errors';
@@ -2229,8 +2157,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get errTorExited =>
-      'Tor stopped unexpectedly. Connect again; if it keeps happening, look at the logs.';
+  String get errTorExited => 'Tor stopped unexpectedly. Connect again; if it keeps happening, look at the logs.';
 
   @override
   String get errDnsttExited =>
@@ -2245,8 +2172,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Something went wrong inside Wardkeep and the connection was stopped. The logs have the details.';
 
   @override
-  String get errTorStreamFailed =>
-      'Tor could not open a connection to that site through the Tor network.';
+  String get errTorStreamFailed => 'Tor could not open a connection to that site through the Tor network.';
 
   @override
   String aboutVersion(String version) {
@@ -2293,23 +2219,20 @@ class AppLocalizationsEn extends AppLocalizations {
       '\"Show exit address and country\" (on unless you turn it off): Cloudflare (1.1.1.1) or api.country.is, which see the address you connect from: your own when not connected, the server\'s when connected.';
 
   @override
-  String get privacyAutoDns =>
-      'DNS: names are resolved by the DNS server you choose (Cloudflare by default).';
+  String get privacyAutoDns => 'DNS: names are resolved by the DNS server you choose (Cloudflare by default).';
 
   @override
   String get privacyAskTitle => 'Only when you ask';
 
   @override
-  String get privacyAskSubs =>
-      'Subscriptions you add, refreshed from their address (by default once a day).';
+  String get privacyAskSubs => 'Subscriptions you add, refreshed from their address (by default once a day).';
 
   @override
   String get privacyAskIpdb =>
       'The offline country database (from jsDelivr or unpkg) and the address lists of countries you bypass (from ipdeny.com or jsDelivr).';
 
   @override
-  String get privacyAskNord =>
-      'NordVPN\'s server list, if you add a NordVPN account.';
+  String get privacyAskNord => 'NordVPN\'s server list, if you add a NordVPN account.';
 
   @override
   String get privacyAskTor => 'Tor\'s directory and relays, when you use Tor.';
@@ -2328,16 +2251,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPermVpn => 'VPN: to route your traffic.';
 
   @override
-  String get privacyPermNotify =>
-      'Notifications: to show the connection and errors.';
+  String get privacyPermNotify => 'Notifications: to show the connection and errors.';
 
   @override
   String get privacyPermCamera =>
       'Camera: only while you scan a QR code. The image never leaves the device, and no Google service is used.';
 
   @override
-  String get privacyPermApps =>
-      'The list of installed apps: only to choose apps for split tunneling.';
+  String get privacyPermApps => 'The list of installed apps: only to choose apps for split tunneling.';
 
   @override
   String get privacyChangesTitle => 'Changes and contact';
@@ -2415,8 +2336,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importSubscriptionTitle => 'Add subscription';
 
   @override
-  String get importSubscriptionHint =>
-      'A URL that keeps a list of servers up to date';
+  String get importSubscriptionHint => 'A URL that keeps a list of servers up to date';
 
   @override
   String get importTorHint => 'The Tor network, directly or through a bridge';
@@ -2434,12 +2354,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importFormatsLinks => 'Share links';
 
   @override
-  String get importFormatsSubscriptions =>
-      'Subscription URLs (a list of links, plain or base64)';
+  String get importFormatsSubscriptions => 'Subscription URLs (a list of links, plain or base64)';
 
   @override
-  String get importFormatsConfigs =>
-      'Xray, sing-box, Clash and SIP008 configs (JSON or YAML)';
+  String get importFormatsConfigs => 'Xray, sing-box, Clash and SIP008 configs (JSON or YAML)';
 
   @override
   String get importFormatsWireGuard => 'WireGuard and AmneziaWG .conf files';
@@ -2455,8 +2373,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is an rVPN server key (prekey-bundle.json) without the server address. Scan the rVPN QR code or paste the rvpn:// link from rvpn.txt instead.';
 
   @override
-  String get errRvpnMissing =>
-      'The rVPN client (wardkeep-rvpn) is not installed';
+  String get errRvpnMissing => 'The rVPN client (wardkeep-rvpn) is not installed';
 
   @override
   String get errRvpnHandshake =>
@@ -2480,19 +2397,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flFallbackServers => 'Fallback servers';
 
   @override
-  String get hpRvpnPath =>
-      'The server\'s secret WebSocket path, such as /api/v1/ws';
+  String get hpRvpnPath => 'The server\'s secret WebSocket path, such as /api/v1/ws';
 
   @override
   String get hpRvpnBundle => 'The contents of the server\'s prekey-bundle.json';
 
   @override
-  String get hpRvpnAlt =>
-      'Other names of the same server, tried in order when the first does not answer';
+  String get hpRvpnAlt => 'Other names of the same server, tried in order when the first does not answer';
 
   @override
-  String get errRvpnDesktopTun =>
-      'rVPN works in proxy mode on a computer (and in VPN mode on Android)';
+  String get errRvpnDesktopTun => 'rVPN works in proxy mode on a computer (and in VPN mode on Android)';
 
   @override
   String get wnSshNoHostKey =>
@@ -2503,8 +2417,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The config does not check that the certificate belongs to a server. Another user of the same VPN could pose as the server.';
 
   @override
-  String get wnNoEncryption =>
-      'This profile does not encrypt. Anyone on the path can read and change your traffic.';
+  String get wnNoEncryption => 'This profile does not encrypt. Anyone on the path can read and change your traffic.';
 
   @override
   String get subInsecureRedirect =>

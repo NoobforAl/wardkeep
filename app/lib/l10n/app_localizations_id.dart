@@ -154,8 +154,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get hopYou => 'Anda';
 
   @override
-  String get hopYouNote =>
-      'Di sinilah Anda sebenarnya berada. Lalu lintas Anda dimulai dari sini.';
+  String get hopYouNote => 'Di sinilah Anda sebenarnya berada. Lalu lintas Anda dimulai dari sini.';
 
   @override
   String get hopServer => 'Server';
@@ -169,8 +168,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Lompatan pertama Anda. Jembatan menyembunyikan dari jaringan Anda bahwa Anda memakai Tor. Ia tahu siapa Anda, tetapi tidak tahu ke mana Anda pergi.';
 
   @override
-  String get hopEntryNote =>
-      'Relai pertama. Ia tahu alamat Anda, tetapi tidak tahu apa yang Anda kunjungi.';
+  String get hopEntryNote => 'Relai pertama. Ia tahu alamat Anda, tetapi tidak tahu apa yang Anda kunjungi.';
 
   @override
   String get hopRelayNote =>
@@ -181,8 +179,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Relai terakhir. Ia melihat ke mana Anda pergi, tetapi tidak tahu siapa Anda, dan situs web melihat alamatnya.';
 
   @override
-  String get hopHiddenNote =>
-      'Lokasi jembatan disembunyikan oleh transportnya, jadi tidak bisa ditampilkan di peta.';
+  String get hopHiddenNote => 'Lokasi jembatan disembunyikan oleh transportnya, jadi tidak bisa ditampilkan di peta.';
 
   @override
   String get hopTransport => 'Transport';
@@ -229,8 +226,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get groupEmptyHint =>
-      'Belum ada server. Buka menu server dan pilih Pindahkan ke grup.';
+  String get groupEmptyHint => 'Belum ada server. Buka menu server dan pilih Pindahkan ke grup.';
 
   @override
   String get menuShareGroupFile => 'Simpan sebagai file teks';
@@ -249,8 +245,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get groupNothingToShare =>
-      'Tidak ada server ini yang punya tautan berbagi.';
+  String get groupNothingToShare => 'Tidak ada server ini yang punya tautan berbagi.';
 
   @override
   String groupSkipped(String servers) {
@@ -311,20 +306,16 @@ class AppLocalizationsId extends AppLocalizations {
       'sertifikat server sudah kedaluwarsa atau belum berlaku (periksa juga tanggal dan jam ponsel ini)';
 
   @override
-  String get errCertUntrusted =>
-      'sertifikat server tidak ditandatangani oleh otoritas tepercaya';
+  String get errCertUntrusted => 'sertifikat server tidak ditandatangani oleh otoritas tepercaya';
 
   @override
-  String get errCertName =>
-      'sertifikat server dibuat untuk nama yang berbeda dari nama tujuan koneksi';
+  String get errCertName => 'sertifikat server dibuat untuk nama yang berbeda dari nama tujuan koneksi';
 
   @override
-  String get errTlsKeys =>
-      'kunci bersama (tls-auth atau tls-crypt) tidak cocok dengan milik server';
+  String get errTlsKeys => 'kunci bersama (tls-auth atau tls-crypt) tidak cocok dengan milik server';
 
   @override
-  String get errReality =>
-      'server menolak handshake Reality (periksa kunci publik, short ID, dan nama server)';
+  String get errReality => 'server menolak handshake Reality (periksa kunci publik, short ID, dan nama server)';
 
   @override
   String get errNoHandshake =>
@@ -346,12 +337,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Tor tidak selesai terhubung tepat waktu. Bridge mungkin diblokir atau kelebihan beban; coba jenis bridge lain (Snowflake atau obfs4)';
 
   @override
-  String get errTorBadBridge =>
-      'ada baris bridge Tor yang tidak valid (perlu transport, alamat, dan sidik jari)';
+  String get errTorBadBridge => 'ada baris bridge Tor yang tidak valid (perlu transport, alamat, dan sidik jari)';
 
   @override
-  String get errTorMeek =>
-      'bridge meek tidak didukung lagi; pilih Snowflake atau obfs4 di profil';
+  String get errTorMeek => 'bridge meek tidak didukung lagi; pilih Snowflake atau obfs4 di profil';
 
   @override
   String get errTorMissing => 'build ini tidak menyertakan klien Tor';
@@ -430,8 +419,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get noServersYet => 'Belum ada server';
 
   @override
-  String get importHintShort =>
-      'Impor file konfigurasi, tautan, atau langganan.';
+  String get importHintShort => 'Impor file konfigurasi, tautan, atau langganan.';
 
   @override
   String get showServers => 'Tampilkan server';
@@ -486,8 +474,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get addServerTitle => 'Tambah server';
 
   @override
-  String get addServerIntro =>
-      'Pilih protokol. Tautan atau QR lebih cepat: gunakan Impor.';
+  String get addServerIntro => 'Pilih protokol. Tautan atau QR lebih cepat: gunakan Impor.';
 
   @override
   String newServerTitle(String label) {
@@ -568,8 +555,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareCopied => 'Tautan disalin';
 
   @override
-  String get shareWarning =>
-      'Berisi kata sandi atau kunci server. Bagikan dengan hati-hati.';
+  String get shareWarning => 'Berisi kata sandi atau kunci server. Bagikan dengan hati-hati.';
 
   @override
   String shareFailed(String reason) {
@@ -583,22 +569,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get obTitle1 => 'Privat dan sederhana';
 
   @override
-  String get obText1 =>
-      'Satu layar yang tenang untuk VPN, proxy, dan Tor. Pilih tempat, tekan Hubungkan.';
+  String get obText1 => 'Satu layar yang tenang untuk VPN, proxy, dan Tor. Pilih tempat, tekan Hubungkan.';
 
   @override
   String get obTitle2 => 'Tambahkan server Anda';
 
   @override
-  String get obText2 =>
-      'Impor tautan, kode QR, file konfigurasi, atau langganan. Atau tambah server secara manual.';
+  String get obText2 => 'Impor tautan, kode QR, file konfigurasi, atau langganan. Atau tambah server secara manual.';
 
   @override
   String get obTitle3Android => 'Android akan bertanya sekali';
 
   @override
-  String get obText3Android =>
-      'Android akan meminta izin koneksi VPN. Setujui agar terlindungi.';
+  String get obText3Android => 'Android akan meminta izin koneksi VPN. Setujui agar terlindungi.';
 
   @override
   String get obTitle3Desktop => 'Siap kapan pun Anda siap';
@@ -796,8 +779,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bypassLan => 'Lewati jaringan lokal';
 
   @override
-  String get bypassLanHint =>
-      'Jangkau perangkat lokal secara langsung (192.168.x.x, 10.x.x.x)';
+  String get bypassLanHint => 'Jangkau perangkat lokal secara langsung (192.168.x.x, 10.x.x.x)';
 
   @override
   String get bypassListsHint => 'Situs web dan alamat yang melewati VPN';
@@ -816,12 +798,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get alwaysOnTitle => 'VPN selalu aktif dan kill switch';
 
   @override
-  String get alwaysOnHint =>
-      'Terhubung ulang saat boot dan blokir kebocoran. Atur di pengaturan VPN Android.';
+  String get alwaysOnHint => 'Terhubung ulang saat boot dan blokir kebocoran. Atur di pengaturan VPN Android.';
 
   @override
-  String get openVpnSettingsFallback =>
-      'Pengaturan → Jaringan → VPN → ikon roda gigi di samping Wardkeep';
+  String get openVpnSettingsFallback => 'Pengaturan → Jaringan → VPN → ikon roda gigi di samping Wardkeep';
 
   @override
   String get splitTunneling => 'Split tunneling';
@@ -853,8 +833,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get remoteDns => 'DNS jarak jauh';
 
   @override
-  String get remoteDnsHelp =>
-      'DNS yang dipakai lewat terowongan, mis. https://1.1.1.1/dns-query atau tls://1.1.1.1';
+  String get remoteDnsHelp => 'DNS yang dipakai lewat terowongan, mis. https://1.1.1.1/dns-query atau tls://1.1.1.1';
 
   @override
   String get settingsApp => 'Aplikasi';
@@ -896,8 +875,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get splitHelpOffMode => 'Setiap aplikasi memakai VPN.';
 
   @override
-  String get splitHelpOnlyNone =>
-      'Tidak ada aplikasi dipilih: semua memakai VPN.';
+  String get splitHelpOnlyNone => 'Tidak ada aplikasi dipilih: semua memakai VPN.';
 
   @override
   String splitHelpOnly(int count) {
@@ -971,12 +949,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get testLatencyTooltip => 'Uji latensi';
 
   @override
-  String get profilesEmptyHint =>
-      'Tidak ada profil. Ketuk Impor untuk menambahkan.';
+  String get profilesEmptyHint => 'Tidak ada profil. Ketuk Impor untuk menambahkan.';
 
   @override
-  String get profilesDragHint =>
-      'Tahan dan seret untuk mengubah urutan. Failover mengikuti urutan ini.';
+  String get profilesDragHint => 'Tahan dan seret untuk mengubah urutan. Failover mengikuti urutan ini.';
 
   @override
   String get myProfiles => 'Profil saya';
@@ -1055,8 +1031,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get importTitle => 'Impor konfigurasi';
 
   @override
-  String get importDescription =>
-      'Tempel tautan, konfigurasi, atau langganan — atau buka file atau pindai kode QR.';
+  String get importDescription => 'Tempel tautan, konfigurasi, atau langganan — atau buka file atau pindai kode QR.';
 
   @override
   String get importScanQr => 'Pindai QR';
@@ -1121,8 +1096,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get subUrlLabel => 'URL langganan';
 
   @override
-  String get subUrlHint =>
-      'https://provider.example/sub/… atau nordvpn://<token>';
+  String get subUrlHint => 'https://provider.example/sub/… atau nordvpn://<token>';
 
   @override
   String get subNameLabel => 'Nama (opsional)';
@@ -1170,8 +1144,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get subDownloadLabel => 'Unduh';
 
   @override
-  String get subDownloadHelp =>
-      'Penyedia diblokir? VPN tetap bisa mengambilnya';
+  String get subDownloadHelp => 'Penyedia diblokir? VPN tetap bisa mengambilnya';
 
   @override
   String get subViaDirect => 'Langsung';
@@ -1183,8 +1156,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get subViaTunnel => 'Selalu lewat VPN (hubungkan dulu)';
 
   @override
-  String get subErrUrl =>
-      'Masukkan URL langganan http(s) (atau nordvpn://<access token>)';
+  String get subErrUrl => 'Masukkan URL langganan http(s) (atau nordvpn://<access token>)';
 
   @override
   String get subErrHeader => 'Masukkan nama header';
@@ -1377,15 +1349,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get flSignaturePacket => 'I1 (paket tanda tangan)';
 
   @override
-  String get hpAuthorizedKeys =>
-      'Format authorized_keys; kosong menerima kunci apa pun';
+  String get hpAuthorizedKeys => 'Format authorized_keys; kosong menerima kunci apa pun';
 
   @override
   String get hpDefaultsToServer => 'Default-nya alamat server';
 
   @override
-  String get hpTorBridges =>
-      'Kosong berarti terhubung ke Tor secara langsung, atau memakai baris bridge di bawah';
+  String get hpTorBridges => 'Kosong berarti terhubung ke Tor secara langsung, atau memakai baris bridge di bawah';
 
   @override
   String get hpExampleAddress => 'Contoh: 10.8.0.2/32';
@@ -1400,12 +1370,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get hpNeededReality => 'Diperlukan jika Keamanan adalah reality';
 
   @override
-  String get hpOnlySelfSigned =>
-      'Hanya untuk server dengan sertifikat self-signed yang tidak bisa Anda sematkan';
+  String get hpOnlySelfSigned => 'Hanya untuk server dengan sertifikat self-signed yang tidak bisa Anda sematkan';
 
   @override
-  String get hpHysteriaObfs =>
-      'salamander untuk Hysteria 2; kata sandi obfuskasi untuk Hysteria 1';
+  String get hpHysteriaObfs => 'salamander untuk Hysteria 2; kata sandi obfuskasi untuk Hysteria 1';
 
   @override
   String get hpTrustCert => 'Percayai sertifikat ini, bukan otoritas sistem';
@@ -1414,12 +1382,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get hpWhichBrowser => 'Handshake TLS peramban mana yang ditiru';
 
   @override
-  String get hpWarpReserved =>
-      'Tiga angka, seperti yang tercantum di konfigurasi WARP';
+  String get hpWarpReserved => 'Tiga angka, seperti yang tercantum di konfigurasi WARP';
 
   @override
-  String get hpOneBridgePerLine =>
-      'Satu bridge per baris, seperti di torrc tanpa \"Bridge \"';
+  String get hpOneBridgePerLine => 'Satu bridge per baris, seperti di torrc tanpa \"Bridge \"';
 
   @override
   String get exitTitle => 'Tampilkan alamat dan negara keluar';
@@ -1467,16 +1433,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get formReservedBytes =>
-      'Byte cadangan harus berupa angka 0 sampai 255';
+  String get formReservedBytes => 'Byte cadangan harus berupa angka 0 sampai 255';
 
   @override
-  String get formRealityKeyRequired =>
-      'Kunci publik Reality wajib diisi jika Keamanan adalah Reality';
+  String get formRealityKeyRequired => 'Kunci publik Reality wajib diisi jika Keamanan adalah Reality';
 
   @override
-  String get importUnsupported =>
-      'Ini bukan tautan server, langganan, atau konfigurasi yang dapat dibaca Wardkeep';
+  String get importUnsupported => 'Ini bukan tautan server, langganan, atau konfigurasi yang dapat dibaca Wardkeep';
 
   @override
   String importUnsupportedScheme(String scheme) {
@@ -1488,8 +1451,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Ini konfigurasi server Xray. Impor di server (wardkeep-server import xray), bukan sebagai profil klien';
 
   @override
-  String get subAuthFailed =>
-      'Langganan menolak login. Periksa nama pengguna, kata sandi, atau token';
+  String get subAuthFailed => 'Langganan menolak login. Periksa nama pengguna, kata sandi, atau token';
 
   @override
   String subHttp(String status) {
@@ -1512,8 +1474,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bypassIssueBadName => 'bukan nama yang valid';
 
   @override
-  String get bypassIssueGeo =>
-      'daftar geo tidak didukung; tulis domain atau rentangnya';
+  String get bypassIssueGeo => 'daftar geo tidak didukung; tulis domain atau rentangnya';
 
   @override
   String get bypassIssueBadEntry => 'bukan domain, alamat, atau rentang';
@@ -1574,12 +1535,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Berkas ini bukan teks yang dapat dibaca Wardkeep (tampaknya biner atau berenkode tidak dikenal). Gunakan berkas teks UTF-8 atau UTF-16.';
 
   @override
-  String get importFileNoPermission =>
-      'Wardkeep tidak diizinkan membaca berkas ini.';
+  String get importFileNoPermission => 'Wardkeep tidak diizinkan membaca berkas ini.';
 
   @override
-  String get importFileMissing =>
-      'Berkas tidak ditemukan. Mungkin sudah dipindahkan atau dihapus.';
+  String get importFileMissing => 'Berkas tidak ditemukan. Mungkin sudah dipindahkan atau dihapus.';
 
   @override
   String get importDetails => 'Detail';
@@ -1662,8 +1621,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get ipdbSource =>
-      'Data: registri internet regional dan pengumuman ASN (CC0), dari proyek ip-location-db.';
+  String get ipdbSource => 'Data: registri internet regional dan pengumuman ASN (CC0), dari proyek ip-location-db.';
 
   @override
   String get ipdbSubNone => 'Temukan negara tanpa bertanya ke situs web';
@@ -1744,19 +1702,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get bypassCountriesDownloading => 'Mengunduh…';
 
   @override
-  String get bypassCountriesFailed =>
-      'Tidak dapat mengunduh. Ketuk untuk mencoba lagi.';
+  String get bypassCountriesFailed => 'Tidak dapat mengunduh. Ketuk untuk mencoba lagi.';
 
   @override
-  String get bypassCountriesYourServer =>
-      'Server pilihan Anda ada di sini: lalu lintasnya juga melewati VPN.';
+  String get bypassCountriesYourServer => 'Server pilihan Anda ada di sini: lalu lintasnya juga melewati VPN.';
 
   @override
   String get ipv6Title => 'IPv6';
 
   @override
-  String get ipv6Hint =>
-      'Mati: hanya IPv4 yang dipakai; koneksi IPv6 ditolak, tidak dikirim di luar VPN.';
+  String get ipv6Hint => 'Mati: hanya IPv4 yang dipakai; koneksi IPv6 ditolak, tidak dikirim di luar VPN.';
 
   @override
   String get mtuTitle => 'MTU';
@@ -1817,12 +1772,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get dnsAnonymized => 'DNSCrypt anonim';
 
   @override
-  String get dnsAnonymizedHint =>
-      'Kueri melewati relay, jadi resolver tidak pernah melihat asalnya';
+  String get dnsAnonymizedHint => 'Kueri melewati relay, jadi resolver tidak pernah melihat asalnya';
 
   @override
-  String get dnsAnonymizedNeedsDnscrypt =>
-      'Pilih resolver DNSCrypt untuk memakai ini';
+  String get dnsAnonymizedNeedsDnscrypt => 'Pilih resolver DNSCrypt untuk memakai ini';
 
   @override
   String get dnsRelay => 'Relay';
@@ -1834,8 +1787,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dnsRelayAutomatic => 'Otomatis (operator lain)';
 
   @override
-  String get dnsErrAddress =>
-      'Gunakan alamat yang diawali https://, tls://, tcp:// atau udp://, atau stamp sdns://';
+  String get dnsErrAddress => 'Gunakan alamat yang diawali https://, tls://, tcp:// atau udp://, atau stamp sdns://';
 
   @override
   String get dnsErrDamaged => 'Stamp ini rusak atau terpotong. Salin ulang.';
@@ -1881,12 +1833,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Kunci pra-otorisasi dari halaman admin Tailscale, atau dibuat dengan headscale preauthkeys create';
 
   @override
-  String get hpControlServer =>
-      'Kosong memakai Tailscale; untuk Headscale, alamatnya, misalnya https://hs.example.com';
+  String get hpControlServer => 'Kosong memakai Tailscale; untuk Headscale, alamatnya, misalnya https://hs.example.com';
 
   @override
-  String get hpDeviceName =>
-      'Nama perangkat ini di jaringan; kosong memakai nama bawaan perangkat';
+  String get hpDeviceName => 'Nama perangkat ini di jaringan; kosong memakai nama bawaan perangkat';
 
   @override
   String get hpExitDevice =>
@@ -1899,15 +1849,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get devicesTitle => 'Perangkat saya';
 
   @override
-  String get devicesNotConnected =>
-      'Sambungkan profil Tailscale atau Headscale untuk melihat perangkat Anda.';
+  String get devicesNotConnected => 'Sambungkan profil Tailscale atau Headscale untuk melihat perangkat Anda.';
 
   @override
   String get devicesJoining => 'Bergabung ke jaringan…';
 
   @override
-  String get devicesLoginNeeded =>
-      'Jaringan tidak menerima kunci perangkat ini. Buat kunci baru dan ubah profilnya.';
+  String get devicesLoginNeeded => 'Jaringan tidak menerima kunci perangkat ini. Buat kunci baru dan ubah profilnya.';
 
   @override
   String get devicesEmpty => 'Belum ada perangkat lain di jaringan ini.';
@@ -1957,8 +1905,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Sertifikat server tidak diperiksa. Siapa pun di jalur dapat membaca atau mengubah lalu lintas Anda.';
 
   @override
-  String get wnNoTls =>
-      'Lalu lintas tidak dibungkus TLS. Mudah dikenali dan bisa dibaca di jalan.';
+  String get wnNoTls => 'Lalu lintas tidak dibungkus TLS. Mudah dikenali dan bisa dibaca di jalan.';
 
   @override
   String get wnVmessLegacy =>
@@ -1969,12 +1916,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Tanpa plugin seperti shadow-tls, lalu lintas tampak seperti byte acak, dan beberapa jaringan memblokir pola itu.';
 
   @override
-  String get wnHysteria1 =>
-      'Hysteria 1 sudah usang. Gunakan Hysteria 2 jika server mendukungnya.';
+  String get wnHysteria1 => 'Hysteria 1 sudah usang. Gunakan Hysteria 2 jika server mendukungnya.';
 
   @override
-  String get wnDpiVisible =>
-      'Protokol ini mudah dikenali dan sering diblokir di jaringan yang ketat.';
+  String get wnDpiVisible => 'Protokol ini mudah dikenali dan sering diblokir di jaringan yang ketat.';
 
   @override
   String get wnSshVisible => 'Terowongan SSH mudah dikenali.';
@@ -1984,8 +1929,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Lambat (biasanya jauh di bawah 1 Mbit/s) dan hanya TCP. Mengirim banyak kueri DNS yang bisa dilihat jaringan. Pakai saat tidak ada yang lain berhasil.';
 
   @override
-  String get wnDnsttOpen =>
-      'Tanpa nama pengguna dan kata sandi: siapa pun yang punya tautan ini dapat memakai server.';
+  String get wnDnsttOpen => 'Tanpa nama pengguna dan kata sandi: siapa pun yang punya tautan ini dapat memakai server.';
 
   @override
   String get wnMuxLossy =>
@@ -1996,16 +1940,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Memecah handshake membantu melawan beberapa filter, bisa gagal di yang lain, dan menambah jeda.';
 
   @override
-  String get wnEchServer =>
-      'Perlu server yang mendukung ECH. Jika tidak, koneksi gagal.';
+  String get wnEchServer => 'Perlu server yang mendukung ECH. Jika tidak, koneksi gagal.';
 
   @override
   String get wnWgChain =>
       'WireGuard di dalam proxy: jika proxy lambat, terowongan bisa macet. Proxy harus membawa UDP.';
 
   @override
-  String get wnSubUnsigned =>
-      'Daftar ini tidak bertanda tangan, jadi perubahan tidak bisa dideteksi.';
+  String get wnSubUnsigned => 'Daftar ini tidak bertanda tangan, jadi perubahan tidak bisa dideteksi.';
 
   @override
   String get choiceOff => 'Mati';
@@ -2026,8 +1968,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get flMuxMaxStreams => 'Aliran terbanyak per koneksi';
 
   @override
-  String get hpMultiplexing =>
-      'Banyak koneksi dalam satu; server harus mengizinkannya. Tidak dengan flow VLESS';
+  String get hpMultiplexing => 'Banyak koneksi dalam satu; server harus mengizinkannya. Tidak dengan flow VLESS';
 
   @override
   String get hpMuxMaxStreams => 'Sebagai pengganti dua di atas';
@@ -2048,15 +1989,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get flEchQueryName => 'Nama pencarian ECH';
 
   @override
-  String get hpTlsFragment =>
-      'Memecah paket pertama agar filter tidak dapat membaca nama server';
+  String get hpTlsFragment => 'Memecah paket pertama agar filter tidak dapat membaca nama server';
 
   @override
   String get hpTlsRecordFragment => 'Memecah rekaman, bukan paket';
 
   @override
-  String get hpEch =>
-      'Menyembunyikan nama server; perlu server yang mendukungnya';
+  String get hpEch => 'Menyembunyikan nama server; perlu server yang mendukungnya';
 
   @override
   String get hpEchConfig => 'Jika kosong, dicari di DNS';
@@ -2078,26 +2017,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get subKeyLabel => 'Kunci tanda tangan (opsional)';
 
   @override
-  String get subKeyHelp =>
-      'Kunci publik penyedia. Jawaban tanpa tanda tangan sah dari kunci ini ditolak';
+  String get subKeyHelp => 'Kunci publik penyedia. Jawaban tanpa tanda tangan sah dari kunci ini ditolak';
 
   @override
   String get subBackupLabel => 'Alamat cadangan (opsional)';
 
   @override
-  String get subBackupHelp =>
-      'Satu per baris. Dicoba berurutan jika yang pertama tidak bisa dijangkau';
+  String get subBackupHelp => 'Satu per baris. Dicoba berurutan jika yang pertama tidak bisa dijangkau';
 
   @override
   String get subErrKey => 'Kunci tanda tangan bukan kunci publik yang sah';
 
   @override
-  String get subUnsigned =>
-      'Langganan tidak bertanda tangan, tetapi kunci tanda tangan sudah diatur, jadi ditolak';
+  String get subUnsigned => 'Langganan tidak bertanda tangan, tetapi kunci tanda tangan sudah diatur, jadi ditolak';
 
   @override
-  String get subBadSignature =>
-      'Tanda tangan langganan salah: mungkin diubah di jalan, atau kuncinya lama';
+  String get subBadSignature => 'Tanda tangan langganan salah: mungkin diubah di jalan, atau kuncinya lama';
 
   @override
   String get subStale =>
@@ -2113,19 +2048,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get flResolvers => 'Resolver';
 
   @override
-  String get hpTunnelDomain =>
-      'Zona yang Anda delegasikan ke server terowongan, seperti t.example.com';
+  String get hpTunnelDomain => 'Zona yang Anda delegasikan ke server terowongan, seperti t.example.com';
 
   @override
   String get hpServerKey => '64 digit heksadesimal; server menampilkannya';
 
   @override
-  String get hpResolvers =>
-      'Dicoba berurutan: udp://IP:port, tls://host:port atau https://host/path';
+  String get hpResolvers => 'Dicoba berurutan: udp://IP:port, tls://host:port atau https://host/path';
 
   @override
-  String get hpTunnelLogin =>
-      'Login upstream SOCKS5 server; kosongkan jika tidak ada';
+  String get hpTunnelLogin => 'Login upstream SOCKS5 server; kosongkan jika tidak ada';
 
   @override
   String get scanFind => 'Cari resolver yang bekerja';
@@ -2139,12 +2071,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get scanNone =>
-      'Tidak ada resolver yang bekerja. Periksa domain dan kunci, dan pastikan server berjalan.';
+  String get scanNone => 'Tidak ada resolver yang bekerja. Periksa domain dan kunci, dan pastikan server berjalan.';
 
   @override
-  String get scanConnected =>
-      'Putuskan dulu: pemindaian harus memakai jaringan langsung, bukan lewat VPN.';
+  String get scanConnected => 'Putuskan dulu: pemindaian harus memakai jaringan langsung, bukan lewat VPN.';
 
   @override
   String get scanNeedsFields => 'Isi dulu domain terowongan dan kunci server.';
@@ -2217,24 +2147,19 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get errTorExited =>
-      'Tor berhenti tiba-tiba. Hubungkan lagi; jika terus terjadi, lihat log.';
+  String get errTorExited => 'Tor berhenti tiba-tiba. Hubungkan lagi; jika terus terjadi, lihat log.';
 
   @override
-  String get errDnsttExited =>
-      'Terowongan DNS berhenti tiba-tiba. Hubungkan lagi; jika terus terjadi, lihat log.';
+  String get errDnsttExited => 'Terowongan DNS berhenti tiba-tiba. Hubungkan lagi; jika terus terjadi, lihat log.';
 
   @override
-  String get errEngineFatal =>
-      'Mesin koneksi berhenti karena galat. Hubungkan lagi; jika terus terjadi, lihat log.';
+  String get errEngineFatal => 'Mesin koneksi berhenti karena galat. Hubungkan lagi; jika terus terjadi, lihat log.';
 
   @override
-  String get errPanic =>
-      'Terjadi masalah di dalam Wardkeep dan koneksi dihentikan. Detailnya ada di log.';
+  String get errPanic => 'Terjadi masalah di dalam Wardkeep dan koneksi dihentikan. Detailnya ada di log.';
 
   @override
-  String get errTorStreamFailed =>
-      'Tor tidak bisa membuka koneksi ke situs itu melalui jaringan Tor.';
+  String get errTorStreamFailed => 'Tor tidak bisa membuka koneksi ke situs itu melalui jaringan Tor.';
 
   @override
   String aboutVersion(String version) {
@@ -2281,8 +2206,7 @@ class AppLocalizationsId extends AppLocalizations {
       '\"Tampilkan alamat dan negara keluar\" (aktif kecuali Anda matikan): Cloudflare (1.1.1.1) atau api.country.is, yang melihat alamat asal koneksi Anda: alamat Anda sendiri saat tidak terhubung, alamat server saat terhubung.';
 
   @override
-  String get privacyAutoDns =>
-      'DNS: nama diterjemahkan oleh server DNS pilihan Anda (Cloudflare secara bawaan).';
+  String get privacyAutoDns => 'DNS: nama diterjemahkan oleh server DNS pilihan Anda (Cloudflare secara bawaan).';
 
   @override
   String get privacyAskTitle => 'Hanya saat Anda meminta';
@@ -2296,8 +2220,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Basis data negara offline (dari jsDelivr atau unpkg) dan daftar alamat negara yang Anda lewatkan dari VPN (dari ipdeny.com atau jsDelivr).';
 
   @override
-  String get privacyAskNord =>
-      'Daftar server NordVPN, jika Anda menambahkan akun NordVPN.';
+  String get privacyAskNord => 'Daftar server NordVPN, jika Anda menambahkan akun NordVPN.';
 
   @override
   String get privacyAskTor => 'Direktori dan relai Tor, saat Anda memakai Tor.';
@@ -2316,16 +2239,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get privacyPermVpn => 'VPN: untuk mengalirkan lalu lintas Anda.';
 
   @override
-  String get privacyPermNotify =>
-      'Notifikasi: untuk menampilkan koneksi dan galat.';
+  String get privacyPermNotify => 'Notifikasi: untuk menampilkan koneksi dan galat.';
 
   @override
   String get privacyPermCamera =>
       'Kamera: hanya saat Anda memindai kode QR. Gambar tidak pernah keluar dari perangkat, dan tidak ada layanan Google yang digunakan.';
 
   @override
-  String get privacyPermApps =>
-      'Daftar aplikasi terpasang: hanya untuk memilih aplikasi pada split tunneling.';
+  String get privacyPermApps => 'Daftar aplikasi terpasang: hanya untuk memilih aplikasi pada split tunneling.';
 
   @override
   String get privacyChangesTitle => 'Perubahan dan kontak';
@@ -2394,8 +2315,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get importPasteTitle => 'Tempel dari papan klip';
 
   @override
-  String get importPasteHint =>
-      'Mengimpor tautan atau konfigurasi yang Anda salin';
+  String get importPasteHint => 'Mengimpor tautan atau konfigurasi yang Anda salin';
 
   @override
   String get importOpenFileHint => 'File .conf, .ovpn, .json, .yaml, atau .txt';
@@ -2404,8 +2324,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get importSubscriptionTitle => 'Tambah langganan';
 
   @override
-  String get importSubscriptionHint =>
-      'URL yang menjaga daftar server tetap terbaru';
+  String get importSubscriptionHint => 'URL yang menjaga daftar server tetap terbaru';
 
   @override
   String get importTorHint => 'Jaringan Tor, langsung atau lewat bridge';
@@ -2423,12 +2342,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get importFormatsLinks => 'Tautan berbagi';
 
   @override
-  String get importFormatsSubscriptions =>
-      'URL langganan (daftar tautan, teks biasa atau base64)';
+  String get importFormatsSubscriptions => 'URL langganan (daftar tautan, teks biasa atau base64)';
 
   @override
-  String get importFormatsConfigs =>
-      'Konfigurasi Xray, sing-box, Clash, dan SIP008 (JSON atau YAML)';
+  String get importFormatsConfigs => 'Konfigurasi Xray, sing-box, Clash, dan SIP008 (JSON atau YAML)';
 
   @override
   String get importFormatsWireGuard => 'File .conf WireGuard dan AmneziaWG';
@@ -2474,12 +2391,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get hpRvpnBundle => 'Isi prekey-bundle.json milik server';
 
   @override
-  String get hpRvpnAlt =>
-      'Nama lain dari server yang sama, dicoba berurutan saat yang pertama tidak menjawab';
+  String get hpRvpnAlt => 'Nama lain dari server yang sama, dicoba berurutan saat yang pertama tidak menjawab';
 
   @override
-  String get errRvpnDesktopTun =>
-      'rVPN berjalan dalam mode proxy di komputer (dan dalam mode VPN di Android)';
+  String get errRvpnDesktopTun => 'rVPN berjalan dalam mode proxy di komputer (dan dalam mode VPN di Android)';
 
   @override
   String get wnSshNoHostKey =>
@@ -2521,8 +2436,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get usageNote =>
-      'Dihitung di perangkat ini, kirim dan terima digabung.';
+  String get usageNote => 'Dihitung di perangkat ini, kirim dan terima digabung.';
 
   @override
   String limitLeft(String size) {
@@ -2594,6 +2508,5 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get errDataLimit =>
-      'Server ini telah mencapai batas data yang Anda tetapkan';
+  String get errDataLimit => 'Server ini telah mencapai batas data yang Anda tetapkan';
 }

@@ -322,12 +322,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errPortInUse => '本地端口已被其他应用占用';
 
   @override
-  String get errTorTimeout =>
-      'Tor 没有及时连接完成。此网络可能屏蔽了 Tor；请使用网桥（Snowflake 或 obfs4）';
+  String get errTorTimeout => 'Tor 没有及时连接完成。此网络可能屏蔽了 Tor；请使用网桥（Snowflake 或 obfs4）';
 
   @override
-  String get errTorBridgeTimeout =>
-      'Tor 没有及时连接完成。网桥可能被屏蔽或过载；请尝试其他类型的网桥（Snowflake 或 obfs4）';
+  String get errTorBridgeTimeout => 'Tor 没有及时连接完成。网桥可能被屏蔽或过载；请尝试其他类型的网桥（Snowflake 或 obfs4）';
 
   @override
   String get errTorBadBridge => 'Tor 网桥行无效（需要传输方式、地址和指纹）';
@@ -788,8 +786,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get alwaysOnTitle => '始终开启的 VPN 与断网保护';
 
   @override
-  String get alwaysOnHint =>
-      '开机重连，VPN 断开时阻止流量。请在 Android VPN 设置中开启（Wardkeep 旁的齿轮）。';
+  String get alwaysOnHint => '开机重连，VPN 断开时阻止流量。请在 Android VPN 设置中开启（Wardkeep 旁的齿轮）。';
 
   @override
   String get openVpnSettingsFallback => '设置 → 网络 → VPN → Wardkeep 旁的齿轮';
@@ -824,8 +821,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remoteDns => '远程 DNS';
 
   @override
-  String get remoteDnsHelp =>
-      '隧道内使用的 DNS，例如 https://1.1.1.1/dns-query 或 tls://1.1.1.1';
+  String get remoteDnsHelp => '隧道内使用的 DNS，例如 https://1.1.1.1/dns-query 或 tls://1.1.1.1';
 
   @override
   String get settingsApp => '应用';
@@ -1383,8 +1379,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exitTitle => '显示出口地址和国家';
 
   @override
-  String get exitHint =>
-      '向 Cloudflare (1.1.1.1) / api.country.is 查询你的地址和国家，未连接时也会查询。';
+  String get exitHint => '向 Cloudflare (1.1.1.1) / api.country.is 查询你的地址和国家，未连接时也会查询。';
 
   @override
   String exitIpLabel(String ip) {
@@ -1439,8 +1434,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get importXrayServer =>
-      '这是 Xray 服务器配置。请在服务器上导入（wardkeep-server import xray），不要作为客户端配置导入';
+  String get importXrayServer => '这是 Xray 服务器配置。请在服务器上导入（wardkeep-server import xray），不要作为客户端配置导入';
 
   @override
   String get subAuthFailed => '订阅拒绝了登录。请检查用户名、密码或令牌';
@@ -1506,8 +1500,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get importJsonNoServer =>
-      '此 JSON 有效，但其中没有任何代理服务器。请使用包含 VLESS、VMess、Trojan、Shadowsocks 等出站的客户端配置。';
+  String get importJsonNoServer => '此 JSON 有效，但其中没有任何代理服务器。请使用包含 VLESS、VMess、Trojan、Shadowsocks 等出站的客户端配置。';
 
   @override
   String importJsonNoServerFound(String found) {
@@ -1523,8 +1516,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importFileEmpty => '文件为空。';
 
   @override
-  String get importFileNotText =>
-      '该文件不是 Wardkeep 能读取的文本（看起来是二进制文件，或编码未知）。请使用 UTF-8 或 UTF-16 文本文件。';
+  String get importFileNotText => '该文件不是 Wardkeep 能读取的文本（看起来是二进制文件，或编码未知）。请使用 UTF-8 或 UTF-16 文本文件。';
 
   @override
   String get importFileNoPermission => 'Wardkeep 无权读取此文件。';
@@ -1536,8 +1528,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importDetails => '详情';
 
   @override
-  String get importJsonNote =>
-      '也可以使用 JSON 配置（Xray、sing-box、SIP008）或它们的列表，文本或文件均可。';
+  String get importJsonNote => '也可以使用 JSON 配置（Xray、sing-box、SIP008）或它们的列表，文本或文件均可。';
 
   @override
   String get ipdbTitle => '离线国家数据库';
@@ -1685,8 +1676,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get globeRecenter => '还原地球';
 
   @override
-  String get bypassCountriesZoneIntro =>
-      '勾选的每个国家会下载其地址范围（几千字节）。完整的离线数据库更精确，且无需下载。';
+  String get bypassCountriesZoneIntro => '勾选的每个国家会下载其地址范围（几千字节）。完整的离线数据库更精确，且无需下载。';
 
   @override
   String get bypassCountriesDownloading => '正在下载…';
@@ -1710,8 +1700,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mtuAuto => '默认';
 
   @override
-  String get mtuHelp =>
-      '隧道的数据包大小（仅 VPN 模式）。如果在移动网络上有些网站卡住，试试 1280 到 1420。留空为默认值。';
+  String get mtuHelp => '隧道的数据包大小（仅 VPN 模式）。如果在移动网络上有些网站卡住，试试 1280 到 1420。留空为默认值。';
 
   @override
   String mtuInvalid(int min, int max) {
@@ -1775,8 +1764,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dnsRelayAutomatic => '自动（其他运营方）';
 
   @override
-  String get dnsErrAddress =>
-      '请输入以 https://、tls://、tcp:// 或 udp:// 开头的地址，或 sdns:// stamp';
+  String get dnsErrAddress => '请输入以 https://、tls://、tcp:// 或 udp:// 开头的地址，或 sdns:// stamp';
 
   @override
   String get dnsErrDamaged => '此 stamp 已损坏或被截断，请重新复制。';
@@ -1817,12 +1805,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flTempDevice => '临时设备';
 
   @override
-  String get hpAuthKey =>
-      '来自 Tailscale 管理页面的预授权密钥，或由 headscale preauthkeys create 生成';
+  String get hpAuthKey => '来自 Tailscale 管理页面的预授权密钥，或由 headscale preauthkeys create 生成';
 
   @override
-  String get hpControlServer =>
-      '留空使用 Tailscale；使用 Headscale 时填写其地址，如 https://hs.example.com';
+  String get hpControlServer => '留空使用 Tailscale；使用 Headscale 时填写其地址，如 https://hs.example.com';
 
   @override
   String get hpDeviceName => '此设备在网络中的名称；留空则使用设备自己的名称';
@@ -1908,8 +1894,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wnSshVisible => 'SSH 隧道很容易被识别。';
 
   @override
-  String get wnDnsttSlow =>
-      '速度慢（通常远低于 1 Mbit/s），且仅支持 TCP。它会发出大量网络可见的 DNS 查询。仅在其他方式都不可用时使用。';
+  String get wnDnsttSlow => '速度慢（通常远低于 1 Mbit/s），且仅支持 TCP。它会发出大量网络可见的 DNS 查询。仅在其他方式都不可用时使用。';
 
   @override
   String get wnDnsttOpen => '没有用户名和密码：任何拿到此链接的人都可以使用该服务器。';
@@ -2032,8 +2017,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hpServerKey => '64 位十六进制数字；服务器会打印出来';
 
   @override
-  String get hpResolvers =>
-      '按顺序尝试：udp://IP:port、tls://host:port 或 https://host/path';
+  String get hpResolvers => '按顺序尝试：udp://IP:port、tls://host:port 或 https://host/path';
 
   @override
   String get hpTunnelLogin => '服务器 SOCKS5 上游的登录名；没有则留空';
@@ -2150,22 +2134,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyTitle => '隐私政策';
 
   @override
-  String get privacyIntro =>
-      'Wardkeep 没有账户、广告、统计分析或崩溃报告。开发者没有任何接收应用报告的服务器，因此我们永远不会收到你的数据。';
+  String get privacyIntro => 'Wardkeep 没有账户、广告、统计分析或崩溃报告。开发者没有任何接收应用报告的服务器，因此我们永远不会收到你的数据。';
 
   @override
   String get privacyDeviceTitle => '留在你设备上的内容';
 
   @override
-  String get privacyDevice =>
-      '你的服务器（包括密码和密钥）、订阅、设置和流量计数保存在本设备上应用的私有存储中。只有在你导出或分享时才会离开设备。';
+  String get privacyDevice => '你的服务器（包括密码和密钥）、订阅、设置和流量计数保存在本设备上应用的私有存储中。只有在你导出或分享时才会离开设备。';
 
   @override
   String get privacyLogsTitle => '日志';
 
   @override
-  String get privacyLogs =>
-      '日志只保存在本设备上。日志中绝不包含你访问的网站、IP 地址、主机名或应用名称：这些在写入记录前就会被移除。是否复制、保存或分享由你决定。';
+  String get privacyLogs => '日志只保存在本设备上。日志中绝不包含你访问的网站、IP 地址、主机名或应用名称：这些在写入记录前就会被移除。是否复制、保存或分享由你决定。';
 
   @override
   String get privacyAutoTitle => '应用自动联系的对象';
@@ -2175,8 +2156,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '连接前：快速检查网络是否可用（Cloudflare、Google、Quad9 和 OpenDNS 的公共 DNS 服务器，以及查询 microsoft.com 和 apple.com 的域名）。';
 
   @override
-  String get privacyAutoProbe =>
-      '连接后：通过 VPN 向 Google（gstatic.com）发送一次测试请求，以确认服务器可用。';
+  String get privacyAutoProbe => '连接后：通过 VPN 向 Google（gstatic.com）发送一次测试请求，以确认服务器可用。';
 
   @override
   String get privacyAutoExit =>
@@ -2192,8 +2172,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyAskSubs => '你添加的订阅，从其地址刷新（默认每天一次）。';
 
   @override
-  String get privacyAskIpdb =>
-      '离线国家数据库（来自 jsDelivr 或 unpkg）以及你设为绕过 VPN 的国家的地址列表（来自 ipdeny.com 或 jsDelivr）。';
+  String get privacyAskIpdb => '离线国家数据库（来自 jsDelivr 或 unpkg）以及你设为绕过 VPN 的国家的地址列表（来自 ipdeny.com 或 jsDelivr）。';
 
   @override
   String get privacyAskNord => '如果你添加了 NordVPN 账户，则获取 NordVPN 的服务器列表。';
@@ -2205,8 +2184,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyServersTitle => '你的 VPN 服务器';
 
   @override
-  String get privacyServers =>
-      '你的流量经过你添加的服务器，应用也会联系它们以进行测试和使用。其运营者可以像任何 VPN 提供商一样看到你的流量；适用的是他们自己的隐私政策，而不是本政策。';
+  String get privacyServers => '你的流量经过你添加的服务器，应用也会联系它们以进行测试和使用。其运营者可以像任何 VPN 提供商一样看到你的流量；适用的是他们自己的隐私政策，而不是本政策。';
 
   @override
   String get privacyPermsTitle => '权限（Android）';
@@ -2319,8 +2297,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importFormatsSubscriptions => '订阅网址（链接列表，明文或 base64）';
 
   @override
-  String get importFormatsConfigs =>
-      'Xray、sing-box、Clash 和 SIP008 配置（JSON 或 YAML）';
+  String get importFormatsConfigs => 'Xray、sing-box、Clash 和 SIP008 配置（JSON 或 YAML）';
 
   @override
   String get importFormatsWireGuard => 'WireGuard 和 AmneziaWG 的 .conf 文件';
@@ -2348,8 +2325,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errRvpnExited => 'rVPN 客户端意外停止';
 
   @override
-  String get wnRvpnTcpOnly =>
-      '仅 TCP：需要 UDP 的应用（通话、部分游戏）无法通过它使用。任何拥有此链接的人都能使用该服务器。';
+  String get wnRvpnTcpOnly => '仅 TCP：需要 UDP 的应用（通话、部分游戏）无法通过它使用。任何拥有此链接的人都能使用该服务器。';
 
   @override
   String get flRvpnBundle => '服务器密钥（prekey-bundle.json）';
@@ -2379,8 +2355,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wnNoEncryption => '此配置不加密。线路上的任何人都可以读取和篡改您的流量。';
 
   @override
-  String get subInsecureRedirect =>
-      '提供商将此安全链接 (https) 重定向到不安全的链接 (http)，因此已拒绝。请向提供商索取正确的链接。';
+  String get subInsecureRedirect => '提供商将此安全链接 (https) 重定向到不安全的链接 (http)，因此已拒绝。请向提供商索取正确的链接。';
 
   @override
   String get usageTitle => '流量使用情况';
