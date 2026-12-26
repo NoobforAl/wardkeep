@@ -7,6 +7,7 @@ import '../../state/providers.dart';
 import '../motion.dart';
 import '../screens/home_screen.dart' show maskIp;
 import 'country_flag.dart';
+import 'ltr_text.dart';
 
 /// A stop on the route the traffic takes, as the home screen shows it: you, the VPN server, or one relay of a
 /// Tor circuit.
@@ -181,12 +182,13 @@ class _HopSheet extends StatelessWidget {
                       Text(label, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
                       const SizedBox(width: 16),
                       Expanded(
-                        child: Text(
-                          value,
-                          textAlign: TextAlign.end,
-                          textDirection: ltr ? TextDirection.ltr : null,
-                          style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                        ),
+                        child: ltr
+                            ? LtrText(value, atEnd: true, style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600))
+                            : Text(
+                                value,
+                                textAlign: TextAlign.end,
+                                style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                              ),
                       ),
                     ],
                   ),

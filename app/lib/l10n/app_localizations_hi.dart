@@ -2495,4 +2495,119 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'rVPN कंप्यूटर पर प्रॉक्सी मोड में काम करता है (और Android पर VPN मोड में)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'होस्ट कुंजी सेट नहीं है, इसलिए कोई भी सर्वर स्वीकार हो जाता है। रास्ते में कोई आपका सर्वर बनकर आपका पासवर्ड और ट्रैफ़िक ले सकता है।';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'यह कॉन्फ़िगरेशन नहीं जाँचता कि प्रमाणपत्र सर्वर का है। उसी VPN का कोई दूसरा उपयोगकर्ता सर्वर बन सकता है।';
+
+  @override
+  String get wnNoEncryption =>
+      'यह प्रोफ़ाइल एन्क्रिप्ट नहीं करती। रास्ते में कोई भी आपका ट्रैफ़िक पढ़ और बदल सकता है।';
+
+  @override
+  String get subInsecureRedirect =>
+      'प्रदाता इस सुरक्षित लिंक (https) को असुरक्षित लिंक (http) पर भेजता है, इसलिए इसे अस्वीकार किया गया। प्रदाता से सही लिंक माँगें।';
+
+  @override
+  String get usageTitle => 'डेटा उपयोग';
+
+  @override
+  String get usageToday => 'आज';
+
+  @override
+  String get usageMonth => 'इस महीने';
+
+  @override
+  String get usageTotal => 'कुल';
+
+  @override
+  String get usageAllServers => 'सभी सर्वर';
+
+  @override
+  String get usageProvider => 'प्रदाता का कोटा';
+
+  @override
+  String usageLastDays(int days) {
+    return 'पिछले $days दिन';
+  }
+
+  @override
+  String get usageNote =>
+      'इसी डिवाइस पर गिना जाता है, भेजा और पाया दोनों मिलाकर।';
+
+  @override
+  String limitLeft(String size) {
+    return '$size शेष';
+  }
+
+  @override
+  String get limitResetsMidnight => 'आधी रात को रीसेट';
+
+  @override
+  String limitResetsOn(String date) {
+    return '$date को रीसेट';
+  }
+
+  @override
+  String get limitReached => 'सीमा पूरी हुई';
+
+  @override
+  String get limitNear => 'लगभग समाप्त';
+
+  @override
+  String get limitSet => 'डेटा सीमा तय करें';
+
+  @override
+  String get limitChange => 'सीमा बदलें';
+
+  @override
+  String get limitRemove => 'सीमा हटाएँ';
+
+  @override
+  String get limitAmount => 'मात्रा';
+
+  @override
+  String get limitPerDay => 'प्रतिदिन';
+
+  @override
+  String get limitPerMonth => 'प्रति माह';
+
+  @override
+  String get limitWhenReached => 'सीमा पूरी होने पर';
+
+  @override
+  String get limitStop => 'इस सर्वर का उपयोग बंद करें';
+
+  @override
+  String get limitStopHint =>
+      'स्वचालित स्विचिंग चालू हो तो दूसरा सर्वर ले लेता है। नहीं तो VPN कट जाता है और आपका ट्रैफ़िक सुरक्षित नहीं रहता।';
+
+  @override
+  String get limitWarn => 'केवल दिखाएँ';
+
+  @override
+  String get limitBadAmount => '0 से अधिक मात्रा लिखें';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name ने $total में से $used उपयोग कर लिया है। “फिर भी कनेक्ट करें” रीसेट होने तक सीमा हटा देता है।';
+  }
+
+  @override
+  String get limitConnectAnyway => 'फिर भी कनेक्ट करें';
+
+  @override
+  String get limitPaused => 'रीसेट होने तक सीमा बंद';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return '$to पर स्विच किया — $from की डेटा सीमा पूरी हुई';
+  }
+
+  @override
+  String get errDataLimit => 'यह सर्वर आपकी तय डेटा सीमा तक पहुँच गया है';
 }

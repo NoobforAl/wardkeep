@@ -2529,4 +2529,119 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'На компьютере rVPN работает в режиме прокси (а на Android — в режиме VPN)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'Ключ хоста не задан, поэтому принимается любой сервер. Кто-то на пути может выдать себя за ваш сервер и получить пароль и трафик.';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'Конфигурация не проверяет, что сертификат принадлежит серверу. Другой пользователь этого VPN может выдать себя за сервер.';
+
+  @override
+  String get wnNoEncryption =>
+      'Этот профиль не шифрует. Любой на пути может читать и менять ваш трафик.';
+
+  @override
+  String get subInsecureRedirect =>
+      'Провайдер перенаправляет эту защищённую ссылку (https) на незащищённую (http), поэтому она отклонена. Попросите у провайдера правильную ссылку.';
+
+  @override
+  String get usageTitle => 'Расход данных';
+
+  @override
+  String get usageToday => 'Сегодня';
+
+  @override
+  String get usageMonth => 'В этом месяце';
+
+  @override
+  String get usageTotal => 'Всего';
+
+  @override
+  String get usageAllServers => 'Все серверы';
+
+  @override
+  String get usageProvider => 'Лимит провайдера';
+
+  @override
+  String usageLastDays(int days) {
+    return 'Последние $days дн.';
+  }
+
+  @override
+  String get usageNote =>
+      'Считается на этом устройстве, отправленное и полученное вместе.';
+
+  @override
+  String limitLeft(String size) {
+    return 'Осталось $size';
+  }
+
+  @override
+  String get limitResetsMidnight => 'сброс в полночь';
+
+  @override
+  String limitResetsOn(String date) {
+    return 'сброс $date';
+  }
+
+  @override
+  String get limitReached => 'Лимит исчерпан';
+
+  @override
+  String get limitNear => 'Почти исчерпан';
+
+  @override
+  String get limitSet => 'Задать лимит данных';
+
+  @override
+  String get limitChange => 'Изменить лимит';
+
+  @override
+  String get limitRemove => 'Убрать лимит';
+
+  @override
+  String get limitAmount => 'Объём';
+
+  @override
+  String get limitPerDay => 'В день';
+
+  @override
+  String get limitPerMonth => 'В месяц';
+
+  @override
+  String get limitWhenReached => 'Когда лимит исчерпан';
+
+  @override
+  String get limitStop => 'Не использовать этот сервер';
+
+  @override
+  String get limitStopHint =>
+      'Если включено автопереключение, подключится другой сервер. Иначе VPN отключится, и трафик больше не будет защищён.';
+
+  @override
+  String get limitWarn => 'Только показать';
+
+  @override
+  String get limitBadAmount => 'Введите число больше 0';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name: израсходовано $used из $total. «Всё равно подключиться» снимает лимит до его сброса.';
+  }
+
+  @override
+  String get limitConnectAnyway => 'Всё равно подключиться';
+
+  @override
+  String get limitPaused => 'Лимит снят до сброса';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return 'Переключено на $to — $from исчерпал лимит данных';
+  }
+
+  @override
+  String get errDataLimit => 'Этот сервер исчерпал заданный вами лимит данных';
 }

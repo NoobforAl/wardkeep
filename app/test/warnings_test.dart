@@ -115,6 +115,7 @@ void main() {
     for (final code in const [
       'TLS_INSECURE', 'NO_TLS', 'VMESS_LEGACY', 'SS_PLAIN', 'HYSTERIA1', 'DPI_VISIBLE', 'SSH_VISIBLE', 'DNSTT_SLOW',
       'DNSTT_OPEN', 'MUX_LOSSY', 'FRAGMENT_SIDE', 'ECH_SERVER', 'WG_CHAIN', 'SUB_UNSIGNED',
+      'SSH_NO_HOST_KEY', 'OVPN_NO_SERVER_CHECK', 'NO_ENCRYPTION',
     ]) {
       final text = warningText(l, WarningSpec(code: code, text: 'fallback'));
       expect(text, isNot('fallback'), reason: code);

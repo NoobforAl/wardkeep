@@ -7,6 +7,7 @@ import '../../state/dns_resolvers.dart';
 import '../../state/dns_state.dart';
 import '../../state/providers.dart';
 import '../insets.dart';
+import '../widgets/ltr_text.dart';
 
 /// The translated text for a problem with a typed resolver.
 String dnsProblemText(AppLocalizations l, DnsProblem p) => switch (p) {
@@ -135,7 +136,7 @@ class _DnsScreenState extends ConsumerState<DnsScreen> {
                   if (op == null || dnsOperatorOf(r.name) != op)
                     ListTile(
                       selected: r.stamp == settings.dnsRelay,
-                      title: Text(r.name, textDirection: TextDirection.ltr),
+                      title: LtrText(r.name),
                       subtitle: r.country.isEmpty ? null : Text(context.countryName(r.country)),
                       onTap: () => Navigator.pop(context, r.stamp),
                     ),
@@ -203,7 +204,7 @@ class _DnsScreenState extends ConsumerState<DnsScreen> {
                           key: ValueKey('dns-preset-${p.id}'),
                           value: 'preset:${p.id}',
                           title: Text(p.isDefault ? l.dnsDefault : p.title),
-                          subtitle: Text(p.isDefault ? p.title : p.dns, textDirection: TextDirection.ltr),
+                          subtitle: LtrText(p.isDefault ? p.title : p.dns),
                         ),
                     ]),
                     header(l.dnsSectionDnscrypt),
@@ -212,7 +213,7 @@ class _DnsScreenState extends ConsumerState<DnsScreen> {
                         RadioListTile<String>(
                           key: ValueKey('dns-stamp-${r.name}'),
                           value: 'stamp:${r.name}',
-                          title: Text(r.name, textDirection: TextDirection.ltr),
+                          title: LtrText(r.name),
                           subtitle: Text(r.country.isEmpty ? 'DNSCrypt' : 'DNSCrypt · ${context.countryName(r.country)}'),
                         ),
                     ]),
@@ -223,7 +224,7 @@ class _DnsScreenState extends ConsumerState<DnsScreen> {
                         value: _customId,
                         title: Text(l.dnsCustom),
                         subtitle: selected == _customId && settings.remoteDns.trim().isNotEmpty
-                            ? Text(describeDns(settings.remoteDns, settings.dnsRelay, l.dnsAnonymizedShort), textDirection: TextDirection.ltr)
+                            ? LtrText(describeDns(settings.remoteDns, settings.dnsRelay, l.dnsAnonymizedShort))
                             : null,
                       ),
                       Padding(
@@ -280,11 +281,10 @@ class _DnsScreenState extends ConsumerState<DnsScreen> {
                     key: const ValueKey('dns-relay'),
                     leading: const Icon(Icons.alt_route_rounded),
                     title: Text(l.dnsRelay),
-                    subtitle: Text(
+                    subtitle: LtrText(
                       relay == null
                           ? describeDns(settings.dnsRelay)
                           : '${relay.name}${relay.country.isEmpty ? '' : ' · ${context.countryName(relay.country)}'}',
-                      textDirection: TextDirection.ltr,
                     ),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: _chooseRelay,

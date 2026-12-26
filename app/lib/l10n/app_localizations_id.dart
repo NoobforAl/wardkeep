@@ -2480,4 +2480,120 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'rVPN berjalan dalam mode proxy di komputer (dan dalam mode VPN di Android)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'Kunci host belum diatur, jadi server mana pun diterima. Seseorang di jalur bisa menyamar sebagai server Anda dan mendapatkan kata sandi serta lalu lintas Anda.';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'Konfigurasi ini tidak memeriksa apakah sertifikat milik server. Pengguna lain di VPN yang sama bisa menyamar sebagai server.';
+
+  @override
+  String get wnNoEncryption =>
+      'Profil ini tidak mengenkripsi. Siapa pun di jalur dapat membaca dan mengubah lalu lintas Anda.';
+
+  @override
+  String get subInsecureRedirect =>
+      'Penyedia mengalihkan tautan aman (https) ini ke tautan tidak aman (http), jadi ditolak. Minta tautan yang benar kepada penyedia.';
+
+  @override
+  String get usageTitle => 'Penggunaan data';
+
+  @override
+  String get usageToday => 'Hari ini';
+
+  @override
+  String get usageMonth => 'Bulan ini';
+
+  @override
+  String get usageTotal => 'Total';
+
+  @override
+  String get usageAllServers => 'Semua server';
+
+  @override
+  String get usageProvider => 'Kuota penyedia';
+
+  @override
+  String usageLastDays(int days) {
+    return '$days hari terakhir';
+  }
+
+  @override
+  String get usageNote =>
+      'Dihitung di perangkat ini, kirim dan terima digabung.';
+
+  @override
+  String limitLeft(String size) {
+    return 'Sisa $size';
+  }
+
+  @override
+  String get limitResetsMidnight => 'diatur ulang tengah malam';
+
+  @override
+  String limitResetsOn(String date) {
+    return 'diatur ulang $date';
+  }
+
+  @override
+  String get limitReached => 'Batas tercapai';
+
+  @override
+  String get limitNear => 'Hampir habis';
+
+  @override
+  String get limitSet => 'Tetapkan batas data';
+
+  @override
+  String get limitChange => 'Ubah batas';
+
+  @override
+  String get limitRemove => 'Hapus batas';
+
+  @override
+  String get limitAmount => 'Jumlah';
+
+  @override
+  String get limitPerDay => 'Per hari';
+
+  @override
+  String get limitPerMonth => 'Per bulan';
+
+  @override
+  String get limitWhenReached => 'Saat batas tercapai';
+
+  @override
+  String get limitStop => 'Berhenti memakai server ini';
+
+  @override
+  String get limitStopHint =>
+      'Server lain menggantikan jika peralihan otomatis aktif. Jika tidak, VPN terputus dan lalu lintas Anda tidak lagi terlindungi.';
+
+  @override
+  String get limitWarn => 'Hanya tampilkan';
+
+  @override
+  String get limitBadAmount => 'Masukkan jumlah lebih dari 0';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name telah memakai $used dari $total. “Tetap hubungkan” mencabut batas sampai diatur ulang.';
+  }
+
+  @override
+  String get limitConnectAnyway => 'Tetap hubungkan';
+
+  @override
+  String get limitPaused => 'Batas nonaktif sampai diatur ulang';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return 'Beralih ke $to — $from mencapai batas data';
+  }
+
+  @override
+  String get errDataLimit =>
+      'Server ini telah mencapai batas data yang Anda tetapkan';
 }

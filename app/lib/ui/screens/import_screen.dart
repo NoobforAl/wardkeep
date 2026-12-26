@@ -310,6 +310,10 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   }
 }
 
+/// Lets a list of file types wrap between them: a line may not break before a dot, even after a space, so ".conf, .ovpn,
+/// .json" would be one long word, cut anywhere. A zero-width space before each allows it.
+String _breakable(String text) => text.replaceAll(' .', ' \u200b.');
+
 /// The ways to import, as large cards: two to a row where they fit, one under the other where they do not
 /// (a narrow column, a large font).
 class _Methods extends StatelessWidget {
@@ -340,7 +344,7 @@ class _Methods extends StatelessWidget {
       final cards = <Widget>[
         if (onScanQr != null) card(const Key('importScanQr'), Icons.qr_code_scanner_rounded, l.importScanQrTitle, l.importScanQrHint, onScanQr),
         card(const Key('importPaste'), Icons.content_paste_rounded, l.importPasteTitle, l.importPasteHint, onPaste),
-        card(const Key('importOpenFile'), Icons.file_open_outlined, l.importOpenFile, l.importOpenFileHint, onOpenFile),
+        card(const Key('importOpenFile'), Icons.file_open_outlined, l.importOpenFile, _breakable(l.importOpenFileHint), onOpenFile),
         card(const Key('importSubscription'), Icons.add_link_rounded, l.importSubscriptionTitle, l.importSubscriptionHint, onSubscription),
       ];
       final tor = PopupMenuButton<String>(

@@ -2411,7 +2411,8 @@ class AppLocalizationsFa extends AppLocalizations {
   String get importPasteHint => 'لینک یا پیکربندی کپی‌شده را وارد می‌کند';
 
   @override
-  String get importOpenFileHint => 'یک فایل .conf، .ovpn، .json، .yaml یا .txt';
+  String get importOpenFileHint =>
+      'یک فایل ‎.conf، ‎.ovpn، ‎.json، ‎.yaml یا ‎.txt';
 
   @override
   String get importSubscriptionTitle => 'افزودن اشتراک';
@@ -2444,10 +2445,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'پیکربندی‌های Xray، sing-box، Clash و SIP008 (JSON یا YAML)';
 
   @override
-  String get importFormatsWireGuard => 'فایل‌های .conf وایرگارد و AmneziaWG';
+  String get importFormatsWireGuard => 'فایل‌های ‎.conf وایرگارد و AmneziaWG';
 
   @override
-  String get importFormatsOpenVpn => 'فایل‌های .ovpn اوپن‌وی‌پی‌ان';
+  String get importFormatsOpenVpn => 'فایل‌های ‎.ovpn اوپن‌وی‌پی‌ان';
 
   @override
   String get importFormatsTorBridges => 'خطوط پل Tor';
@@ -2493,4 +2494,119 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'rVPN روی رایانه در حالت پراکسی کار می‌کند (و روی اندروید در حالت VPN)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'کلید میزبان تنظیم نشده است، پس هر سروری پذیرفته می‌شود. کسی در مسیر می‌تواند خود را جای سرور شما بزند و رمز و ترافیک شما را بگیرد.';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'این پیکربندی بررسی نمی‌کند که گواهی متعلق به سرور باشد. کاربر دیگری از همین VPN می‌تواند خود را جای سرور بزند.';
+
+  @override
+  String get wnNoEncryption =>
+      'این پروفایل رمزنگاری نمی‌کند. هر کسی در مسیر می‌تواند ترافیک شما را بخواند و تغییر دهد.';
+
+  @override
+  String get subInsecureRedirect =>
+      'ارائه‌دهنده این پیوند امن (https) را به پیوندی ناامن (http) هدایت می‌کند، پس رد شد. پیوند درست را از ارائه‌دهنده بخواهید.';
+
+  @override
+  String get usageTitle => 'مصرف داده';
+
+  @override
+  String get usageToday => 'امروز';
+
+  @override
+  String get usageMonth => 'این ماه';
+
+  @override
+  String get usageTotal => 'در مجموع';
+
+  @override
+  String get usageAllServers => 'همهٔ سرورها';
+
+  @override
+  String get usageProvider => 'سهمیهٔ ارائه‌دهنده';
+
+  @override
+  String usageLastDays(int days) {
+    return '$days روز گذشته';
+  }
+
+  @override
+  String get usageNote => 'در همین دستگاه شمرده می‌شود؛ ارسال و دریافت با هم.';
+
+  @override
+  String limitLeft(String size) {
+    return '$size باقی مانده';
+  }
+
+  @override
+  String get limitResetsMidnight => 'نیمه‌شب از نو';
+
+  @override
+  String limitResetsOn(String date) {
+    return '$date از نو';
+  }
+
+  @override
+  String get limitReached => 'به سقف رسید';
+
+  @override
+  String get limitNear => 'رو به اتمام';
+
+  @override
+  String get limitSet => 'تعیین سقف مصرف';
+
+  @override
+  String get limitChange => 'تغییر سقف';
+
+  @override
+  String get limitRemove => 'حذف سقف';
+
+  @override
+  String get limitAmount => 'مقدار';
+
+  @override
+  String get limitPerDay => 'در روز';
+
+  @override
+  String get limitPerMonth => 'در ماه';
+
+  @override
+  String get limitWhenReached => 'وقتی به سقف رسید';
+
+  @override
+  String get limitStop => 'توقف استفاده از این سرور';
+
+  @override
+  String get limitStopHint =>
+      'اگر تعویض خودکار روشن باشد، سرور دیگری جایگزین می‌شود. وگرنه VPN قطع می‌شود و ترافیک شما دیگر محافظت نمی‌شود.';
+
+  @override
+  String get limitWarn => 'فقط نمایش بده';
+
+  @override
+  String get limitBadAmount => 'مقداری بیشتر از ۰ وارد کنید';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name مقدار $used از $total را مصرف کرده است. «به هر حال وصل شو» سقف را تا شروع دورهٔ بعد برمی‌دارد.';
+  }
+
+  @override
+  String get limitConnectAnyway => 'به هر حال وصل شو';
+
+  @override
+  String get limitPaused => 'سقف تا شروع دورهٔ بعد خاموش است';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return 'به $to تغییر کرد — $from به سقف مصرف رسید';
+  }
+
+  @override
+  String get errDataLimit =>
+      'این سرور به سقف مصرفی که تعیین کرده‌اید رسیده است';
 }

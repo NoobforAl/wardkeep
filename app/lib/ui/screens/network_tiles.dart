@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/providers.dart';
+import '../widgets/ltr_text.dart';
 
 /// The packet size of the tunnel (TUN mode): below this a packet cannot carry IPv6.
 const minMtu = 576;
@@ -25,7 +26,7 @@ List<Widget> networkTiles(BuildContext context, WidgetRef ref, SettingsState set
     ListTile(
       leading: const Icon(Icons.straighten_rounded),
       title: Text(l.mtuTitle),
-      subtitle: Text(settings.mtu == 0 ? l.mtuAuto : '${settings.mtu}', textDirection: TextDirection.ltr),
+      subtitle: LtrText(settings.mtu == 0 ? l.mtuAuto : '${settings.mtu}'),
       trailing: const Icon(Icons.edit_outlined),
       enabled: settings.tunMode,
       onTap: () async {

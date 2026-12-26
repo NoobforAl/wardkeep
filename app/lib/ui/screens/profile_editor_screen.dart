@@ -75,6 +75,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
   final _text = <String, TextEditingController>{};
   final _values = <String, String>{}; // switches and choices
   final _hidden = <String>{}; // secret fields currently shown
+  /// What the core warns about this very server; null for a new one, or when it could not say.
+  List<WarningSpec>? _own;
   String? _loadError;
   String? _saveError;
   bool _saving = false;
@@ -108,9 +110,13 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       final values = _editing
           ? await ref.read(engineProvider).profileValues(widget.profile!)
           : {for (final f in form.fields) f.key: f.defaultValue};
+      final own = _editing
+          ? await ref.read(engineProvider).warnings(widget.profile!).then<List<WarningSpec>?>((w) => w, onError: (_) => null)
+          : null;
       if (!mounted) return;
       setState(() {
         _form = form;
+        _own = own;
         for (final field in form.fields) {
           final value = values[field.key] ?? field.defaultValue;
           if (field.kind == 'bool' || field.kind == 'choice') {
@@ -224,7 +230,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
         child: ListView(
-          padding: withBottomInset(context, const EdgeInsets.fromLTRB(16, 4, 16, 32)),
+          padding: withBottomInset(context, const EdgeInsets.fromLTRB(16, 12, 16, 32)),
           children: [
             SoftAppear(
               show: _saveError != null,
@@ -236,7 +242,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
               ),
             ),
             WarningList([
-              ...form.warnings,
+              // A setting's own warning follows its switch below, so it is left out here.
+              for (final w in _own ?? form.warnings)
+                if (!form.fields.any((f) => f.warning?.code == w.code)) w,
               for (final f in form.fields)
                 if (f.warning != null && _isOn(f)) f.warning!,
             ]),
@@ -392,7 +400,7 @@ class _FillButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: Wrap(
         spacing: 8,
         children: [

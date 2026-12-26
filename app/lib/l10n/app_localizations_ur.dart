@@ -620,7 +620,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get bypassFromClipboard => 'کلپ بورڈ سے پیسٹ کریں';
 
   @override
-  String get bypassFromFile => '.txt فائل کھولیں';
+  String get bypassFromFile => '‎.txt فائل کھولیں';
 
   @override
   String get bypassFromUrl => 'لنک سے ڈاؤن لوڈ کریں';
@@ -632,7 +632,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get bypassClipboardEmpty => 'کلپ بورڈ خالی ہے';
 
   @override
-  String get bypassPickFile => 'بائی پاس فہرست کھولیں (.txt)';
+  String get bypassPickFile => 'بائی پاس فہرست کھولیں (‎.txt)';
 
   @override
   String bypassDownloadFailed(String error) {
@@ -2416,7 +2416,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get importOpenFileHint =>
-      'کوئی .conf، .ovpn، .json، .yaml یا .txt فائل';
+      'کوئی ‎.conf، ‎.ovpn، ‎.json، ‎.yaml یا ‎.txt فائل';
 
   @override
   String get importSubscriptionTitle => 'سبسکرپشن شامل کریں';
@@ -2450,10 +2450,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get importFormatsWireGuard =>
-      'WireGuard اور AmneziaWG کی .conf فائلیں';
+      'WireGuard اور AmneziaWG کی ‎.conf فائلیں';
 
   @override
-  String get importFormatsOpenVpn => 'OpenVPN کی .ovpn فائلیں';
+  String get importFormatsOpenVpn => 'OpenVPN کی ‎.ovpn فائلیں';
 
   @override
   String get importFormatsTorBridges => 'Tor برج لائنیں';
@@ -2499,4 +2499,119 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'rVPN کمپیوٹر پر پراکسی موڈ میں کام کرتا ہے (اور Android پر VPN موڈ میں)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'ہوسٹ کلید سیٹ نہیں ہے، اس لیے ہر سرور قبول ہو جاتا ہے۔ راستے میں کوئی آپ کا سرور بن کر آپ کا پاس ورڈ اور ٹریفک لے سکتا ہے۔';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'یہ کنفیگریشن نہیں جانچتی کہ سرٹیفکیٹ سرور کا ہے۔ اسی VPN کا کوئی دوسرا صارف سرور بن سکتا ہے۔';
+
+  @override
+  String get wnNoEncryption =>
+      'یہ پروفائل خفیہ کاری نہیں کرتی۔ راستے میں کوئی بھی آپ کا ٹریفک پڑھ اور بدل سکتا ہے۔';
+
+  @override
+  String get subInsecureRedirect =>
+      'فراہم کنندہ اس محفوظ لنک (https) کو غیر محفوظ لنک (http) پر بھیجتا ہے، اس لیے اسے مسترد کر دیا گیا۔ فراہم کنندہ سے درست لنک مانگیں۔';
+
+  @override
+  String get usageTitle => 'ڈیٹا کا استعمال';
+
+  @override
+  String get usageToday => 'آج';
+
+  @override
+  String get usageMonth => 'اس ماہ';
+
+  @override
+  String get usageTotal => 'کل';
+
+  @override
+  String get usageAllServers => 'تمام سرورز';
+
+  @override
+  String get usageProvider => 'فراہم کنندہ کا کوٹہ';
+
+  @override
+  String usageLastDays(int days) {
+    return 'پچھلے $days دن';
+  }
+
+  @override
+  String get usageNote =>
+      'اسی ڈیوائس پر گنا جاتا ہے، بھیجا اور موصول شدہ ملا کر۔';
+
+  @override
+  String limitLeft(String size) {
+    return '$size باقی';
+  }
+
+  @override
+  String get limitResetsMidnight => 'آدھی رات کو ری سیٹ';
+
+  @override
+  String limitResetsOn(String date) {
+    return '$date کو ری سیٹ';
+  }
+
+  @override
+  String get limitReached => 'حد پوری ہو گئی';
+
+  @override
+  String get limitNear => 'تقریباً ختم';
+
+  @override
+  String get limitSet => 'ڈیٹا کی حد مقرر کریں';
+
+  @override
+  String get limitChange => 'حد تبدیل کریں';
+
+  @override
+  String get limitRemove => 'حد ہٹائیں';
+
+  @override
+  String get limitAmount => 'مقدار';
+
+  @override
+  String get limitPerDay => 'روزانہ';
+
+  @override
+  String get limitPerMonth => 'ماہانہ';
+
+  @override
+  String get limitWhenReached => 'حد پوری ہونے پر';
+
+  @override
+  String get limitStop => 'اس سرور کا استعمال روکیں';
+
+  @override
+  String get limitStopHint =>
+      'اگر خودکار تبدیلی آن ہو تو دوسرا سرور کام سنبھال لیتا ہے۔ ورنہ VPN منقطع ہو جاتا ہے اور آپ کا ٹریفک محفوظ نہیں رہتا۔';
+
+  @override
+  String get limitWarn => 'صرف دکھائیں';
+
+  @override
+  String get limitBadAmount => '0 سے زیادہ مقدار درج کریں';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name نے $total میں سے $used استعمال کر لیا ہے۔ ”پھر بھی کنیکٹ کریں“ ری سیٹ ہونے تک حد ہٹا دیتا ہے۔';
+  }
+
+  @override
+  String get limitConnectAnyway => 'پھر بھی کنیکٹ کریں';
+
+  @override
+  String get limitPaused => 'ری سیٹ ہونے تک حد بند';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return '$to پر منتقل — $from کی ڈیٹا حد پوری ہو گئی';
+  }
+
+  @override
+  String get errDataLimit => 'یہ سرور آپ کی مقرر کردہ ڈیٹا حد تک پہنچ گیا ہے';
 }

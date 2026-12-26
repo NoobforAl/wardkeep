@@ -619,7 +619,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bypassFromClipboard => 'لصق من الحافظة';
 
   @override
-  String get bypassFromFile => 'فتح ملف .txt';
+  String get bypassFromFile => 'فتح ملف ‎.txt';
 
   @override
   String get bypassFromUrl => 'تنزيل من رابط';
@@ -631,7 +631,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bypassClipboardEmpty => 'الحافظة فارغة';
 
   @override
-  String get bypassPickFile => 'فتح قائمة تجاوز (.txt)';
+  String get bypassPickFile => 'فتح قائمة تجاوز (‎.txt)';
 
   @override
   String bypassDownloadFailed(String error) {
@@ -2451,7 +2451,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get importOpenFileHint =>
-      'ملف .conf أو .ovpn أو .json أو .yaml أو .txt';
+      'ملف ‎.conf أو ‎.ovpn أو ‎.json أو ‎.yaml أو ‎.txt';
 
   @override
   String get importSubscriptionTitle => 'إضافة اشتراك';
@@ -2483,10 +2483,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'إعدادات Xray وsing-box وClash وSIP008 (JSON أو YAML)';
 
   @override
-  String get importFormatsWireGuard => 'ملفات .conf لـ WireGuard وAmneziaWG';
+  String get importFormatsWireGuard => 'ملفات ‎.conf لـ WireGuard وAmneziaWG';
 
   @override
-  String get importFormatsOpenVpn => 'ملفات OpenVPN ‏.ovpn';
+  String get importFormatsOpenVpn => 'ملفات OpenVPN ‏‎.ovpn';
 
   @override
   String get importFormatsTorBridges => 'أسطر جسور Tor';
@@ -2532,4 +2532,118 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'يعمل rVPN في وضع الوكيل على الكمبيوتر (وفي وضع VPN على Android)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'لم يُحدَّد مفتاح المضيف، لذلك يُقبل أي خادم. يمكن لشخص على المسار انتحال خادمك والحصول على كلمة مرورك وبياناتك.';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'لا يتحقق هذا الإعداد من أن الشهادة تخص خادمًا. يمكن لمستخدم آخر لنفس VPN انتحال الخادم.';
+
+  @override
+  String get wnNoEncryption =>
+      'هذا الملف لا يشفّر. يمكن لأي شخص على المسار قراءة بياناتك وتغييرها.';
+
+  @override
+  String get subInsecureRedirect =>
+      'يعيد المزوّد توجيه هذا الرابط الآمن (https) إلى رابط غير آمن (http)، لذلك رُفض. اطلب من المزوّد رابطًا صحيحًا.';
+
+  @override
+  String get usageTitle => 'استهلاك البيانات';
+
+  @override
+  String get usageToday => 'اليوم';
+
+  @override
+  String get usageMonth => 'هذا الشهر';
+
+  @override
+  String get usageTotal => 'الإجمالي';
+
+  @override
+  String get usageAllServers => 'كل الخوادم';
+
+  @override
+  String get usageProvider => 'حصة المزوّد';
+
+  @override
+  String usageLastDays(int days) {
+    return 'آخر $days يومًا';
+  }
+
+  @override
+  String get usageNote => 'يُحسب على هذا الجهاز، المرسل والمستقبل معًا.';
+
+  @override
+  String limitLeft(String size) {
+    return 'متبقٍ $size';
+  }
+
+  @override
+  String get limitResetsMidnight => 'يُعاد عند منتصف الليل';
+
+  @override
+  String limitResetsOn(String date) {
+    return 'يُعاد في $date';
+  }
+
+  @override
+  String get limitReached => 'بلغ الحد';
+
+  @override
+  String get limitNear => 'أوشك على النفاد';
+
+  @override
+  String get limitSet => 'تحديد حد للبيانات';
+
+  @override
+  String get limitChange => 'تغيير الحد';
+
+  @override
+  String get limitRemove => 'إزالة الحد';
+
+  @override
+  String get limitAmount => 'الكمية';
+
+  @override
+  String get limitPerDay => 'يوميًا';
+
+  @override
+  String get limitPerMonth => 'شهريًا';
+
+  @override
+  String get limitWhenReached => 'عند بلوغ الحد';
+
+  @override
+  String get limitStop => 'إيقاف استخدام هذا الخادم';
+
+  @override
+  String get limitStopHint =>
+      'يحل خادم آخر محله إذا كان التبديل التلقائي مفعّلًا. وإلا ينقطع VPN ولن تعود بياناتك محمية.';
+
+  @override
+  String get limitWarn => 'الإظهار فقط';
+
+  @override
+  String get limitBadAmount => 'أدخل كمية أكبر من 0';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return 'استهلك $name مقدار $used من $total. خيار «الاتصال على أي حال» يرفع الحد حتى إعادة ضبطه.';
+  }
+
+  @override
+  String get limitConnectAnyway => 'الاتصال على أي حال';
+
+  @override
+  String get limitPaused => 'الحد متوقف حتى إعادة ضبطه';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return 'تم التبديل إلى $to — بلغ $from حد البيانات';
+  }
+
+  @override
+  String get errDataLimit => 'بلغ هذا الخادم حد البيانات الذي حددته';
 }

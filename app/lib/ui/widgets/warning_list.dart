@@ -30,7 +30,7 @@ class WarningList extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(top: 2, right: 8),
+                        padding: const EdgeInsetsDirectional.only(top: 2, end: 8),
                         child: Icon(Icons.info_outline_rounded, size: 18, color: theme.colorScheme.onSurfaceVariant),
                       ),
                       Expanded(

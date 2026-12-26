@@ -1830,5 +1830,94 @@
   "errRvpnDesktopTun": "rVPN works in proxy mode on a computer (and in VPN mode on Android)",
   "@errRvpnDesktopTun": {
     "description": "Engine error RVPN_DESKTOP_TUN: rVPN was started in VPN (TUN) mode on a desktop"
-  }
+  },
+  "wnSshNoHostKey": "No host key is set, so any server is accepted. Someone on the path can pose as yours and get your password and traffic.",
+  "@wnSshNoHostKey": {
+    "description": "A warning about a weakness of a protocol or setting (see core/profile/warning.go)"
+  },
+  "wnOvpnNoServerCheck": "The config does not check that the certificate belongs to a server. Another user of the same VPN could pose as the server.",
+  "@wnOvpnNoServerCheck": {
+    "description": "A warning about a weakness of a protocol or setting (see core/profile/warning.go)"
+  },
+  "wnNoEncryption": "This profile does not encrypt. Anyone on the path can read and change your traffic.",
+  "@wnNoEncryption": {
+    "description": "A warning about a weakness of a protocol or setting (see core/profile/warning.go)"
+  },
+  "subInsecureRedirect": "The provider redirects this secure link (https) to an insecure one (http), so it was refused. Ask the provider for a correct link.",
+  "@subInsecureRedirect": {
+    "description": "Error: an https subscription link was redirected to plain http"
+  },
+  "usageTitle": "Data usage",
+  "usageToday": "Today",
+  "usageMonth": "This month",
+  "usageTotal": "In total",
+  "usageAllServers": "All servers",
+  "usageProvider": "Provider’s allowance",
+  "usageLastDays": "Last {days} days",
+  "@usageLastDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "usageNote": "Counted on this device, sent and received together.",
+  "limitLeft": "{size} left",
+  "@limitLeft": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "limitResetsMidnight": "resets at midnight",
+  "limitResetsOn": "resets on {date}",
+  "@limitResetsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "limitReached": "Limit reached",
+  "limitNear": "Almost used up",
+  "limitSet": "Set a data limit",
+  "limitChange": "Change the limit",
+  "limitRemove": "Remove the limit",
+  "limitAmount": "Amount",
+  "limitPerDay": "Per day",
+  "limitPerMonth": "Per month",
+  "limitWhenReached": "When the limit is reached",
+  "limitStop": "Stop using this server",
+  "limitStopHint": "Another server takes over if automatic switching is on. Otherwise the VPN disconnects, and your traffic is no longer protected.",
+  "limitWarn": "Only show it",
+  "limitBadAmount": "Enter an amount greater than 0",
+  "limitReachedText": "{name} has used {used} of {total}. “Connect anyway” lifts the limit until it resets.",
+  "@limitReachedText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "limitConnectAnyway": "Connect anyway",
+  "limitPaused": "Limit off until it resets",
+  "limitSwitchedToast": "Switched to {to} — {from} reached its data limit",
+  "@limitSwitchedToast": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "errDataLimit": "This server has reached the data limit you set"
 }

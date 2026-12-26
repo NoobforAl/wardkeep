@@ -2368,4 +2368,114 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errRvpnDesktopTun => 'rVPN 在电脑上以代理模式运行（在 Android 上以 VPN 模式运行）';
+
+  @override
+  String get wnSshNoHostKey => '未设置主机密钥，因此会接受任何服务器。线路上的人可以冒充您的服务器，获取您的密码和流量。';
+
+  @override
+  String get wnOvpnNoServerCheck => '此配置不检查证书是否属于服务器。同一 VPN 的其他用户可能冒充服务器。';
+
+  @override
+  String get wnNoEncryption => '此配置不加密。线路上的任何人都可以读取和篡改您的流量。';
+
+  @override
+  String get subInsecureRedirect =>
+      '提供商将此安全链接 (https) 重定向到不安全的链接 (http)，因此已拒绝。请向提供商索取正确的链接。';
+
+  @override
+  String get usageTitle => '流量使用情况';
+
+  @override
+  String get usageToday => '今天';
+
+  @override
+  String get usageMonth => '本月';
+
+  @override
+  String get usageTotal => '总计';
+
+  @override
+  String get usageAllServers => '所有服务器';
+
+  @override
+  String get usageProvider => '服务商流量配额';
+
+  @override
+  String usageLastDays(int days) {
+    return '最近 $days 天';
+  }
+
+  @override
+  String get usageNote => '在本设备上统计，上传与下载合计。';
+
+  @override
+  String limitLeft(String size) {
+    return '剩余 $size';
+  }
+
+  @override
+  String get limitResetsMidnight => '午夜重置';
+
+  @override
+  String limitResetsOn(String date) {
+    return '$date 重置';
+  }
+
+  @override
+  String get limitReached => '已达上限';
+
+  @override
+  String get limitNear => '即将用完';
+
+  @override
+  String get limitSet => '设置流量限制';
+
+  @override
+  String get limitChange => '更改限制';
+
+  @override
+  String get limitRemove => '取消限制';
+
+  @override
+  String get limitAmount => '流量';
+
+  @override
+  String get limitPerDay => '每天';
+
+  @override
+  String get limitPerMonth => '每月';
+
+  @override
+  String get limitWhenReached => '达到上限时';
+
+  @override
+  String get limitStop => '停止使用此服务器';
+
+  @override
+  String get limitStopHint => '若已开启自动切换，将改用其他服务器；否则 VPN 会断开，您的流量将不再受保护。';
+
+  @override
+  String get limitWarn => '仅提示';
+
+  @override
+  String get limitBadAmount => '请输入大于 0 的数值';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name 已使用 $used（共 $total）。“仍然连接”会在重置前暂停该限制。';
+  }
+
+  @override
+  String get limitConnectAnyway => '仍然连接';
+
+  @override
+  String get limitPaused => '限制已暂停，直至重置';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return '已切换到 $to — $from 已达流量上限';
+  }
+
+  @override
+  String get errDataLimit => '此服务器已达到您设置的流量上限';
 }

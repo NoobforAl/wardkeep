@@ -11,6 +11,7 @@ import '../../l10n/l10n.dart';
 import '../../state/providers.dart';
 import '../../state/ipdb_state.dart';
 import '../insets.dart';
+import '../widgets/ltr_text.dart';
 import '../widgets/notice.dart';
 import 'bypass_screen.dart';
 import 'dns_screen.dart';
@@ -88,7 +89,7 @@ class SettingsScreen extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.hub_outlined),
                   title: Text(l.remoteDns),
-                  subtitle: Text(dnsSummary(l, settings), textDirection: TextDirection.ltr),
+                  subtitle: LtrText(dnsSummary(l, settings)),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => open(const DnsScreen()),
                 ),

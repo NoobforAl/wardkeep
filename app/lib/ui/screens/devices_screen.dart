@@ -7,6 +7,7 @@ import '../../l10n/errors.dart';
 import '../../l10n/l10n.dart';
 import '../../state/devices.dart';
 import '../insets.dart';
+import '../widgets/ltr_text.dart';
 
 /// "My devices": the devices of the Tailscale / Headscale network a connected mesh profile has
 /// joined, their addresses and MagicDNS names, whether they are online, and which of them
@@ -49,9 +50,8 @@ class DevicesScreen extends ConsumerWidget {
         if (status.network.isNotEmpty || status.domain.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: Text(
+            child: LtrText(
               [status.network, status.domain].where((t) => t.isNotEmpty).join(' · '),
-              textDirection: TextDirection.ltr,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
           ),
@@ -164,7 +164,7 @@ class _DeviceTile extends ConsumerWidget {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final line in lines) Text(line, textDirection: TextDirection.ltr, overflow: TextOverflow.ellipsis),
+          for (final line in lines) LtrText(line, overflow: TextOverflow.ellipsis),
           Text(status),
           if (action != null) Padding(padding: const EdgeInsets.only(top: 6), child: busyId == device.id ? const _Busy() : action),
         ],

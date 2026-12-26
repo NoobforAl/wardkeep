@@ -4271,6 +4271,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'rVPN works in proxy mode on a computer (and in VPN mode on Android)'**
   String get errRvpnDesktopTun;
+
+  /// A warning about a weakness of a protocol or setting (see core/profile/warning.go)
+  ///
+  /// In en, this message translates to:
+  /// **'No host key is set, so any server is accepted. Someone on the path can pose as yours and get your password and traffic.'**
+  String get wnSshNoHostKey;
+
+  /// A warning about a weakness of a protocol or setting (see core/profile/warning.go)
+  ///
+  /// In en, this message translates to:
+  /// **'The config does not check that the certificate belongs to a server. Another user of the same VPN could pose as the server.'**
+  String get wnOvpnNoServerCheck;
+
+  /// A warning about a weakness of a protocol or setting (see core/profile/warning.go)
+  ///
+  /// In en, this message translates to:
+  /// **'This profile does not encrypt. Anyone on the path can read and change your traffic.'**
+  String get wnNoEncryption;
+
+  /// Error: an https subscription link was redirected to plain http
+  ///
+  /// In en, this message translates to:
+  /// **'The provider redirects this secure link (https) to an insecure one (http), so it was refused. Ask the provider for a correct link.'**
+  String get subInsecureRedirect;
+
+  /// No description provided for @usageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data usage'**
+  String get usageTitle;
+
+  /// No description provided for @usageToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get usageToday;
+
+  /// No description provided for @usageMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get usageMonth;
+
+  /// No description provided for @usageTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'In total'**
+  String get usageTotal;
+
+  /// No description provided for @usageAllServers.
+  ///
+  /// In en, this message translates to:
+  /// **'All servers'**
+  String get usageAllServers;
+
+  /// No description provided for @usageProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider’s allowance'**
+  String get usageProvider;
+
+  /// No description provided for @usageLastDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days} days'**
+  String usageLastDays(int days);
+
+  /// No description provided for @usageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted on this device, sent and received together.'**
+  String get usageNote;
+
+  /// No description provided for @limitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} left'**
+  String limitLeft(String size);
+
+  /// No description provided for @limitResetsMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'resets at midnight'**
+  String get limitResetsMidnight;
+
+  /// No description provided for @limitResetsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'resets on {date}'**
+  String limitResetsOn(String date);
+
+  /// No description provided for @limitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached'**
+  String get limitReached;
+
+  /// No description provided for @limitNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost used up'**
+  String get limitNear;
+
+  /// No description provided for @limitSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a data limit'**
+  String get limitSet;
+
+  /// No description provided for @limitChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the limit'**
+  String get limitChange;
+
+  /// No description provided for @limitRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the limit'**
+  String get limitRemove;
+
+  /// No description provided for @limitAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get limitAmount;
+
+  /// No description provided for @limitPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Per day'**
+  String get limitPerDay;
+
+  /// No description provided for @limitPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Per month'**
+  String get limitPerMonth;
+
+  /// No description provided for @limitWhenReached.
+  ///
+  /// In en, this message translates to:
+  /// **'When the limit is reached'**
+  String get limitWhenReached;
+
+  /// No description provided for @limitStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using this server'**
+  String get limitStop;
+
+  /// No description provided for @limitStopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Another server takes over if automatic switching is on. Otherwise the VPN disconnects, and your traffic is no longer protected.'**
+  String get limitStopHint;
+
+  /// No description provided for @limitWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Only show it'**
+  String get limitWarn;
+
+  /// No description provided for @limitBadAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0'**
+  String get limitBadAmount;
+
+  /// No description provided for @limitReachedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has used {used} of {total}. “Connect anyway” lifts the limit until it resets.'**
+  String limitReachedText(String name, String used, String total);
+
+  /// No description provided for @limitConnectAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect anyway'**
+  String get limitConnectAnyway;
+
+  /// No description provided for @limitPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit off until it resets'**
+  String get limitPaused;
+
+  /// No description provided for @limitSwitchedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to {to} — {from} reached its data limit'**
+  String limitSwitchedToast(String to, String from);
+
+  /// No description provided for @errDataLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'This server has reached the data limit you set'**
+  String get errDataLimit;
 }
 
 class _AppLocalizationsDelegate

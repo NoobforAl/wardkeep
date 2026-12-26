@@ -2501,4 +2501,118 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'rVPN bilgisayarda proxy modunda çalışır (Android\'de ise VPN modunda)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'Ana makine anahtarı ayarlı değil, bu yüzden her sunucu kabul edilir. Yoldaki biri sunucunuzun yerine geçip parolanızı ve trafiğinizi alabilir.';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'Yapılandırma, sertifikanın bir sunucuya ait olduğunu denetlemiyor. Aynı VPN\'in başka bir kullanıcısı sunucunun yerine geçebilir.';
+
+  @override
+  String get wnNoEncryption =>
+      'Bu profil şifreleme yapmaz. Yoldaki herkes trafiğinizi okuyabilir ve değiştirebilir.';
+
+  @override
+  String get subInsecureRedirect =>
+      'Sağlayıcı bu güvenli bağlantıyı (https) güvensiz bir bağlantıya (http) yönlendiriyor, bu yüzden reddedildi. Sağlayıcıdan doğru bağlantıyı isteyin.';
+
+  @override
+  String get usageTitle => 'Veri kullanımı';
+
+  @override
+  String get usageToday => 'Bugün';
+
+  @override
+  String get usageMonth => 'Bu ay';
+
+  @override
+  String get usageTotal => 'Toplam';
+
+  @override
+  String get usageAllServers => 'Tüm sunucular';
+
+  @override
+  String get usageProvider => 'Sağlayıcı kotası';
+
+  @override
+  String usageLastDays(int days) {
+    return 'Son $days gün';
+  }
+
+  @override
+  String get usageNote => 'Bu cihazda sayılır; gönderilen ve alınan birlikte.';
+
+  @override
+  String limitLeft(String size) {
+    return '$size kaldı';
+  }
+
+  @override
+  String get limitResetsMidnight => 'gece yarısı sıfırlanır';
+
+  @override
+  String limitResetsOn(String date) {
+    return '$date sıfırlanır';
+  }
+
+  @override
+  String get limitReached => 'Sınıra ulaşıldı';
+
+  @override
+  String get limitNear => 'Neredeyse bitti';
+
+  @override
+  String get limitSet => 'Veri sınırı koy';
+
+  @override
+  String get limitChange => 'Sınırı değiştir';
+
+  @override
+  String get limitRemove => 'Sınırı kaldır';
+
+  @override
+  String get limitAmount => 'Miktar';
+
+  @override
+  String get limitPerDay => 'Günlük';
+
+  @override
+  String get limitPerMonth => 'Aylık';
+
+  @override
+  String get limitWhenReached => 'Sınıra ulaşıldığında';
+
+  @override
+  String get limitStop => 'Bu sunucuyu kullanmayı bırak';
+
+  @override
+  String get limitStopHint =>
+      'Otomatik geçiş açıksa başka bir sunucu devralır. Değilse VPN bağlantısı kesilir ve trafiğiniz artık korunmaz.';
+
+  @override
+  String get limitWarn => 'Yalnızca göster';
+
+  @override
+  String get limitBadAmount => '0’dan büyük bir miktar girin';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name, $total sınırının $used kadarını kullandı. “Yine de bağlan” sınırı sıfırlanana kadar kaldırır.';
+  }
+
+  @override
+  String get limitConnectAnyway => 'Yine de bağlan';
+
+  @override
+  String get limitPaused => 'Sınır sıfırlanana kadar kapalı';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return '$to sunucusuna geçildi — $from veri sınırına ulaştı';
+  }
+
+  @override
+  String get errDataLimit => 'Bu sunucu belirlediğiniz veri sınırına ulaştı';
 }

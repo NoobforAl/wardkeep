@@ -2528,4 +2528,120 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'rVPN funciona en modo proxy en un ordenador (y en modo VPN en Android)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'No hay clave de host, así que se acepta cualquier servidor. Alguien en el camino puede hacerse pasar por el tuyo y obtener tu contraseña y tu tráfico.';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'La configuración no comprueba que el certificado sea de un servidor. Otro usuario de la misma VPN podría hacerse pasar por el servidor.';
+
+  @override
+  String get wnNoEncryption =>
+      'Este perfil no cifra. Cualquiera en el camino puede leer y modificar tu tráfico.';
+
+  @override
+  String get subInsecureRedirect =>
+      'El proveedor redirige este enlace seguro (https) a uno inseguro (http), así que se rechazó. Pide al proveedor un enlace correcto.';
+
+  @override
+  String get usageTitle => 'Uso de datos';
+
+  @override
+  String get usageToday => 'Hoy';
+
+  @override
+  String get usageMonth => 'Este mes';
+
+  @override
+  String get usageTotal => 'En total';
+
+  @override
+  String get usageAllServers => 'Todos los servidores';
+
+  @override
+  String get usageProvider => 'Cuota del proveedor';
+
+  @override
+  String usageLastDays(int days) {
+    return 'Últimos $days días';
+  }
+
+  @override
+  String get usageNote =>
+      'Se cuenta en este dispositivo, enviado y recibido juntos.';
+
+  @override
+  String limitLeft(String size) {
+    return 'Quedan $size';
+  }
+
+  @override
+  String get limitResetsMidnight => 'se reinicia a medianoche';
+
+  @override
+  String limitResetsOn(String date) {
+    return 'se reinicia el $date';
+  }
+
+  @override
+  String get limitReached => 'Límite alcanzado';
+
+  @override
+  String get limitNear => 'Casi agotado';
+
+  @override
+  String get limitSet => 'Poner un límite de datos';
+
+  @override
+  String get limitChange => 'Cambiar el límite';
+
+  @override
+  String get limitRemove => 'Quitar el límite';
+
+  @override
+  String get limitAmount => 'Cantidad';
+
+  @override
+  String get limitPerDay => 'Por día';
+
+  @override
+  String get limitPerMonth => 'Por mes';
+
+  @override
+  String get limitWhenReached => 'Al alcanzar el límite';
+
+  @override
+  String get limitStop => 'Dejar de usar este servidor';
+
+  @override
+  String get limitStopHint =>
+      'Otro servidor lo sustituye si el cambio automático está activado. Si no, la VPN se desconecta y tu tráfico deja de estar protegido.';
+
+  @override
+  String get limitWarn => 'Solo mostrarlo';
+
+  @override
+  String get limitBadAmount => 'Introduce una cantidad mayor que 0';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name ha usado $used de $total. «Conectar de todos modos» suspende el límite hasta que se reinicie.';
+  }
+
+  @override
+  String get limitConnectAnyway => 'Conectar de todos modos';
+
+  @override
+  String get limitPaused => 'Límite suspendido hasta que se reinicie';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return 'Cambiado a $to: $from alcanzó su límite de datos';
+  }
+
+  @override
+  String get errDataLimit =>
+      'Este servidor alcanzó el límite de datos que pusiste';
 }

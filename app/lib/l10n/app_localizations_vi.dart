@@ -2479,4 +2479,118 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get errRvpnDesktopTun =>
       'rVPN chạy ở chế độ proxy trên máy tính (và ở chế độ VPN trên Android)';
+
+  @override
+  String get wnSshNoHostKey =>
+      'Chưa đặt khóa máy chủ nên máy chủ nào cũng được chấp nhận. Kẻ ở giữa đường truyền có thể giả làm máy chủ của bạn để lấy mật khẩu và lưu lượng.';
+
+  @override
+  String get wnOvpnNoServerCheck =>
+      'Cấu hình không kiểm tra chứng chỉ có thuộc về máy chủ hay không. Người dùng khác của cùng VPN có thể giả làm máy chủ.';
+
+  @override
+  String get wnNoEncryption =>
+      'Hồ sơ này không mã hóa. Bất kỳ ai trên đường truyền đều có thể đọc và thay đổi lưu lượng của bạn.';
+
+  @override
+  String get subInsecureRedirect =>
+      'Nhà cung cấp chuyển hướng liên kết an toàn (https) này sang liên kết không an toàn (http) nên đã bị từ chối. Hãy yêu cầu nhà cung cấp liên kết đúng.';
+
+  @override
+  String get usageTitle => 'Mức dùng dữ liệu';
+
+  @override
+  String get usageToday => 'Hôm nay';
+
+  @override
+  String get usageMonth => 'Tháng này';
+
+  @override
+  String get usageTotal => 'Tổng cộng';
+
+  @override
+  String get usageAllServers => 'Tất cả máy chủ';
+
+  @override
+  String get usageProvider => 'Hạn mức của nhà cung cấp';
+
+  @override
+  String usageLastDays(int days) {
+    return '$days ngày qua';
+  }
+
+  @override
+  String get usageNote => 'Tính trên thiết bị này, gộp cả gửi và nhận.';
+
+  @override
+  String limitLeft(String size) {
+    return 'Còn $size';
+  }
+
+  @override
+  String get limitResetsMidnight => 'đặt lại lúc nửa đêm';
+
+  @override
+  String limitResetsOn(String date) {
+    return 'đặt lại ngày $date';
+  }
+
+  @override
+  String get limitReached => 'Đã đạt giới hạn';
+
+  @override
+  String get limitNear => 'Sắp hết';
+
+  @override
+  String get limitSet => 'Đặt giới hạn dữ liệu';
+
+  @override
+  String get limitChange => 'Đổi giới hạn';
+
+  @override
+  String get limitRemove => 'Bỏ giới hạn';
+
+  @override
+  String get limitAmount => 'Dung lượng';
+
+  @override
+  String get limitPerDay => 'Mỗi ngày';
+
+  @override
+  String get limitPerMonth => 'Mỗi tháng';
+
+  @override
+  String get limitWhenReached => 'Khi đạt giới hạn';
+
+  @override
+  String get limitStop => 'Ngừng dùng máy chủ này';
+
+  @override
+  String get limitStopHint =>
+      'Máy chủ khác sẽ thay thế nếu bật tự động chuyển. Nếu không, VPN sẽ ngắt và lưu lượng của bạn không còn được bảo vệ.';
+
+  @override
+  String get limitWarn => 'Chỉ hiển thị';
+
+  @override
+  String get limitBadAmount => 'Nhập số lớn hơn 0';
+
+  @override
+  String limitReachedText(String name, String used, String total) {
+    return '$name đã dùng $used trên $total. “Vẫn kết nối” sẽ tạm bỏ giới hạn cho đến khi được đặt lại.';
+  }
+
+  @override
+  String get limitConnectAnyway => 'Vẫn kết nối';
+
+  @override
+  String get limitPaused => 'Tạm bỏ giới hạn đến khi đặt lại';
+
+  @override
+  String limitSwitchedToast(String to, String from) {
+    return 'Đã chuyển sang $to — $from đã đạt giới hạn dữ liệu';
+  }
+
+  @override
+  String get errDataLimit => 'Máy chủ này đã đạt giới hạn dữ liệu bạn đặt';
 }
