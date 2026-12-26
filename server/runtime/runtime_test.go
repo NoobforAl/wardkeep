@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"strconv"
+	"sync"
 	"testing"
 	"time"
 
@@ -21,45 +22,43 @@ import (
 	"github.com/NoobforAl/wardkeep/server/store"
 )
 
+// takenPorts are the ports handed out so far, so that no two servers of a test get the same one.
+var takenPorts sync.Map
+
 func freeTCP(t *testing.T) int {
 	t.Helper()
-	l, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer l.Close()
-	return l.Addr().(*net.TCPAddr).Port
+	return freeBoth(t)
 }
 
-// freeBoth returns a port free for both TCP and UDP (Shadowsocks uses both). It tries random ports: Windows hands out
-// free TCP ports one after the other, and all of them can lie in a range it has reserved for UDP.
+func freeUDP(t *testing.T) int {
+	t.Helper()
+	return freeBoth(t)
+}
+
+// freeBoth returns a port free for both TCP and UDP. It stays below the ports the system gives to outgoing
+// connections (from 32768 on Linux, 49152 on Windows): one of those can be taken by any connection between this check
+// and the start of the server.
 func freeBoth(t *testing.T) int {
 	t.Helper()
-	for range 50 {
-		port := 20000 + rand.IntN(40000)
-		l, err := net.Listen("tcp", net.JoinHostPort("0.0.0.0", strconv.Itoa(port)))
+	for range 200 {
+		port := 20000 + rand.IntN(12000)
+		if _, taken := takenPorts.LoadOrStore(port, true); taken {
+			continue
+		}
+		addr := net.JoinHostPort("0.0.0.0", strconv.Itoa(port))
+		l, err := net.Listen("tcp", addr)
 		if err != nil {
 			continue
 		}
-		c, err := net.ListenPacket("udp", net.JoinHostPort("0.0.0.0", strconv.Itoa(port)))
+		c, err := net.ListenPacket("udp", addr)
 		l.Close()
 		if err == nil {
 			c.Close()
 			return port
 		}
 	}
-	t.Fatal("no port free for both TCP and UDP")
+	t.Fatal("no free port")
 	return 0
-}
-
-func freeUDP(t *testing.T) int {
-	t.Helper()
-	c, err := net.ListenPacket("udp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer c.Close()
-	return c.LocalAddr().(*net.UDPAddr).Port
 }
 
 // setup initializes a server on localhost with every protocol and one user.
