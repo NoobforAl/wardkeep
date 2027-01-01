@@ -51,7 +51,7 @@ jobs:
         shell: pwsh
       # Coverage report for https://app.codecov.io/gh/NoobforAl/wardkeep (secret CODECOV_TOKEN). A failed upload
       # does not fail the checks.
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.out
@@ -93,7 +93,7 @@ jobs:
       - run: cargo llvm-cov --lcov --output-path lcov.info
       # Coverage report for https://app.codecov.io/gh/NoobforAl/wardkeep (secret CODECOV_TOKEN). A failed upload
       # does not fail the checks.
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ${{ matrix.crate }}/lcov.info
@@ -164,7 +164,7 @@ jobs:
       - run: flutter test --coverage
       # Coverage report for https://app.codecov.io/gh/NoobforAl/wardkeep (secret CODECOV_TOKEN). A failed upload
       # does not fail the checks.
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: app/coverage/lcov.info
